@@ -23,8 +23,6 @@ You can download the versions alternatively direct using following links:
 Every successful build is deployed as snapshot to the Sonatype OSS Repository.
 
 
-Maven Repository URL: https://oss.sonatype.org/content/repositories/snapshots/
-
-Browse: https://oss.sonatype.org/content/repositories/snapshots/biz/paluch/redis/lettuce/
-
-Nexus Search: https://oss.sonatype.org/#nexus-search;gav~biz.paluch.redis~lettuce~~~
+* Maven Repository URL: https://oss.sonatype.org/content/repositories/snapshots/
+* Browse: https://oss.sonatype.org/content/repositories/snapshots/biz/paluch/redis/lettuce/
+* Nexus Search: https://oss.sonatype.org/#nexus-search;gav~biz.paluch.redis~lettuce~~~
