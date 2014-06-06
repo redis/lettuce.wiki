@@ -7,6 +7,7 @@ RedisStringsConnection<String, String> connection = client.connect()
 String value = connection.get("key")
 
 ...
+
 connection.close();
 client.shutdown();
 
