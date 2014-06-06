@@ -35,6 +35,14 @@ also after re-establishing a connection after connection loss.
 
 ### Examples
 
+**Using Host and Port and set the default timeout to 20 seconds**
+
+```java
+RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").withDatabase(2).build();
+RedisClient client = new RedisClient("localhost", 6379);
+client.setDefaultTimeout(20, TimeUnit.SECONDS)
+```
+
 **Using RedisURI**
 
 ```java
