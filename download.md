@@ -1,0 +1,30 @@
+Download
+=============
+
+Releases of lettuce are available in the maven central repository.
+
+```xml
+<dependency>
+  <groupId>biz.paluch.redis</groupId>
+  <artifactId>lettuce</artifactId>
+  <version>3.0.Beta1</version>
+</dependency>
+```
+
+You can download the versions alternatively direct using following links:
+
+
+ * [Version 3.0.Beta1](http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/3.0.Beta1/lettuce-3.0.Beta1.jar)
+
+
+
+## Snapshots
+
+Every successful build is deployed as snapshot to the Sonatype OSS Repository.
+
+
+Maven Repository URL: https://oss.sonatype.org/content/repositories/snapshots/
+
+Browse: https://oss.sonatype.org/content/repositories/snapshots/biz/paluch/redis/lettuce/
+
+Nexus Search: https://oss.sonatype.org/#nexus-search;gav~biz.paluch.redis~lettuce~~~

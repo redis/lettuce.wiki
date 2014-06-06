@@ -1,0 +1,42 @@
+Basic Usage
+============
+
+```java
+RedisClient client = new RedisClient("localhost")
+RedisStringsConnection<String, String> connection = client.connect()
+String value = connection.get("key")
+
+...
+connection.close();
+client.shutdown();
+
+```
+
+Each redis command is implemented by one or more methods with names identical
+to the lowercase redis command name. Complex commands with multiple modifiers
+that change the result type include the CamelCased modifier as part of the
+command name, e.g. zrangebyscore and zrangebyscoreWithScores.
+
+Redis connections are designed to be long-lived, and if the connection is lost
+will reconnect until close() is called. Pending commands that have not timed
+out will be (re)sent after successful reconnection.
+
+All connections inherit a default timeout from their RedisClient and
+and will throw a RedisException when non-blocking commands fail to return a
+result before the timeout expires. The timeout defaults to 60 seconds and
+may be changed in the RedisClient or for each individual connection.
+
+## RedisURI
+
+The RedisURI contains the host/port and can carry authentication/database details. On a successful connect
+you get authenticated and the database is selected afterwards. This applies
+also after re-establishing a connection after connection loss.
+
+### Examples
+
+**Using RedisURI**
+
+```java
+RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").withDatabase(2).build();
+RedisClient client = new RedisClient(rediUri);
+```
