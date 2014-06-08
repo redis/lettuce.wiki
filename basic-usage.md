@@ -33,6 +33,12 @@ The RedisURI contains the host/port and can carry authentication/database detail
 you get authenticated and the database is selected afterwards. This applies
 also after re-establishing a connection after connection loss.
 
+## Exceptions
+
+In case of an exception/error response from Redis you'll receive a `RedisException` containing
+the error message. `RedisException` is a `RuntimeException`.
+
+
 ### Examples
 
 **Using Host and Port and set the default timeout to 20 seconds**
