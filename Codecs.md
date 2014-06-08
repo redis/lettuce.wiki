@@ -24,7 +24,7 @@ codec has to be thread-safe (by shared-nothing or synchronization).
 ### Examples
 
 
-*** Binary codec ***
+**Binary codec**
 
 ```java
 public class BitStringCodec extends Utf8StringCodec {
@@ -53,7 +53,7 @@ redis.setbit(key, 5, 1);
 redis.get(key) == "00100011"
 ```
 
-*** Java serialized object ***
+**Java serialized object**
 
 ```java
 public class SerializedObjectCodec extends RedisCodec<String, Object> {
