@@ -16,7 +16,7 @@ Please note: Redis Sentinel integration provides only async connections and no c
 ### Examples
 
 
-***Sentinel connection**
+**Sentinel connection**
 
 ```java
 RedisURI redisUri = RedisURI.Builder.sentinel("sentinelhost1", "mymaster").withSentinel("sentinelhost2").build();
