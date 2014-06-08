@@ -1,7 +1,14 @@
 Welcome to the lettuce wiki!
 ============================
 
-* [[Basic usage|basic-usage]]
+* [[Basic usage|Basic-usage]]
 * [[Streaming API|Streaming-API]]
+* [[Redis Sentinel|Redis-Sentinel]]
+* [[Redis Cluster|Redis-Cluster]]
 * [[Asynchronous Connections|Asynchronous-Connections]]
-* [[Download|download]]
+* [[Pub/Sub|Pub-Sub]]
+* [[Transactions/Multi|Transactions]]
+* [[Connection Interfaces|Connection Interfaces]]
+* [[Codecs|Codecs]]
+* [[Spring Support|Spring-Support]]
+* [[Download|Download]]
