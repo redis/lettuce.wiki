@@ -12,3 +12,4 @@ Welcome to the lettuce wiki!
 * [[Codecs|Codecs]]
 * [[Spring Support|Spring-Support]]
 * [[Download|Download]]
+* [Releases](https://github.com/mp911de/lettuce/releases)
