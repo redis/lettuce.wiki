@@ -16,7 +16,7 @@ In case too many of your requests run into MOVED errors (because of slot imports
 
     RedisClusterClient.reloadPartitions
 
-By default, commands are executed up to 5 times (so up to 4 redirects) until the command execution is considered to be failed.
+By default, commands are executed up to 5 times (up to 4 redirects) until the command execution is considered to be failed.
 
 ### Examples
 

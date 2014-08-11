@@ -10,6 +10,7 @@ Welcome to the lettuce wiki!
 * [[Transactions/Multi|Transactions]]
 * [[Connection Interfaces|Connection Interfaces]]
 * [[Codecs|Codecs]]
+* [[CDI Support|CDI-Support]]
 * [[Spring Support|Spring-Support]]
 * [[Download|Download]]
 * [Releases](https://github.com/mp911de/lettuce/releases)

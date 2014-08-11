@@ -3,6 +3,7 @@ Connection Interfaces
 
   Redis supports 400+ commands. These commands are grouped within multiple interfaces:
 
+  * RedisClusterConnection
   * RedisHashesConnection
   * RedisKeysConnection
   * RedisListsConnection
@@ -14,6 +15,7 @@ Connection Interfaces
 
 Every of these interfaces is available though the connect() method. Same applies for the async interfaces:
 
+  * RedisClusterAsyncConnection
   * RedisHashesAsyncConnection
   * RedisKeysAsyncConnection
   * RedisListsAsyncConnection
