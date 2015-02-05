@@ -30,7 +30,7 @@ also after re-establishing a connection after connection loss.
 A Redis URI can also be created from an URI string. Supported formats are:
 
 * `redis://[password@]host[:port][/databaseNumber]` Plaintext Redis connection
-* `rediss://[password@]host[:port][/databaseNumber]` SSL Redis connection
+* `rediss://[password@]host[:port][/databaseNumber]` [SSL](SSL-Connections) Redis connection
 * `redis-sentinel://[password@]host[:port][,host2[:port2]][/databaseNumber]#sentinelMasterId` for using Redis Sentinel
 
 ## Exceptions
