@@ -35,7 +35,7 @@ You can design your flow also completly asynchronous using listeners. You subscr
 
 ## Exceptions
 
-Any redis errors will cause to return `null` on calling `get()`. If you are interested in the error, so you can access the message using `getError()` on your future. `RedisException` won't be thrown (in contrast to synchronous excecution).
+Any redis errors will cause to return `null` on calling `get()`. If you are interested in the error, so you can access the message using `getError()` on your future. `RedisException` won't be thrown (in contrast to synchronous execution).
 
 ### Examples
 
