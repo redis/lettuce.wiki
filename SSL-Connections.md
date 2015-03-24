@@ -54,7 +54,7 @@ System.setProperty("javax.net.ssl.keyStorePassword", "changeit");
 
 Host/Peer Verification
 -----------------
-By default, lettuce verifies the certificate against validity and the common name of the Redis host you are connecting to. This behavior can be turned off:
+By default, lettuce verifies the certificate against validity and the common name (Name validation not supported on Java 1.6, only available on Java 1.7 and higher) of the Redis host you are connecting to. This behavior can be turned off:
 
 ```java
 RedisURI redisURI = ...
