@@ -3,6 +3,7 @@ Welcome to the lettuce wiki!
 
 * [[Basic usage|Basic-usage]]
 * [[SSL Connections|SSL-Connections]]
+* [[Unix Domain Sockets|Unix-Domain-Sockets]]
 * [[Streaming API|Streaming-API]]
 * [[Redis Sentinel|Redis-Sentinel]]
 * [[Redis Cluster|Redis-Cluster]]
