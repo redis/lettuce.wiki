@@ -11,6 +11,7 @@ RedisURI redisUri = RedisURI.Builder
                              .withPassword("authentication")
                              .withDatabase(2)
                              .build();
+
 RedisClient client = new RedisClient(rediUri);
 ```
 
