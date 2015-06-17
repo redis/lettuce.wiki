@@ -2,10 +2,10 @@ lettuce 4.0 introduces a few breaking changes. If you want to upgrade to 4.x you
 
 # Mandatory Changes
 ### Dropped Java 6 and 7 support
-You need at least Java 8 in order to user lettuce 4.0
+You need at least Java 8 to use lettuce 4.0
 
 ### readOnly and readWrite in the async API
-readOnly and readWrite result type was changed from `String` return type to `RedisFuture<String>`. The state within the connection is updated as soon as the commands complete. You are now able to sync the state.
+The result type of `readOnly` and `readWrite` were changed from `String` to `RedisFuture<String>`. The state within the connection updates as soon as the commands complete. You are now able to subscribe to the futures to listen for completion.
 
 ### Stateful connections
 lettuce introduces [Stateful Connections](Stateful-Connections-(4.0)) to separate connections from API's. With 4.0 all `Redis...Connection` interfaces are **deprecated** and will be removed in future versions. Stateful connections provide access to sync, async and reactive API's by providing `sync()`, `async()` and `reactive()` methods. The following `connect()` methods **changed** in order to provide access to stateful connections:
@@ -13,7 +13,7 @@ lettuce introduces [Stateful Connections](Stateful-Connections-(4.0)) to separat
 * `RedisClient.connect` provides a `StatefulRedisConnection`
 * `RedisClient.connectPubSub` provides a `StatefulRedisPubSubConnection`
 
-You can find more about all new API's including the advanced Redis Cluster API in the [release notes](https://github.com/mp911de/lettuce/blob/4.0/RELEASE-NOTES.txt).
+You can find more about all new API including the advanced Redis Cluster API in the [release notes](https://github.com/mp911de/lettuce/blob/4.0/RELEASE-NOTES.txt).
 
 
 ***
@@ -76,7 +76,7 @@ RedisPubSubAsyncCommands<String, String> asyncApi = connection.sync();
 `SetArgs` is relocated from `com.lambdaworks.redis.protocol` to `com.lambdaworks.redis` Update your imports.
 
 ### RedisFuture throws now Exceptions on `get()`
-`RedisFuture`s are based on `CompleteableFuture` and throw exceptions when accessing the value using `get()` if any exceptions occurred. The future is now compatible and Exceptions are passed down the `CompletionStage`s.
+`RedisFuture`s are based on `CompleteableFuture` and throw exceptions when accessing the value using `get()` if any exceptions occurred. The future is now compatible, and Exceptions walk down the `CompletionStage`s.
 
 # Optional Changes
 These changes are optional and can help to improve your code.
