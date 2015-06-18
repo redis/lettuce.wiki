@@ -1,5 +1,25 @@
 Redis supports 400+ commands. These commands are grouped within multiple interfaces.
 
+## API Matrix
+
+| Type             | Stateful           | Sync               | Async              | Reactive           |
+| ---------------- |:------------------:|:------------------:|:------------------:|:------------------:|
+| Redis Standalone | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis PubSub     | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Sentinel   | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Cluster    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Advanced Cluster | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Cluster Node-Selection | :no_entry: | :clock1: | :white_check_mark: | :clock1: |
+| Connection Pool | :no_entry: | :white_check_mark: | :white_check_mark: | :no_entry: |
+
+
+**Legend**
+
+* :white_check_mark: Available
+* :no_entry: No/Not applicable
+* :clock1: Not yet
+
+
 ## Synchronous
 
 ### Complete API
@@ -63,6 +83,7 @@ Redis supports 400+ commands. These commands are grouped within multiple interfa
 * [RedisSortedSetReactiveCommands](http://redis.paluch.biz/docs/api/snapshots/latest/com/lambdaworks/redis/api/rx/RedisSortedSetReactiveCommands.html)
 * [RedisStringReactiveCommands](http://redis.paluch.biz/docs/api/snapshots/latest/com/lambdaworks/redis/api/rx/RedisStringReactiveCommands.html)
 * [RedisTransactionalReactiveCommands](http://redis.paluch.biz/docs/api/snapshots/latest/com/lambdaworks/redis/api/rx/RedisTransactionalReactiveCommands.html)
+
 
 The grouping is similar to the Redis command grouping.
 All interfaces operate on a [Stateful Connection](Stateful-connections-(4.0)). You can obtain a different API for the same physical connection without the need to create a new connection Call `getStatefulConnection().sync()` to obtain the sync API or `getStatefulConnection().async()` (except pooled connections). 
