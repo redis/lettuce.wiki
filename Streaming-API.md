@@ -8,10 +8,10 @@ config methods) specifies beside a regular method with a collection return class
 
 There are 4 StreamingChannels accepting different data types:
 
-  * KeyStreamingChannel
-  * ValueStreamingChannel
-  * KeyValueStreamingChannel
-  * ScoredValueStreamingChannel
+  * [KeyStreamingChannel](http://redis.paluch.biz/docs/api/releases/latest/com/lambdaworks/redis/output/KeyStreamingChannel.html)
+  * [ValueStreamingChannel](http://redis.paluch.biz/docs/api/releases/latest/com/lambdaworks/redis/output/ValueStreamingChannel.html
+  * [KeyValueStreamingChannel](http://redis.paluch.biz/docs/api/releases/latest/com/lambdaworks/redis/output/KeyValueStreamingChannel.html
+  * [ScoredValueStreamingChannel](http://redis.paluch.biz/docs/api/releases/latest/com/lambdaworks/redis/output/ScoredValueStreamingChannel.html
 
 The result of the steaming methods is the count of keys/values/key-value pairs as long value.
 
