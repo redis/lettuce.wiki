@@ -36,9 +36,9 @@ Any Redis errors will cause to throw an `ExecutionException` on calling `get()`.
 **Basic operations**
 
 ```java
-RedisStringAsyncCommands<String, String> async = client.connectAsync()
-RedisFuture<String> set = async.set("key", "value")
-RedisFuture<String> get = async.get("key")
+RedisStringAsyncCommands<String, String> async = client.connectAsync();
+RedisFuture<String> set = async.set("key", "value");
+RedisFuture<String> get = async.get("key");
 
 set.get() == "OK"
 get.get() == "value"
@@ -47,9 +47,9 @@ get.get() == "value"
  **Waiting for a future with a timeout**
 
  ```java
- RedisStringAsyncCommands<String, String> async = client.connectAsync()
- RedisFuture<String> set = async.set("key", "value")
- RedisFuture<String> get = async.get("key")
+ RedisStringAsyncCommands<String, String> async = client.connectAsync();
+ RedisFuture<String> set = async.set("key", "value");
+ RedisFuture<String> get = async.get("key");
 
  set.await(1, SECONDS) == true
  set.get() == "OK"
@@ -59,8 +59,8 @@ get.get() == "value"
 **Using listeners for a future**
 
 ```java
-RedisStringAsyncCommands<String, String> async = client.connectAsync()
-RedisFuture<String> set = async.set("key", "value")
+RedisStringAsyncCommands<String, String> async = client.connectAsync();
+RedisFuture<String> set = async.set("key", "value");
 
 Runnable listener = new Runnable() {
     @Override
@@ -70,5 +70,4 @@ Runnable listener = new Runnable() {
 };
 
 set.thenRun(listener);
-
  ```  
