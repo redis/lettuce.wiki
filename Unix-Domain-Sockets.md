@@ -7,7 +7,7 @@ lettuce supports since version 3.2 Unix Domain Sockets for connecting to Redis.
 
 ```java
 RedisURI redisUri = RedisURI.Builder
-                             .redis("/tmp/redis")
+                             .socket("/tmp/redis")
                              .withPassword("authentication")
                              .withDatabase(2)
                              .build();
