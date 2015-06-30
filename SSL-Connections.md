@@ -57,8 +57,8 @@ Host/Peer Verification
 By default, lettuce verifies the certificate against validity and the common name (Name validation not supported on Java 1.6, only available on Java 1.7 and higher) of the Redis host you are connecting to. This behavior can be turned off:
 
 ```java
-RedisURI redisURI = ...
-redisURI.setVerifyPeer(false);
+RedisURI redisUri = ...
+redisUri.setVerifyPeer(false);
 ```
 
 or 
@@ -72,8 +72,8 @@ StartTLS
 If you need to issue a StartTLS before you can use SSL, set the `startTLS` property of `RedisURI` to `true`. StartTLS is disabled by default.
 
 ```java
-RedisURI redisURI = ...
-redisURI.setStartTls(true);
+RedisURI redisUri = ...
+redisUri.setStartTls(true);
 ```
 
 or 
