@@ -2,9 +2,9 @@ Basic Usage
 ============
 
 ```java
-RedisClient client = new RedisClient("localhost")
-RedisStringsConnection<String, String> connection = client.connect()
-String value = connection.get("key")
+RedisClient client = new RedisClient("localhost");
+RedisStringsConnection<String, String> connection = client.connect();
+String value = connection.get("key");
 
 ...
 
@@ -42,7 +42,7 @@ the error message. `RedisException` is a `RuntimeException`.
 
 ```java
 RedisClient client = new RedisClient("localhost", 6379);
-client.setDefaultTimeout(20, TimeUnit.SECONDS)
+client.setDefaultTimeout(20, TimeUnit.SECONDS);
 ```
 
 **Using RedisURI**
