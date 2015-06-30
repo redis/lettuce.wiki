@@ -12,14 +12,14 @@ RedisURI redisUri = RedisURI.Builder
                              .withDatabase(2)
                              .build();
 
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = new RedisClient(redisUri);
 ```
 
 **Connecting to Redis using String RedisURI**
 
 ```java
 RedisURI redisUri = RedisURI.create("redis-socket:///tmp/redis");
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = new RedisClient(redisUri);
 ```
 
 Unix Domain Sockets are inter-process communication channels on POSIX compliant systems. They allow to exchange data between processes on the same host operating system. When using Redis, which is usually a network service, Unix Domain Sockets are usable only if connecting locally to a single instance. Redis Sentinel and Redis Cluster, maintain tables of remote or local nodes and act therefore as registry. Unix Domain Sockets are not beneficial with Redis Sentinel and Redis Cluster.
