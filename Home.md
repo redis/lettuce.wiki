@@ -10,6 +10,7 @@ Welcome to the lettuce wiki!
 * [[Redis Cluster|Redis-Cluster]]
 * [[Asynchronous Connections|Asynchronous-Connections]]
 * [[Pub/Sub|Pub-Sub]]
+* [[Command execution reliability|Command-execution-reliability]]
 * [[Connection Events|Connection-Events]]
 * [[Transactions/Multi|Transactions]]
 * [[Connection Interfaces|Connection Interfaces]]
