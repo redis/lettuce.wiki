@@ -1,5 +1,3 @@
-# Connection Internals
-
 ## General
 Connections and netty connection events in lettuce are handled by a chain of channel handlers.
 
