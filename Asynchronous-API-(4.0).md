@@ -1,4 +1,4 @@
-lettuce is built on netty that is a multithreaded, event-driven IO framework. All communication is handled asynchronously. Every command sent to Redis using the asynchronous API creates a `CompleteableFuture` that can be cancelled, awaited and listened. You obtain the async API by calling the `connectAsync()` method of the `RedisClient` (or `RedisClusterClient.connectClusterAsync`).
+lettuce is built on netty that is a multithreaded, event-driven IO framework. All communication is handled asynchronously. Every command sent to Redis using the asynchronous API creates a `CompleteableFuture` that can be cancelled, awaited and listened. You obtain the async API by calling the `connect().async()` methods of the `RedisClient` (or `RedisClusterClient.connectCluster().async()`).
 
 There are several ways how to wait or get notified in case a future completes:
 
