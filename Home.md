@@ -1,6 +1,9 @@
 Welcome to the lettuce wiki!
 ============================
 
+This page contains documentation for the 3.x and 4.x branches.
+
+# 3.x and general topics
 * [[Basic usage|Basic-usage]]
 * [[SSL Connections|SSL-Connections]]
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
@@ -9,7 +12,7 @@ Welcome to the lettuce wiki!
 * [[Redis Sentinel|Redis-Sentinel]]
 * [[Redis Cluster|Redis-Cluster]]
 * [[Asynchronous Connections|Asynchronous-Connections]]
-* [[Pub/Sub|Pub-Sub]]
+* [[Publish/Subscribe|Pub-Sub]]
 * [[Command execution reliability|Command-execution-reliability]]
 * [[Connection Events|Connection-Events]]
 * [[Transactions/Multi|Transactions]]
@@ -17,5 +20,14 @@ Welcome to the lettuce wiki!
 * [[Codecs|Codecs]]
 * [[CDI Support|CDI-Support]]
 * [[Spring Support|Spring-Support]]
+
+# 4.x specific
+* [[Asynchronous API|Asynchronous-API-(4.0)]]
+* [[Publish/Subscribe|Pub-Sub-(4.0)]]
+* [[Stateful Connections|Stateful-connections-(4.0)]]
+* [[Command Interfaces API|Command-Interfaces-(4.0)]]
+* [[Migration from 3.x to 4.x|Migration-from-3.x-to-4.x]]
+
+# Downloads and Releases
 * [[Download|Download]]
 * [Releases](https://github.com/mp911de/lettuce/releases)
