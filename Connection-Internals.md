@@ -21,14 +21,13 @@ Connecting to lettuce has four phases:
 The same flow applies on reconnect.
 
 ## Connect Plain
-![Connect Plain](https://raw.githubusercontent.com/wiki/mp911de/lettuce/assets/Connect Plain.png)
-
+[[assets/Connect Plain.png]]
 
 ## Connect SSL
-![Connect Plain](https://raw.githubusercontent.com/wiki/mp911de/lettuce/assets/Connect SSL.png)
+[[assets/Connect SSL.png]]
 
 ## Reconnect
-![Reconnect](https://raw.githubusercontent.com/wiki/mp911de/lettuce/assets/Reconnect.png)
+[[assets/Reconnect.png]]
 
 ## Close Connection
-![Close](https://raw.githubusercontent.com/wiki/mp911de/lettuce/assets/Close.png)
+[[assets/Close.png]]

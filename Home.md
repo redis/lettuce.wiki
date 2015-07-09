@@ -1,36 +1,10 @@
-Welcome to the lettuce wiki!
-============================
+Welcome to the lettuce wiki! You can find topics in the sidebar on the right.
 
-This page contains documentation for the 3.x and 4.x branches.
 
-## General and 3.x Topics
-* [[Basic usage|Basic-usage]]
-* [[SSL Connections|SSL-Connections]]
-* [[Unix Domain Sockets|Unix-Domain-Sockets]]
-* [[Client options|Client-options]]
-* [[Streaming API|Streaming-API]]
-* [[Redis Sentinel|Redis-Sentinel]]
-* [[Redis Cluster|Redis-Cluster]]
-* [[Asynchronous Connections|Asynchronous-Connections]]
-* [[Publish/Subscribe|Pub-Sub]]
-* [[Connection Events|Connection-Events]]
-* [[Transactions/Multi|Transactions]]
-* [[Connection Interfaces|Connection Interfaces]]
-* [[Codecs|Codecs]]
-* [[CDI Support|CDI-Support]]
-* [[Spring Support|Spring-Support]]
+## Quick navigation
 
-## 4.x-specific Topics
-* [[Asynchronous API|Asynchronous-API-(4.0)]]
-* [[Publish/Subscribe|Pub-Sub-(4.0)]]
-* [[Stateful Connections|Stateful-connections-(4.0)]]
-* [[Command Interfaces API|Command-Interfaces-(4.0)]]
-* [[Migration from 3.x to 4.x|Migration-from-3.x-to-4.x]]
-
-## Internals
-* [[Command execution reliability|Command-execution-reliability]]
-* [[Connection Internals|Connection-Internals]]
-
-## Downloads and Releases
-* [[Download|Download]]
-* [Releases](https://github.com/mp911de/lettuce/releases)
+| Overview            | Getting started             | Downloads          | Technical Documentation              |
+|---------------------|---------------------------------|--------------------|--------------------------------------|
+| [[assets/lightbulb-o_969696_64.png]] | [[assets/fighter-jet_969696_64.png]] | [[assets/cloud-download_969696_64.png]] | [[assets/book_969696_64.png]] |
+| [[About lettuce|About lettuce]] | [[Getting started|Getting-Started]]     | [[Download|Download]] | [[Technical Documentation|Technical Documentation]]|
+| Introducing lettuce - why it's build and what it does | How to contribute | A step-by-step guide to use lettuce | Detailed technical documentation on lettuce |

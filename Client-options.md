@@ -1,6 +1,3 @@
-Client options
-==============
-
 Client options allow to control behavior on a fine-grained base. It is now possible to turn off auto-reconnect, validate the connection with a PING before activating the connection for client usage and many more.
 
 Client options are immutable. Connections inherit the current options at the moment the connection is created. Changes to options will not affect existing connections.

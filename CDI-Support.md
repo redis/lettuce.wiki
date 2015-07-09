@@ -1,8 +1,4 @@
-CDI Support
-===============
-
-CDI support for lettuce is available for `RedisClient` and `RedisClusterClient`. You have to provide a RedisURI in order to
-obtain such a dependency. 
+CDI support for lettuce is available for `RedisClient` and `RedisClusterClient`. You have to provide a `RedisURI` in order to get lettuce injected.
 
 
 RedisURI producer
@@ -72,7 +68,7 @@ Activating lettuce's CDI extension
 
 By default, you just drop lettuce on your class path and declare at least one `RedisURI` bean. That's all.
 
-The CDI extension registers one bean pair (`RedisClient` and `RedisClusterClient`) per disovered `RedisURI`. This means, 
+The CDI extension registers one bean pair (`RedisClient` and `RedisClusterClient`) per discovered `RedisURI`. This means, 
 if you do not declare any `RedisURI` producers, the CDI extension won't be activated at all. This way you can use
 lettuce in CDI-capable containers without even activating the CDI extension.
 

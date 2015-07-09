@@ -1,8 +1,5 @@
-Spring support
-==============
-
-lettuce provides a factory bean in order to construct the `RedisClient` and the `RedisClusterClient`.
-You need to specify a redisUri or a URI string in order to create the client. 
+Use lettuce with Spring to manage the `RedisClient` and the `RedisClusterClient`.
+You need to specify a `RedisURI` or a URI string in order to create the client. 
 
 You can use lettuce standalone this way (until it's available via [Spring Data Redis](https://github.com/spring-projects/spring-data-redis/)).
 

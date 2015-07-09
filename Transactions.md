@@ -1,6 +1,3 @@
-Transactions/Multi
-==================
-
 You can control transactions using `WATCH`, `UNWATCH`, `EXEC`, `MULTI` and `DISCARD` commands on
 sync, async, pub/sub and even cluster connections (which I would not use for that).
 

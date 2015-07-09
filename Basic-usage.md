@@ -1,6 +1,3 @@
-Basic Usage
-============
-
 ```java
 RedisClient client = new RedisClient("localhost");
 RedisStringsConnection<String, String> connection = client.connect();

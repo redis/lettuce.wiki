@@ -1,6 +1,3 @@
-SSL Connections
-=============
-
 lettuce supports SSL connections since version 3.1. Redis has no native SSL support, SSL is implemented usually by using [stunnel](https://www.stunnel.org/index.html). 
 
 An example stunnel configuration can look like:

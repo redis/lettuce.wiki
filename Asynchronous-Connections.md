@@ -1,6 +1,3 @@
-Asynchronous Connections
-========================
-
 lettuce is built on netty which is a multithreaded, event-driven IO framework. All communication is handled asynchronously. Every command sent to redis is also a future, which can be cancelled, awaited and listened on (derived from Guava's ListenableFuture). You can obtain a connection by calling the `connectAsync()` method of the `RedisClient` (or `RedisClusterClient`).
 
 There are in general 4 ways how to wait or get notified in case a future completes:

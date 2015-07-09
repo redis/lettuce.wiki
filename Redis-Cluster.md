@@ -1,13 +1,11 @@
-Redis Cluster
-=============
-
-lettuce supports redis cluster (v3.0) operations.
+lettuce has a dedicated client for Redis Cluster (since 3.0) 
 
 The clustering support covers:
 
   * Support of all CLUSTER commands
   * Cluster node selection (initial) based on key hash-slot
   * MOVED redirection handling
+  * Obtaining direct connections to cluster nodes by slot and host/port (since 3.3)
   * Node authentication
 
 The clustering needs one or more initial nodes in order to resolve the cluster topology (partitions).

@@ -1,6 +1,3 @@
-Unix Domain Sockets
-===================
-
 lettuce supports since version 3.2 Unix Domain Sockets for connecting to Redis. 
 
 **Connecting to Redis using RedisURI**

@@ -1,8 +1,4 @@
-Codecs
-========
-
-Lettuce supports pluggable codecs responsible for encoding and decoding keys
-and values. The default codec supports UTF-8 encoded String keys and values.
+Codecs are a pluggable mechanism for transcoding keys and values between your application and Redis. The default codec supports UTF-8 encoded String keys and values.
 
 Each connection may have its own codec passed to the extended
 RedisClient.connect methods:
@@ -17,14 +13,13 @@ For pub/sub connections channel names and patterns are treated as keys,
 messages are treated as values.
 
 ## Multi-Threading
-Keep in mind, that codecs are shared resources used by multiple threads. Your
+Keep in mind, codecs are shared resources used by multiple threads. Your
 codec has to be thread-safe (by shared-nothing or synchronization).
-
 
 ### Examples
 
 
-**Binary codec**
+**BitString codec**
 
 ```java
 public class BitStringCodec extends Utf8StringCodec {

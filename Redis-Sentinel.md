@@ -1,7 +1,3 @@
-Redis Sentinel
-==============
-
-
 There are two ways, how to use Redis sentinel with Lettuce.
 
   1. Direct connection to sentinel, for issuing sentinel commands
