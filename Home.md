@@ -13,7 +13,6 @@ This page contains documentation for the 3.x and 4.x branches.
 * [[Redis Cluster|Redis-Cluster]]
 * [[Asynchronous Connections|Asynchronous-Connections]]
 * [[Publish/Subscribe|Pub-Sub]]
-* [[Command execution reliability|Command-execution-reliability]]
 * [[Connection Events|Connection-Events]]
 * [[Transactions/Multi|Transactions]]
 * [[Connection Interfaces|Connection Interfaces]]
@@ -28,6 +27,10 @@ This page contains documentation for the 3.x and 4.x branches.
 * [[Command Interfaces API|Command-Interfaces-(4.0)]]
 * [[Migration from 3.x to 4.x|Migration-from-3.x-to-4.x]]
 
-# Downloads and Releases
+## Internals
+* [[Command execution reliability|Command-execution-reliability]]
+* [[Connection Internals|Connection-Internals]]
+
+## Downloads and Releases
 * [[Download|Download]]
 * [Releases](https://github.com/mp911de/lettuce/releases)
