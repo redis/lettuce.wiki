@@ -3,7 +3,7 @@ Welcome to the lettuce wiki!
 
 This page contains documentation for the 3.x and 4.x branches.
 
-# 3.x and general topics
+## General and 3.x Topics
 * [[Basic usage|Basic-usage]]
 * [[SSL Connections|SSL-Connections]]
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
@@ -21,7 +21,7 @@ This page contains documentation for the 3.x and 4.x branches.
 * [[CDI Support|CDI-Support]]
 * [[Spring Support|Spring-Support]]
 
-# 4.x specific
+## 4.x-specific Topics
 * [[Asynchronous API|Asynchronous-API-(4.0)]]
 * [[Publish/Subscribe|Pub-Sub-(4.0)]]
 * [[Stateful Connections|Stateful-connections-(4.0)]]
