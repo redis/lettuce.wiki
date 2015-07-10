@@ -23,6 +23,7 @@
 * [[Connection Interfaces (3.x)|Connection Interfaces]]
 * [[Command Interfaces API (4.x)|Command-Interfaces-(4.0)]]
 * [[Stateful Connections (4.x)|Stateful-connections-(4.0)]]
+* [[Pipelining/Flushing|Pipelining-and-command-flushing]]
 
 **Integration and Extension**
 * [[Codecs|Codecs]]
