@@ -3,6 +3,7 @@
 
 **Getting started**
 * [[Getting started]]
+* [[Migration from 3.x to 4.x]]
 * [[Basic usage]]
 * [[Asynchronous API (3.x)|Asynchronous-Connections]]
 * [[Asynchronous API (4.x)|Asynchronous-API-(4.0)]]
