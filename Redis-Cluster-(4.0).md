@@ -91,8 +91,9 @@ StatefulRedisClusterConnection<String, String> connection = clusterClient.connec
 RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
 
 ...
+
 connection.close();
-clusterClient.close();
+clusterClient.shutdown();
 ```
 
 **Enabling regular cluster topology view updates**
@@ -105,6 +106,11 @@ clusterClient.setOptions(new ClusterClientOptions.Builder()
 
 StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
 RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
+
+...
+
+connection.close();
+clusterClient.shutdown();
 ```
 
 **Obtaining a node connection**
@@ -118,9 +124,10 @@ StatefulRedisClusterConnection<String, String> connection = clusterClient.connec
 RedisClusterCommands<String, String> node1 = connection.getConnection("host", 7379).sync();
 
 ...
+
 // do not close node1
 connection.close();
-clusterClient.close();
+clusterClient.shutdown();
 ```
 
 ### Internals
