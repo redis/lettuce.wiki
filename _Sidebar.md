@@ -7,6 +7,7 @@
 * [[Basic usage]]
 * [[Asynchronous API (3.x)|Asynchronous-Connections]]
 * [[Asynchronous API (4.x)|Asynchronous-API-(4.0)]]
+* [[Reactive API (4.x)|Reactive API (4.0)]]
 * [[Publish/Subscribe (3.x)|Pub-Sub]]
 * [[Publish/Subscribe (4.x)|Pub-Sub-(4.0)]]
 * [[Transactions/Multi|Transactions]]
