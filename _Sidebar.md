@@ -14,7 +14,8 @@
 
 **HA and Sharding**
 * [[Redis Sentinel|Redis-Sentinel]]
-* [[Redis Cluster|Redis-Cluster]]
+* [[Redis Cluster (3.x)|Redis-Cluster]]
+* [[Redis Cluster (4.x)|Redis Cluster (4.0)]]
 
 **Advanced usage**
 * [[Client options]]
