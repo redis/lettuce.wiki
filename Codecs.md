@@ -9,6 +9,10 @@ RedisAsyncConnection<K, V> connectAsync(RedisCodec<K, V> codec)
 RedisPubSubConnection<K, V> connectPubSub(RedisCodec<K, V> codec)
 ```
 
+lettuce ships with two predefined codecs:
+* `com.lambdaworks.redis.codec.ByteArrayCodec` - use `byte[]` for keys and values
+* `com.lambdaworks.redis.codec.Utf8StringCodec` - use Strings for keys and values and convert Strings using UTF-8 to store them within Redis
+
 For pub/sub connections channel names and patterns are treated as keys,
 messages are treated as values.
 
