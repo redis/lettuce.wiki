@@ -1,4 +1,4 @@
-lettuce is built on netty which is a multithreaded, event-driven IO framework. All communication is handled asynchronously. Every command sent to redis is also a future, which can be cancelled, awaited and listened on (derived from Guava's ListenableFuture). You can obtain a connection by calling the `connectAsync()` method of the `RedisClient` (or `RedisClusterClient`).
+lettuce is built on netty which is a multithreaded, event-driven IO framework. All communication is handled asynchronously. Every command sent to Redis is also a future, which can be cancelled, awaited and listened on (derived from Guava's ListenableFuture). You can obtain a connection by calling the `connectAsync()` method of the `RedisClient` (or `RedisClusterClient`).
 
 There are in general 4 ways how to wait or get notified in case a future completes:
 
@@ -32,7 +32,7 @@ You can design your flow also completly asynchronous using listeners. You subscr
 
 ## Exceptions
 
-Any redis errors will cause to return `null` on calling `get()`. If you are interested in the error, so you can access the message using `getError()` on your future. `RedisException` won't be thrown (in contrast to synchronous execution).
+Any Redis errors will cause to return `null` on calling `get()`. If you are interested in the error, so you can access the message using `getError()` on your future. `RedisException` won't be thrown (in contrast to synchronous execution).
 
 ### Examples
 
