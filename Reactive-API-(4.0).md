@@ -9,7 +9,7 @@ A broad range of technologies exists to facilitate this style of programming, ra
 
 Asynchronous processing decouples I/O or computation from the thread that invoked the operation. A handle to the result is given back, usually a `java.util.concurrent.Future` or similar, that returns either a single object, a collection or an exception. Retrieving a result, that was fetched asynchronously is usually not the end of processing one flow. Once data is obtained, further requests can be issued, either always or conditionally. With Java 8 or the Promise pattern, linear chaining of futures can be set up so that subsequent asynchronous requests are issued. Once conditional processing is needed, the asynchronous flow has to be interrupted and synchronized. While this approach is possible, it does not fully utilize the advantage of asynchronous processing.
 
-In contrast to the preceeding examples, `Observable` objects answer the multiplicity and asynchronous questions in a different fashion: By inverting the `Pull` pattern into a `Push` pattern.
+In contrast to the preceding examples, `Observable` objects answer the multiplicity and asynchronous questions in a different fashion: By inverting the `Pull` pattern into a `Push` pattern.
 
 **An Observable is the asynchronous/push “dual” to the synchronous/pull Iterable**
 
@@ -19,7 +19,7 @@ In contrast to the preceeding examples, `Observable` objects answer the multipli
 |discover error|throws Exception|onError(Exception)|
 |complete|!hasNext()|onCompleted()|
 
-An `Observable<T>` support not just the emission of single scalar values (as Futures do), but also of sequences of values or even infinite streams which means an `Observable<T>` can emit `0` to `N` events. After you start to work on streams instead of single values, you will very much appreciate this fact.
+An `Observable<T>` supports emission sequences of values or even infinite streams, not just the emission of single scalar values (as Futures do), which means an `Observable<T>` can emit `0` to `N` events.  You will very much appreciate this fact once you start to work on streams instead of single values.
 
 An `Observable<T>` is not biased toward some particular source of concurrency or asynchronicity and how the underlying code is executed - synchronous or asynchronous, running within a `ThreadPool`. As a consumer of an `Observable<T>`, you leave the actual implementation to the supplier, who can change it later on without you having to adapt your code.
 
@@ -57,9 +57,9 @@ Completed
 
 You can see that the Subscriber (or Observer) gets notified of every event and also receives the completed event. An `Observable<T>` emits items until either an exception is raised or the `Observable<T>` finishes the emission calling `onCompleted`. No further elements are emitted after that time.
 
-A call to the `subscribe` method returns a `Subscription` that allows to to unsubscribe and, therefore, do not receive further events. Observables can interoperate with the un-subscription and free resources once a subscriber unsubscribed from the `Observable<T>`.
+A call to the `subscribe` method returns a `Subscription` that allows to unsubscribe and, therefore, do not receive further events. Observables can interoperate with the un-subscription and free resources once a subscriber unsubscribed from the `Observable<T>`.
 
-You can control the elements that are processed by your `Subscriber` using operators. The `take()` operator limits the number of emitted items, if you are interested in the first `N` elements only.
+You can control the elements that are processed by your `Subscriber` using operators. The `take()` operator limits the number of emitted items if you are interested in the first `N` elements only.
 
 ```java
 Observable.just("Ben", "Michael", "Mark").take(2).subscribe(new Action1<String>() {
@@ -104,9 +104,9 @@ Caused by: rx.exceptions.OnErrorThrowable$OnNextValue: OnError while emitting on
     at rx.internal.operators.OperatorDoOnEach$1.onNext(OperatorDoOnEach.java:81)
 ```
 
-It is recommended always to implement an error handler right from the beginning since things can and will go wrong at some point. It can come in handy though if you just want to try things out quickly or for illustrative purposes.
+It is always recommended  to implement an error handler right from the beginning. At a certain point, things can and will go wrong.
 
-A fully implemented subscriber declares the `onCompleted` and `onError` methods allowing your to react on these events:
+A fully implemented subscriber declares the `onCompleted` and `onError` methods allowing you to react on these events:
 
 ```java
 Observable.just("Ben", "Michael", "Mark").subscribe(new Subscriber<String>() {
@@ -160,7 +160,7 @@ The example prints the following line:
 
 There are many ways to establish observables. You have already seen `just()`, `take()` and `toList()`. Refer to the [RxJava documentation](http://reactivex.io/documentation/operators.html#creating) for many more methods that you can use to create observables.
 
-lettuce observables can be used for initial and chaining operations. When using lettuce observables, you will notice the non-blocking behavior. This is because all I/O and command processing is handled asynchronously using the netty EventLoop.
+lettuce observables can be used for initial and chaining operations. When using lettuce observables, you will notice the non-blocking behavior. This is because all I/O and command processing are handled asynchronously using the netty EventLoop.
 
 lettuce exposes its observables on the Standalone, Sentinel, Publish/Subscribe and Cluster APIs.
 
@@ -219,15 +219,15 @@ Observable.just("Ben", "Michael", "Mark").flatMap(commands::get).subscribe(docum
 
 ## Hot and Cold Observables
 
-There is a distinction between different observables that have not been covered yet:
+There is a distinction between observables that was not covered yet:
 
 * A cold Observable waits for a subscription until it emits values and does this freshly for every subscriber.
 * A hot Observable begins emitting values upfront and presents them to every subscriber subsequently.
 
-All Observables returned from the Redis Standalone, Redis Cluster, and Redis Sentinel API are [cold](https://github.com/ReactiveX/RxJava/wiki/Backpressure#hot-and-cold-observables-and-multicasted-observables), meaning that no I/O happens until they are subscribed to. As such an observer is guaranteed to see the whole sequence from the beginning. So just creating an Observable won’t cause any network I/O thus creating and discarding Observables is cheap. Observables created for a Publish/Subscribe emit `PatternMessage`s and `ChannelMessage`s once they are subscribed to. Observables guarantee however to emit all items from the beginning until their end. While this is true for Publish/Subscribe observables, the nature of subscribing to a Channel/Pattern allows missed messages due to its subscription nature and less to the Hot/Cold distinction of observables.
+All Observables returned from the Redis Standalone, Redis Cluster, and Redis Sentinel API are [cold](https://github.com/ReactiveX/RxJava/wiki/Backpressure#hot-and-cold-observables-and-multicasted-observables), meaning that no I/O happens until they are subscribed to. As such an observer is guaranteed to see the whole sequence from the beginning. So just creating an Observable will not cause any network I/O thus creating and discarding Observables is cheap. Observables created for a Publish/Subscribe emit `PatternMessage`s and `ChannelMessage`s once they are subscribed to. Observables guarantee however to emit all items from the beginning until their end. While this is true for Publish/Subscribe observables, the nature of subscribing to a Channel/Pattern allows missed messages due to its subscription nature and less to the Hot/Cold distinction of observables.
 
 ## Transforming observables
-Observables can transform their values in various ways. One of the most basic ones is `flatMap()` which you have seen from the examples above that converts the incoming value into a different one. Another one is `map()`. The difference between `map()` and `flatMap()` is that `flatMap()` allows you to do those transformations with `Observable<T>` calls.
+Observables can transform the emitted values in various ways. One of the most basic transformations is `flatMap()` which you have seen from the examples above that converts the incoming value into a different one. Another one is `map()`. The difference between `map()` and `flatMap()` is that `flatMap()` allows you to do those transformations with `Observable<T>` calls.
 
 ```java
 Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<String>>() {
@@ -328,9 +328,7 @@ First character: M, elements: [Michael, Mark]
 ```
 
 ## Filtering observables
-The values emitted by an `Observable<T>` can be filtered in case you need only specific results. Filtering does not change the emitted values itself, but rather how much and at which point (and if at all) they are emitted.
-
-For example, you can filter based on some criteria:
+The values emitted by an `Observable<T>` can be filtered in case you need only specific results. Filtering does not change the emitted values itself. Filters affect how many items and at which point (and if at all) they are emitted.
 
 ```java
 Observable.just("Ben", "Michael", "Mark").filter(new Func1<String, Boolean>() {
@@ -376,7 +374,7 @@ Observable.just("Ben", "Michael", "Mark").takeLast(2).subscribe(new Action1<Stri
 ```
 The example from above takes the last `2` values.
 
-The opposite to `last()` is the `first()` filter which is used to retrieve the first value:
+The opposite to `last()` is the `first()` filter that is used to retrieve the first value:
 
 ```java
 Observable.just("Ben", "Michael", "Mark").first().subscribe(new Action1<String>() {
@@ -388,15 +386,15 @@ Observable.just("Ben", "Michael", "Mark").first().subscribe(new Action1<String>(
 ```
 
 ## Error handling
-Error handling is a vital component of every real world application and needs to be considered from the beginning on. RxJava provides sophisticated mechanisms to deal with errors that happen inevitably in your observable flows.
+Error handling is an indispensable component of every real world application and should to be considered from the beginning on. RxJava provides several mechanisms to deal with errors.
 
 In general, you want to react in the following ways:
 
 * Return a default value instead
 * Use a backup observable
-* Retry the observable (immediately or with backoff)
+* Retry the observable (immediately or with delay)
 
-Returning a default value is a good idea if you cannot afford to retry or you just don't care (maybe because the flow is not crucial to your data flow). The following code throws an exception at the first emitted item but falls back to a default value:
+The following code falls back to a default value after it throws an exception at the first emitted item:
 
 ```java
 Observable.just("Ben", "Michael", "Mark").doOnNext(new Action1<String>() {
@@ -423,7 +421,7 @@ Observable.just("Ben", "Michael", "Mark").doOnNext(new Action1<String>() {
 }).onErrorResumeNext(commands.get("Default Key")).subscribe();
 ```
 
-Finally, it is possible to retry the observable by re-subscribing. Re-subscribing can be done as quickly as possible, or with a wait interval, which is preferred when external resources are involved.
+It is possible to retry the observable by re-subscribing. Re-subscribing can be done as soon as possible, or with a wait interval, which is preferred when external resources are involved.
 
 ```java
 Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<String>>() {
@@ -434,7 +432,7 @@ Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<S
 }).retry().subscribe();
 ```
 
-If you want to retry with backoff, you can use a technique like this:
+Use the following code if you want to retry with backoff:
 
 ```java
 Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<?>>() {
@@ -479,32 +477,32 @@ Observable.just("Ben", "Michael", "Mark").flatMap(key -> commands.get(key))
 The attempts get passed into the `retryWhen()` method and zipped with the number of seconds to wait. The timer method is used to complete once its timer is done.
 
 ## Schedulers and threads
-Schedulers in RxJava are used to manage and control concurrency. Some operators implicitly use one or allow you to pass in a custom one.
+Schedulers in RxJava are used to instruct multi-threading. Some operators have variants that take a Scheduler as a parameter. These instruct the operator to do some or all of its work on a particular Scheduler.
 
 RxJava ships with a set of preconfigured Schedulers, which are all accessible through the `Schedulers` class:
 
-* Schedulers.computation(): Event-loop style scheduler for purely computational work.
-* Schedulers.immediate(): Executes the work immediately on the current thread.
-* Schedulers.io(): Executes work on an Executor-backed pool that grows as needed.
-* Schedulers.newThread(): Creates a new thread for each unit of work.
-* Schedulers.trampoline(): Queues the work on the current thread and gets executed after the current work completes.
+* Schedulers.computation(): Executes the computational work such as event-loops and callback processing.
+* Schedulers.immediate(): Executes the work immediately in the current thread
+* Schedulers.io(): Executes the I/O-bound work such as asynchronous performance of blocking I/O, this scheduler is backed by a thread-pool that will grow as needed
+* Schedulers.newThread(): Executes the work on a new thread
+* Schedulers.trampoline(): Queues work to begin on the current thread after any already-queued work
 * Schedulers.from(): Create a scheduler from a `java.util.concurrent.Executor`
-* Schedulers.test(): Test scheduler used for testing and debugging, which allows manual advancing of the clock.
+* Schedulers.test(): Test scheduler that allows you to exercise fine-tuned manual control over how the Scheduler’s clock behaves.
 
-As a rule of thumb, the computation scheduler should always be used for in-memory processing while the I/O scheduler should only be used for blocking-style I/O operations.
+Do not use the computational scheduler for I/O.
 
-You can instruct an observable to be executed on such a scheduler in the following different ways:
+Observables can be executed on a scheduler in the following different ways:
 
-* Implicitly by using an operator that makes use of one
+* Using an operator that makes use of a scheduler
 * Explicitly by passing the Scheduler to such an operator
 * By using `subscribeOn(Scheduler)`
 * By using `observeOn(Scheduler)`
 
-Operators like `buffer`, `replay`, `skip`, `delay`, `parallel`, and so forth use a Scheduler by default if not instructed otherwise. A list of default schedulers [can be found here](https://github.com/ReactiveX/RxJava/wiki/Scheduler#default-schedulers-for-rxjava-observable-operators)
+Operators like `buffer`, `replay`, `skip`, `delay`, `parallel`, and so forth use a Scheduler by default if not instructed otherwise. A list of default Schedulers for RxJava Observable Operators [can be found here](https://github.com/ReactiveX/RxJava/wiki/Scheduler#default-schedulers-for-rxjava-observable-operators)
 
-All of those operators allow you to pass in a custom scheduler if needed, but most of the time sticking with the defaults is a good idea.
+All of the listed operators allow you to pass in a custom scheduler if needed. Sticking most of the time with the defaults is a good idea.
 
-If you want the whole subscribe chain to be executed on a specific scheduler, you use the `subscribeOn()` operator. Without a scheduler set, the following code executes on the main thread:
+If you want the subscribe chain to be executed on a specific scheduler, you use the `subscribeOn()` operator. The code is executed on the main thread without a scheduler set:
 
 ```java
 Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<String>>() {
@@ -551,7 +549,7 @@ Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<S
 }).subscribeOn(Schedulers.computation()).subscribe();
 ```
 
-In the output of the example that uses `subscribeOn()`, you can see it is executed on the same thread, but on the computation thread pool:
+The output of the example shows the effect of `subscribeOn()`. You can see that the Observable is executed on the same thread, but on the computation thread pool:
 
 ```
 Map 1: Ben (RxComputationThreadPool-1)
@@ -597,7 +595,7 @@ Two things differ from the standalone examples:
 
 This is because the lettuce observables are executed and completed on the netty EventLoop threads by default.
 
-If you need tighter control regarding which parts are executed on what pool, use `observeOn()`. Here, the order matters:
+`observeOn` instructs an Observable to call its observer’s `onNext`, `onError`, and `onCompleted` methods on a particular Scheduler. Here, the order matters:
 
 ```java
 Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<String>>() {
@@ -626,7 +624,7 @@ Map 2: OK (RxComputationThreadPool-3)
 Map 2: OK (RxComputationThreadPool-3)
 ```
 
-There is also a way to use schedulers directly to schedule operations. For more information about schedulers, refer to the [RxJava documentation about schedulers](https://github.com/ReactiveX/RxJava/wiki/Scheduler#using-schedulers).
+Schedulers allow direct scheduling of operations. Refer to the [RxJava documentation](https://github.com/ReactiveX/RxJava/wiki/Scheduler#using-schedulers) for further information.
 
 ### Other examples
 
