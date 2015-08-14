@@ -21,7 +21,7 @@ The [concept of Redis Cluster](http://redis.io/topics/cluster-tutorial) bases on
 
 Every request, which incorporates at least one key is routed based on its hash slot to the corresponding node. Commands without a key are executed on the *default* connection that points most likely to the first provided `RedisURI`. The same rule applies to commands operating on multiple keys but with the limitation that all keys have to be on the same slot. Commands operating on multiple slots will be terminated with a `CROSSSLOT` error.
 
-## Cross-slot command execution (High-level abstraction for some cluster commands)
+## Cross-slot command execution/High-level abstraction for some cluster commands
 
 Regular Redis Cluster commands are limited to single-slot keys, basically either single key commands or multi-key commands that share the same hash slot of their keys.
 
@@ -32,6 +32,15 @@ Following commands are supported for cross-slot command execution:
 * `DEL`: Delete the `KEY`s from the affected cluster. Returns the number of keys that were removed
 * `MGET`: Get the values of all given `KEY`s. Returns the values in the order of the keys.
 * `MSET`: Set multiple key/value pairs for all given `KEY`s. Returns always `OK`.
+* `CLIENT SETNAME`: Set the client name on all known cluster node connections. Returns always `OK`.
+* `FLUSHALL`: Flush all data on the cluster masters. Returns always `OK`.
+* `FLUSHDB`: Flush all data on the cluster masters. Returns always `OK`.
+* `DBSIZE`: Return the number of keys that are stored on all masters.
+* `KEYS`: Return/Stream all keys that are stored on all masters.
+* `RANDOMKEY`: Return a random key from a random master.
+* `SCRIPT FLUSH`:  Remove all the scripts from the script cache on all cluster nodes.
+* `SCRIPT KILL`:  Kill the script currently in execution on all cluster nodes. This call does not fail even if no scripts are running.
+* `SHUTDOWN`:  Synchronously save the dataset to disk and then shut down all nodes of the cluster.
 
 Cross-slot command execution is available on the following APIs:
 
@@ -39,7 +48,7 @@ Cross-slot command execution is available on the following APIs:
 * `RedisAdvancedClusterAsyncCommands`
 * `RedisAdvancedClusterReactiveCommands`
 
-## Execution of commands on multiple cluster nodes
+## Execution of commands on one or multiple cluster nodes
 
 Sometimes commands have to be executed on multiple cluster nodes. The advanced cluster API allows to select a set of nodes (e.g. all masters, all slaves) and trigger a command on this set.
 
@@ -50,7 +59,6 @@ AsyncNodeSelection<String, String> slaves = connection.slaves();
 AsyncExecutions<List<String>> executions = slaves.commands().keys("*");
 executions.forEach(result -> result.thenAccept(keys -> System.out.println(keys)));
 ````
-
 
 The commands are triggered concurrently. This API is currently only available for async commands. Commands are dispatched to the nodes within the selection, the result (CompletionStage) is available through `AsyncExecutions`. 
 
