@@ -4,7 +4,7 @@ By default, lettuce routes its read operations to the master node. Reading from 
 
 You can reduce latency or improve read throughput by distributing reads to slave members of the Redis cluster for applications that do not require fully up-to-date data.
 
-Be careful if using other ReadFrom settings than `MASTER`. Modes other than `MASTER` may return stale data because with asynchronous replication. Data in the slaves may not hold the most recent data.
+Be careful if using other ReadFrom settings than `MASTER`. Settings other than `MASTER` may return stale data because the replication is asynchronous. Data in the slaves may not hold the most recent data.
 
 ## Use Cases for non-master reads
 
