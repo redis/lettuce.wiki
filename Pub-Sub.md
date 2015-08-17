@@ -6,7 +6,7 @@ lettuce provides also a `RedisPubSubAdapter` convenience.
 ### Examples
 
 ```java
-RedisPubSubConnection<String, String> connection = client.connectPubSub();
+RedisPubSubConnection<String, String> connection = client.connectPubSub()
 connection.addListener(new RedisPubSubListener<String, String>() { ... })
 connection.subscribe("channel")
 ```
