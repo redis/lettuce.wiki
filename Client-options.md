@@ -53,7 +53,7 @@ Request queue size
 ------------------
 Default value: `2147483647` (Integer#MAX_VALUE)
 
-Controls the per-connection request queue size. The command invocation will lead to a {@link RedisException} if the queue size is exceeded. Setting the `requestQueueSize` to a lower value will lead earlier to exceptions during overload or while the connection is in a disconnected state. A higher value means hitting the boundary will take longer to occur, but more requests will potentially be queued up and more heap space is used.
+Controls the per-connection request queue size. The command invocation will lead to a `RedisException` if the queue size is exceeded. Setting the `requestQueueSize` to a lower value will lead earlier to exceptions during overload or while the connection is in a disconnected state. A higher value means hitting the boundary will take longer to occur, but more requests will potentially be queued up and more heap space is used.
 
 ## Cluster-specific options
 
