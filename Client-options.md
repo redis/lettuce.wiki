@@ -49,6 +49,12 @@ connectionWatchdog.setReconnectSuspended(false);
 connectionWatchdog.scheduleReconnect();
 ```
 
+Request queue size
+------------------
+Default value: `2,147,483,647 (Integer#MAX_VALUE)`
+
+Controls the per-connection request queue size. The command invocation will lead to a {@link RedisException} if the queue size is exceeded. Setting the `requestQueueSize` to a lower value will lead earlier to exceptions during overload or while the connection is in a disconnected state. A higher value means hitting the boundary will take longer to occur, but more requests will potentially be queued up and more heap space is used.
+
 ## Cluster-specific options
 
 Cluster client options extend the regular client options by some cluster specifics. For now it's the cluster topology refresh option.
@@ -75,3 +81,7 @@ Cluster topology refresh period
 Default value: `60 SECONDS`
 
 Set the period between the refresh job runs. The effective period cannot be changed once the refresh job is active. Changes to the value will be ignored.
+
+Request queue size and cluster
+------------------
+Clustered operations use multiple connections. The resulting overall-queue limit is `requestQueueSize * ((number of cluster nodes * 2) + 1)`.
