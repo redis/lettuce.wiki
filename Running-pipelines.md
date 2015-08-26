@@ -1,1 +1,0 @@
-[[How witsGWAS pipelines work]]
