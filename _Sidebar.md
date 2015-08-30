@@ -30,7 +30,8 @@
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
 
 **Integration and Extension**
-* [[Codecs|Codecs]]
+* [[Codecs (3.x)|Codecs]]
+* [[Codecs (4.x)|Codecs-(4.x)]]
 * [[CDI Support|CDI-Support]]
 * [[Spring Support|Spring-Support]]
 
