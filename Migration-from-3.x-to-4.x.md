@@ -68,6 +68,28 @@ RedisPubSubAsyncCommands<String, String> asyncApi = connection.sync();
 
 ***
 
+### Changes if you use custom codecs
+
+`RedisCodec` was in 3.x, an abstract class. This changed with 4.0 to an interface and a consistent return type. The `RedisCodec` interface accepts and returns `ByteBuffer`s instead of `byte[]`. A `ByteBuffer` is not opinionated about the source of the underlying bytes. The `byte[]` interface required the user to provide an array with the exact data for interchange. So if you have an array where you want to use only a subset, you're required to create a new instance of a byte array and copy the data. The same applies if you have a different byte source (e.g. netty's `ByteBuf` or an NIO `ByteBuffer`). The `ByteBuffer`s for decoding are pointers to the underlying data. `ByteBuffer`s for encoding data can be either pure pointers or allocated memory. lettuce does not free any memory (such as pooled buffers).
+
+**Code example for a `byte[]` codec with lettuce 3.x:**
+
+```java
+public byte[] encodeKey(byte[] key) {
+    return key;
+}
+```
+
+**Code example for a `byte[]` codec with lettuce 4.x:**
+
+```java
+public ByteBuffer encodeKey(byte[] key) {
+    return ByteBuffer.wrap(value);
+}
+```
+
+***
+
 
 ### Usage of `CommandOutput`
 `CommandOutput` is relocated from `com.lambdaworks.redis.protocol` to `com.lambdaworks.redis.output`. Update your imports.
