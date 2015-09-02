@@ -24,6 +24,7 @@ This page contains documentation for the 3.x and 4.x branches.
 * [[Command Interfaces API|Command-Interfaces-(4.0)]]
 * [[Migration from 3.x to 4.x|Migration-from-3.x-to-4.x]]
 * [[Codecs|Codecs (4.x)]]
+* [[Custom commands, outputs and command mechanics|Custom-commands,-outputs-and-command-mechanics]]
 
 ## Internals
 * [[Command execution reliability|Command-execution-reliability]]
