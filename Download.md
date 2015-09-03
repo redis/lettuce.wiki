@@ -19,12 +19,13 @@ Releases of lettuce are available in the maven central repository.
 <dependency>
   <groupId>biz.paluch.redis</groupId>
   <artifactId>lettuce</artifactId>
-  <version>4.0.Beta1</version>
+  <version>4.0.Beta2</version>
 </dependency>
 ```
 
 You can download the versions alternatively direct using following links:
 
+ * [Version 4.0.Beta2](http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.0.Beta2/lettuce-4.0.Beta2.jar)
  * [Version 3.3.Final](http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/3.3.Final/lettuce-3.3.Final.jar)
  * [Version 3.3.Beta1](http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/3.3.Beta1/lettuce-3.3.Beta1.jar)
  * [Version 4.0.Beta1](http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.0.Beta1/lettuce-4.0.Beta1.jar)
