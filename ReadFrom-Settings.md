@@ -1,4 +1,4 @@
-The ReadFrom setting describes how lettuce routes read operations to the members of a Redis cluster. 
+The ReadFrom setting describes how lettuce routes read operations to the members of a Redis Cluster. 
 
 By default, lettuce routes its read operations to the master node. Reading from the master returns the most recent version of the data because write operations are issued to the single master node. Reading from masters guarantees strong consistency.
 
