@@ -20,7 +20,7 @@ Use `SLAVE` to read explicitly from slaves and reduce read load on the master no
 
 ## Read from settings
 
-All read from settings except `MASTER` may return stale data because slaves replication is asynchronous and requires some delay. You need to ensure that your application can tolerate stale data.
+All `ReadFrom` settings except `MASTER` may return stale data because slaves replication is asynchronous and requires some delay. You need to ensure that your application can tolerate stale data.
 
 | Setting            | Description              |
 |--------------------|--------------------------|
