@@ -13,8 +13,7 @@ lettuce ships with two predefined codecs:
 * `com.lambdaworks.redis.codec.ByteArrayCodec` - use `byte[]` for keys and values
 * `com.lambdaworks.redis.codec.Utf8StringCodec` - use Strings for keys and values and convert Strings using UTF-8 to store them within Redis
 
-Publish/Subscribe connections use channel names and patterns for keys,
-messages are treated as values.
+Publish/Subscribe connections use channel names and patterns for keys; messages are treated as values.
 
 Keys and values can be encoded independently from each other which means the key can be a `java.lang.String` while the value is a `byte[]`. Many other constellations are possible like:
 
@@ -27,13 +26,25 @@ Keys and values can be encoded independently from each other which means the key
 The `RedisCodec` interface accepts and returns `ByteBuffer`s for data interchange. A `ByteBuffer` is not opinionated about the source of the underlying bytes. The `byte[]` interface of lettuce 3.x required the user to provide an array with the exact data for interchange. So if you have an array where you want to use only a subset, you're required to create a new instance of a byte array and copy the data. The same applies if you have a different byte source (e.g. netty's `ByteBuf` or an NIO `ByteBuffer`). The `ByteBuffer`s for decoding are pointers to the underlying data. `ByteBuffer`s for encoding data can be either pure pointers or allocated memory. lettuce does not free any memory (such as pooled buffers).
 
 ## Diversity in Codecs
-Like in every other segment of technology, there is no one-fits-it-all solution when it comes to Codecs. Redis data structures provide a variety of
+As in every other segment of technology, there is no one-fits-it-all solution when it comes to Codecs. Redis data structures provide a variety of
 The key and value limitation of codecs is intentionally and a balance amongst convenience and simplicity. The Redis API allows much more variance in encoding and decoding particular data elements. A good example is Redis hashes. A hash is identified by its key but stores another key/value pairs. The keys of the key-value pairs could be encoded using a different approach than the key of the hash. Another different approach might be to use different encodings between lists and sets. Using a base codec (such as UTF-8 or byte array) and performing an own conversion on top of the base codec is often the better idea.
-
 
 ## Multi-Threading
 A key point in Codecs is that Codecs are shared resources and can be used by multiple threads. Your
 Codec needs to be thread-safe (by shared-nothing, pooling or synchronization). Every logical lettuce connection uses its codec instance. Codec instances are shared as soon as multiple threads are issuing commands or if you use Redis Cluster.
+
+## Compression
+Compression can be a good idea when storing larger chunks of data within Redis. Any textual data structures (such as JSON or XML) are suited for compression. Compression is handled at Codec-level which means you do not have to change your application to apply compression. The `CompressionCodec` provides basic and transparent compression for values using either GZIP or Deflate compression:
+
+```java
+RedisCommands<String, Object> connection = client.connect(
+                CompressionCodec.valueCompressor(new SerializedObjectCodec(), CompressionCodec.CompressionType.GZIP)).sync(); 
+
+RedisCommands<String, String> connection = client.connect(
+                CompressionCodec.valueCompressor(new Utf8StringCodec(), CompressionCodec.CompressionType.DEFLATE)).sync(); 
+```
+
+Compression can be used with any codec, the compressor just wraps the inner `RedisCodec` and compresses/decompresses the data that is interchanged. You can build your own compressor the same way as you can provide own codecs.
 
 ### Examples
 
