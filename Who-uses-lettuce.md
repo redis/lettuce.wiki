@@ -1,0 +1,8 @@
+This page lists the organizations who use lettuce in their projects or products. Make sure to sort the list alphabetically and keep the list up-to-date.
+
+* [1&1](http://1und1.de)
+* [Hibernate OGM](http://hibernate.org/ogm/) provides Java Persistence (JPA) support for NoSQL solutions.
+* [Kaufland Informationssysteme](www.kaufland.de/it)
+* [Ratpack](http://ratpack.io) is a simple, capable, toolkit for creating high performance web applications
+* [Spinach](https://github.com/mp911de/spinach) is a scalable thread-safe [Disque](https://github.com/antirez/disque) client providing both synchronous and asynchronous connections.
+* [Spring Data Redis](http://projects.spring.io/spring-data-redis/) is part of the larger [Spring Data](http://projects.spring.io/spring-data/) family, provides easy configuration and access to Redis from Spring applications.
