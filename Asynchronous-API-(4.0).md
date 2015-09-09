@@ -152,7 +152,7 @@ Connecting to Redis is insanely simple:
 
 ```java
 RedisClient client = new RedisClient("localhost", 6379);
-RedisStringAsyncCommands<String, String> commands = client.connect().async();
+RedisAsyncCommands<String, String> commands = client.connect().async();
 ```
 
 In the next step, obtaining a value from a key requires the `GET` operation:
@@ -382,7 +382,7 @@ Retrying futures and recovery using futures is not part of the Java 8 `Completea
 **Basic operations**
 
 ```java
-RedisStringAsyncCommands<String, String> async = client.connect().async();
+RedisAsyncCommands<String, String> async = client.connect().async();
 RedisFuture<String> set = async.set("key", "value");
 RedisFuture<String> get = async.get("key");
 
@@ -393,7 +393,7 @@ get.get() == "value"
  **Waiting for a future with a timeout**
 
  ```java
- RedisStringAsyncCommands<String, String> async = client.connect().async();
+ RedisAsyncCommands<String, String> async = client.connect().async();
  RedisFuture<String> set = async.set("key", "value");
  RedisFuture<String> get = async.get("key");
 
