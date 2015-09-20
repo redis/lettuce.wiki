@@ -94,7 +94,7 @@ See [[Cluster-specific Client options|Client-options#cluster-specific-options]]
 ```java
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").build();
 
-RedisClusterClient clusterClient = new RedisClusterClient(rediUri);
+RedisClusterClient clusterClient = RedisClusterClient.create(rediUri);
 StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
 RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
 
@@ -106,7 +106,7 @@ clusterClient.shutdown();
 
 **Enabling regular cluster topology view updates**
 ```java
-RedisClusterClient clusterClient = new RedisClusterClient(RedisURI.Builder.redis("localhost").build());
+RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.Builder.redis("localhost").build());
 clusterClient.setOptions(new ClusterClientOptions.Builder()
                                            .refreshClusterView(true)
                                            .refreshPeriod(1, TimeUnit.MINUTE)
@@ -126,7 +126,7 @@ clusterClient.shutdown();
 ```java
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").build();
 
-RedisClusterClient clusterClient = new RedisClusterClient(rediUri);
+RedisClusterClient clusterClient = RedisClusterClient.create(rediUri);
 StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
 
 RedisClusterCommands<String, String> node1 = connection.getConnection("host", 7379).sync();
