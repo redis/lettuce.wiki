@@ -167,7 +167,7 @@ lettuce exposes its observables on the Standalone, Sentinel, Publish/Subscribe a
 Connecting to Redis is insanely simple:
 
 ```java
-RedisClient client = new RedisClient("localhost", 6379);
+RedisClient client = RedisClient.create("redis://localhost");
 RedisStringReactiveCommands<String, String> commands = client.connect().reactive();
 ```
 
