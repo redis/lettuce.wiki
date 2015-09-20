@@ -151,7 +151,7 @@ lettuce exposes its futures on the Standalone, Sentinel, Publish/Subscribe and C
 Connecting to Redis is insanely simple:
 
 ```java
-RedisClient client = new RedisClient("localhost", 6379);
+RedisClient client = RedisClient.create("redis://localhost");
 RedisAsyncCommands<String, String> commands = client.connect().async();
 ```
 
