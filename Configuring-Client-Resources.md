@@ -1,10 +1,10 @@
-Client Resources are configuration settings for the client related to performance, concurrency, and events. A vast part of `ClientResources` are thread pools (`EventLoopGroup`s and `EventExecutorGroup`) that are used to feed the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
+Client Resources are configuration settings for the client related to performance, concurrency, and events. A vast part of `ClientResources` are thread pools (`EventLoopGroup`s and `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
 
 `ClientResources` are stateful and need to be shut down if they are supplied from outside the client.
 
 ## Creating `ClientResources`
 
-Instances of `ClientResources` are required to be immutable. Instances can be created by different patterns.
+Instances of `ClientResources` are required to be immutable. You can create instances using two different patterns:
 
 **The `create()` factory method**
 
@@ -18,7 +18,7 @@ This approach fits the most needs.
 
 **Resources builder**
 
-You can build instances of `DefaultClientResources` by using the embedded builder. It is designed to apply the builder arguments in a fluent fashion and then create the ClientResources at the end:
+You can build instances of `DefaultClientResources` by using the embedded builder. It is designed to configure the resources to your needs. The builder accepts the configuration in a fluent fashion and then creates the ClientResources at the end:
 
 ```java
 ClientResources res = new DefaultClientResources.Builder().
@@ -27,11 +27,9 @@ ClientResources res = new DefaultClientResources.Builder().
                         .build()
 ```
 
-The builder accepts besides the thread pool sizes as well shared `EventLoopGroup`s and a shared `EventExecutorGroup`. These are advanced settings.
-
 ## Using and reusing `ClientResources`
 
-A `RedisClient` and `RedisClusterClient` can be created without passing `ClientResources` upon creation. The resources are exclusive to the client and are managed by the client itself. Upon a `shutdown()` of the client instance `ClientResources` are shut down.
+A `RedisClient` and `RedisClusterClient` can be created without passing `ClientResources` upon creation. The resources are exclusive to the client and are managed itself by the client. When calling `shutdown()` of the client instance `ClientResources` are shut down.
 
 ```java
 RedisClient client = RedisClient.create();
@@ -39,7 +37,7 @@ RedisClient client = RedisClient.create();
 client.shutdown();
 ```
 
-If you need multiple instances of a client or you want to provide existing thread infrastructure, you can configure a shared `ClientResources` instance with the builder. The shared client resources are passed upon creation to the client:
+If you require multiple instances of a client or you want to provide existing thread infrastructure, you can configure a shared `ClientResources` instance using the builder. The shared client resources can be passed upon client creation:
 
 ```java
 ClientResources res = DefaultClientResources.create();
@@ -54,6 +52,8 @@ Shared client resources are never shut down by the client. Same applies for shar
 
 ## Configuration settings
 
+The basic configuration options are listed in the table below:
+
 <table>
   <tr>
     <th>Name</th>
@@ -63,7 +63,7 @@ Shared client resources are never shut down by the client. Same applies for shar
   <tr>
     <td><strong>I/O Thread Pool Size</strong></td>
     <td><code>ioThreadPoolSize</code></td>
-    <td><code>Runtime#availableProcessors()</code></td>
+    <td>Number of processors</td>
   </tr>
   <tr>
     <td colspan="3">The number of threads in the I/O thread pools. The number defaults to the number of available processors that the runtime returns (which, as a well-known fact, sometimes does not represent the actual number of processors). Every thread represents an internal event loop where all I/O tasks are run. The number does not reflect the actual number of I/O threads because the client requires different thread pools for Network (NIO) and Unix Domain Socket (EPoll) connections. The minimum I/O threads are <code>3</code>. A pool with fewer threads can cause undefined behavior.</td>
@@ -71,10 +71,22 @@ Shared client resources are never shut down by the client. Same applies for shar
   <tr>
     <td><strong>Computation Thread Pool Size</strong></td>
     <td><code>computationThreadPoolSize</code></td>
-    <td><code>Runtime#availableProcessors()</code></td>
+    <td>Number of processors</td>
   </tr>
   <tr>
-    <td colspan="3">The number of threads in the computation thread pool. The number defaults to the number of available processors that the runtime returns (which, as a well-known fact, sometimes does not represent the actual number of processors). Every thread represents an internal event loop where all computation tasks are run. The minimum I/O threads are <code>3</code>. A pool with fewer threads can cause undefined behavior.</td>
+    <td colspan="3">The number of threads in the computation thread pool. The number defaults to the number of available processors that the runtime returns (which, as a well-known fact, sometimes does not represent the actual number of processors). Every thread represents an internal event loop where all computation tasks are run. The minimum computation threads are <code>3</code>. A pool with fewer threads can cause undefined behavior.</td>
+  </tr>
+</table>
+
+## Advanced settings
+
+Values for the advanced options are listed in the table below and should not be changed unless there is a truly good reason to do so.
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Method</th>
+    <th>Default</th>
   </tr>
   <tr>
     <td><strong>Provider for EventLoopGroup</strong></td>
@@ -82,7 +94,7 @@ Shared client resources are never shut down by the client. Same applies for shar
     <td>none</td>
   </tr>
   <tr>
-    <td colspan="3">For those who want to reuse existing netty infrastructure or the total control over the thread pools, the <code>EventLoopGroupProvider</code> API provides a way to do so. <code>EventLoopGroup</code>s are obtained and managed by an <code>EventLoopGroupProvider</code>. A provided <code>EventLoopGroupProvider</code> is not managed by the client/resources shut down and needs to be shutdown outside the client.</td>
+    <td colspan="3">For those who want to reuse existing netty infrastructure or the total control over the thread pools, the <code>EventLoopGroupProvider</code> API provides a way to do so. <code>EventLoopGroup</code>s are obtained and managed by an <code>EventLoopGroupProvider</code>. A provided <code>EventLoopGroupProvider</code> is not managed by the client and needs to be shutdown once you do not longer need the resources.</td>
   </tr>
   <tr>
     <td><strong>Provided EventExecutorGroup</strong></td>
@@ -90,6 +102,38 @@ Shared client resources are never shut down by the client. Same applies for shar
     <td>none</td>
   </tr>
   <tr>
-    <td colspan="3">For those who want to reuse existing netty infrastructure or the total control over the thread pools can provide an existing <code>EventExecutorGroup</code> to the client resources. A provided <code>EventExecutorGroup</code> is not managed by the client/resources shut down and needs to be shutdown outside the client.</td>
+    <td colspan="3">For those who want to reuse existing netty infrastructure or the total control over the thread pools can provide an existing <code>EventExecutorGroup</code> to the client resources. A provided <code>EventExecutorGroup</code> is not managed by the client and needs to be shutdown once you do not longer need the resources.</td>
+  </tr>
+  <tr>
+    <td><strong>Event bus</strong></td>
+    <td><code>eventBus</code></td>
+    <td><code>DefaultEventBus</code></td>
+  </tr>
+  <tr>
+    <td colspan="3">The event bus system is used to transport events from the client to subscribers. Events are about connection state changes, metrics, and more. Events are published using a RxJava subject and the default implementation drops events on backpressure. You can also publish  your own events. If you wish to do so, make sure that your events implement the `Event` marker interface.</td>
+  </tr>
+  <tr>
+    <td><strong>Command latency collector options</strong></td>
+    <td><code>commandLatencyCollectorOptions</code></td>
+    <td><code>DefaultCommandLatencyCollectorOptions</code></td>
+  </tr>
+  <tr>
+    <td colspan="3">The client can collect latency metrics during while dispatching commands. The options allow to configure the percentiles, level of metrics (per connection or server) and whether the metrics are cumulative or reset after obtaining these. Command latency collection is enabled by default and can be disabled by setting <code>commandLatencyPublisherOptions(...)</code> to <code>DefaultEventPublisherOptions.disabled()</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Command latency collector</strong></td>
+    <td><code>commandLatencyCollector</code></td>
+    <td><code>DefaultCommandLatencyCollector</code></td>
+  </tr>
+  <tr>
+    <td colspan="3">The client can collect latency metrics during while dispatching commands. Command latency metrics is collected on connection or server level. Command latency collection is enabled by default and can be disabled by setting <code>commandLatencyCollectorOptions(...)</code> to <code>DefaultCommandLatencyCollectorOptions.disabled()</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Latency event publisher options</strong></td>
+    <td><code>commandLatencyPublisherOptions</code></td>
+    <td><code>DefaultEventPublisherOptions</code></td>
+  </tr>
+  <tr>
+    <td colspan="3">Command latencies can be published using the event bus. Latency events are emitted by default every 10 minutes. Event publishing can be disabled by setting <code>commandLatencyPublisherOptions(...)</code> to <code>DefaultEventPublisherOptions.disabled()</code>.</td>
   </tr>
 </table>
