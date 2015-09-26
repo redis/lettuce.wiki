@@ -19,6 +19,7 @@
 * [[ReadFrom Settings]]
 
 **Advanced usage**
+* [[Configuring Client Resources]]
 * [[Client options]]
 * [[SSL Connections|SSL-Connections]]
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
