@@ -100,7 +100,7 @@ The latency metrics provide following statistics:
 
 **First Response Latency**
 
-The first response latency measuring begins at the moment the command sending begins (command flush on the netty event loop). That is not the time at when at which the command was issued from the client API. The latency time recording ends at the moment the client receives the first command bytes and starts to process the command response. Both conditions must be met to end the latency recording. The client could be busy with processing the previous command while the first bytes are already available to read. That scenario would be a good time to file an [issue|https://github.com/mp911de/lettuce/issues] for improving the client performance :smile:. The first response latency value is good to determine the lag/network performance and can give a hint on the client and server performance.
+The first response latency measuring begins at the moment the command sending begins (command flush on the netty event loop). That is not the time at when at which the command was issued from the client API. The latency time recording ends at the moment the client receives the first command bytes and starts to process the command response. Both conditions must be met to end the latency recording. The client could be busy with processing the previous command while the first bytes are already available to read. That scenario would be a good time to file an [[issue|https://github.com/mp911de/lettuce/issues]] for improving the client performance :smile:. The first response latency value is good to determine the lag/network performance and can give a hint on the client and server performance.
 
 **Completion Latency**
 
