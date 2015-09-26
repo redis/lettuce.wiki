@@ -1,10 +1,10 @@
-Client Resources are configuration settings for the client related to performance, concurrency, and events. A vast part of `ClientResources` are thread pools (`EventLoopGroup`s and `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
+Client Resources are configuration settings for the client related to performance, concurrency, and events. A vast part of client resources consists of thread pools (`EventLoopGroup`s and a `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
 
-`ClientResources` are stateful and need to be shut down if they are supplied from outside the client.
+Client resources are stateful and need to be shut down if they are supplied from outside the client.
 
-## Creating `ClientResources`
+## Creating client resources
 
-Instances of `ClientResources` are required to be immutable. You can create instances using two different patterns:
+Client resources are required to be immutable. You can create instances using two different patterns:
 
 **The `create()` factory method**
 
@@ -110,7 +110,7 @@ Values for the advanced options are listed in the table below and should not be 
     <td><code>DefaultEventBus</code></td>
   </tr>
   <tr>
-    <td colspan="3">The event bus system is used to transport events from the client to subscribers. Events are about connection state changes, metrics, and more. Events are published using a RxJava subject and the default implementation drops events on backpressure. You can also publish  your own events. If you wish to do so, make sure that your events implement the `Event` marker interface.</td>
+    <td colspan="3">The event bus system is used to transport events from the client to subscribers. Events are about connection state changes, metrics, and more. Events are published using a RxJava subject and the default implementation drops events on backpressure. Learn more about the [[Reactive API|Reactive API (4.0)]]. You can also publish  your own events. If you wish to do so, make sure that your events implement the <code>Event</code> marker interface.</td>
   </tr>
   <tr>
     <td><strong>Command latency collector options</strong></td>
