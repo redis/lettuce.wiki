@@ -113,4 +113,4 @@ When using Redis Cluster, you might want to know when the cluster topology chang
 
 The cluster topology changed event carries the topology view before and after the change. 
 
-Make sure, you enabled cluster topology refreshes in the [[Client options|Client-options#cluster-topology-refresh]]
+Make sure, you enabled cluster topology refresh in the [[Client options|Client-options#cluster-topology-refresh]].
