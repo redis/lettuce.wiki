@@ -1,8 +1,8 @@
-Client Resources are configuration settings for the client related to performance, concurrency, and events. A vast part of client resources consists of thread pools (`EventLoopGroup`s and a `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
+Client resources are configuration settings for the client related to performance, concurrency, and events. A vast part of Client resources consists of thread pools (`EventLoopGroup`s and a `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
 
 Client resources are stateful and need to be shut down if they are supplied from outside the client.
 
-## Creating client resources
+## Creating Client resources
 
 Client resources are required to be immutable. You can create instances using two different patterns:
 
@@ -37,7 +37,7 @@ RedisClient client = RedisClient.create();
 client.shutdown();
 ```
 
-If you require multiple instances of a client or you want to provide existing thread infrastructure, you can configure a shared `ClientResources` instance using the builder. The shared client resources can be passed upon client creation:
+If you require multiple instances of a client or you want to provide existing thread infrastructure, you can configure a shared `ClientResources` instance using the builder. The shared Client resources can be passed upon client creation:
 
 ```java
 ClientResources res = DefaultClientResources.create();
@@ -47,7 +47,7 @@ client.shutdown();
 res.shutdown();
 ```
 
-Shared client resources are never shut down by the client. Same applies for shared `EventLoopGroupProvider`s that are an abstraction to provide `EventLoopGroup`s.
+Shared Client resources are never shut down by the client. Same applies for shared `EventLoopGroupProvider`s that are an abstraction to provide `EventLoopGroup`s.
 
 
 ## Configuration settings
@@ -102,7 +102,7 @@ Values for the advanced options are listed in the table below and should not be 
     <td>none</td>
   </tr>
   <tr>
-    <td colspan="3">For those who want to reuse existing netty infrastructure or the total control over the thread pools can provide an existing <code>EventExecutorGroup</code> to the client resources. A provided <code>EventExecutorGroup</code> is not managed by the client and needs to be shutdown once you do not longer need the resources.</td>
+    <td colspan="3">For those who want to reuse existing netty infrastructure or the total control over the thread pools can provide an existing <code>EventExecutorGroup</code> to the Client resources. A provided <code>EventExecutorGroup</code> is not managed by the client and needs to be shutdown once you do not longer need the resources.</td>
   </tr>
   <tr>
     <td><strong>Event bus</strong></td>
