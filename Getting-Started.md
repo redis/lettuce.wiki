@@ -10,7 +10,7 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>biz.paluch.redis</groupId>
     <artifactId>lettuce</artifactId>
-    <version>3.2.Final</version>
+    <version>3.3.1.Final</version>
 </dependency>
 ```
 
@@ -21,7 +21,7 @@ Add these lines to file ivy.xml:
 ```xml
 <ivy-module>
   <dependencies>
-    <dependency org="biz.paluch.redis" name="lettuce" rev="3.2.Final"/>
+    <dependency org="biz.paluch.redis" name="lettuce" rev="3.3.1.Final"/>
   </dependencies>
 </ivy-module>
 ```
@@ -32,7 +32,7 @@ Add these lines to file build.gradle:
 
 ```
 dependencies {
-  compile 'biz.paluch.redis:lettuce:3.2.Final'
+  compile 'biz.paluch.redis:lettuce:3.3.1.Final'
 }
 ```
 
