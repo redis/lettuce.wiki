@@ -626,6 +626,10 @@ Map 2: OK (RxComputationThreadPool-3)
 
 Schedulers allow direct scheduling of operations. Refer to the [RxJava documentation](https://github.com/ReactiveX/RxJava/wiki/Scheduler#using-schedulers) for further information.
 
+## Redis Transactions
+
+See [Transactions](Transactions#transactions-using-the-reactive-api).
+
 ### Other examples
 
 **Blocking example**
