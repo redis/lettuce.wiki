@@ -10,25 +10,19 @@ Welcome to the lettuce wiki! You can find topics in the sidebar on the right.
 | Introducing lettuce - why it's built and what it does | How to contribute | A step-by-step guide to use lettuce | Detailed technical documentation on lettuce |
 
 
-This wiki and the [README](https://github.com/mp911de/lettuce#readme) document contains a
-lot of information, please take your time and read these instructions carefully.
+## 3.x and 4.x branching policy
 
-If you run into any trouble, you may start with [getting started](https://github.com/mp911de/lettuce/wiki/Getting-Started).
+lettuce is available in two major versions. The 3.x stream and the 4.x stream. Both streams are maintained. The 4.x stream introduced breaking changes, as a user of 3.x you might be interested in the [[Migration guide from 3.x to 4.x|Migration-from-3.x-to-4.x]]. 
 
-We provide [detailed changes for each lettuce release](https://github.com/mp911de/lettuce/releases).
+Following rules should give a guidance for the stream in which a particular change is done:
 
-Be sure to read the [CONTRIBUTING](https://github.com/mp911de/lettuce/blob/master/CONTRIBUTING.md)
-guidelines before reporting a new lettuce issue or open a pull request.
+**Changes affecting both streams**
+* New Redis commands (such as `HSTRLEN`)
+* Bugfixes
 
-If you have any questions about the lettuce usage or want to share some information with the
-community, please go to one of the following places:
+**Changes for the 4.x stream only**
+* New Redis paradigms
+* Enriching the API (such as multi-key command execution in the Cluster API)
+* Technical improvements to the client (such as the [[Reactive API|Reactive API (4.0)]])
 
-* [Google group](http://groups.google.com/group/lettuce-redis-client-users)
-* [![Join the chat at https://gitter.im/mp911de/lettuce](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/mp911de/lettuce?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) for chatting
-
-More resources:
-
-* [Javadoc](http://redis.paluch.biz/apidocs/index.html)
-* Build status: [Snap CI](https://snap-ci.com/mp911de/lettuce/branch/master) • [Travis CI](https://travis-ci.org/mp911de/lettuce)
-* All versions: [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22biz.paluch.redis%22%20AND%20a%3A%22lettuce%22)
-* Snapshots: [Sonatype OSS Repository](https://oss.sonatype.org/#nexus-search;gav~biz.paluch.redis~lettuce~~~) 
+The 3.x stream will be maintained at least until end of 2016.
