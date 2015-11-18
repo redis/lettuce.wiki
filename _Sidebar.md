@@ -1,9 +1,9 @@
 **Intro**
 * [[About lettuce]]
 
-**Getting Started**
-* [[Getting-Started (3.x)|Getting-Started]]
-* [[Getting Started (4.x)]]
+**Getting started**
+* [[Getting started (3.x)|Getting-started]]
+* [[Getting started (4.x)]]
 * [[Migration from 3.x to 4.x]]
 * [[Basic usage]]
 * [[Asynchronous API (3.x)|Asynchronous-Connections]]
