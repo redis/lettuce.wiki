@@ -1,3 +1,5 @@
+RedisURI
+
 Connections to a Redis Standalone, Sentinel, or Cluster require a specification of the connection details. The unified form is `RedisURI`. You can provide the database, password and timeouts within the `RedisURI`. You have following possibilities to create a `RedisURI`:
 
 1. Use an URI:
@@ -26,7 +28,7 @@ Connections to a Redis Standalone, Sentinel, or Cluster require a specification 
 
 **Redis Sentinel**
 
-&nbsp;&nbsp;&nbsp;&nbsp;*redis-sentinel* **://** [*password*@] *host1*[:*port1*] [, *host2*[:*port2*]] [, *hostN*[:*portN*]] [**/** *database*][**?** [*timeout=timeout*[*d|h|m|s|ms|us|ns*]] [&*sentinelMasterId=sentinelMasterId*] [&*database=database*]]
+&nbsp;&nbsp;&nbsp;&nbsp;*redis-sentinel* **://** [*password*@] *host1*[**:** *port1*] [, *host2*[**:** *port2*]] [, *hostN*[**:** *portN*]] [**/** *database*][**?** [*timeout=timeout*[*d|h|m|s|ms|us|ns*]] [&*sentinelMasterId=sentinelMasterId*] [&*database=database*]]
 
 **Schemes**
 
