@@ -9,7 +9,7 @@ Redis supports 400+ commands. These commands are grouped within multiple interfa
 | Redis Sentinel   | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Redis Cluster    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Redis Advanced Cluster | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| Cluster Node-Selection | :no_entry: | :clock1: | :white_check_mark: | :clock1: |
+| Cluster Node-Selection | :no_entry: | :white_check_mark: | :white_check_mark: | :clock1: |
 | Connection Pool | :no_entry: | :white_check_mark: | :white_check_mark: | :no_entry: |
 
 
