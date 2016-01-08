@@ -53,7 +53,7 @@ RedisClient client = new RedisClient(rediUri);
 **SSL RedisURI**
 ```java
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withSsl(true).withPassword("authentication").withDatabase(2).build();
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = new RedisClient(redisUri);
 ```
 
 **String RedisURI**
