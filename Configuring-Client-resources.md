@@ -42,12 +42,14 @@ If you require multiple instances of a client or you want to provide existing th
 ```java
 ClientResources res = DefaultClientResources.create();
 RedisClient client = RedisClient.create(res);
+RedisClusterClient clusterClient = RedisClusterClient.create(res, seedUris);
 ...
 client.shutdown();
+clusterClient.shutdown();
 res.shutdown();
 ```
 
-Shared Client resources are never shut down by the client. Same applies for shared `EventLoopGroupProvider`s that are an abstraction to provide `EventLoopGroup`s.
+Shared `ClientResources` are never shut down by the client. Same applies for shared `EventLoopGroupProvider`s that are an abstraction to provide `EventLoopGroup`s.
 
 
 ## Configuration settings
