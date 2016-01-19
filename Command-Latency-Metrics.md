@@ -4,13 +4,13 @@ Each command is tracked with:
 
 * Execution count
 * Latency to first response (min, max, percentiles)
-* Latency to complete (min, max, quantiles)
-* in microsecond resolution
+* Latency to complete (min, max, percentiles)
 
-Command latencies are tracked on remote endpoint (distinction by host and port or socket path) and command type level (`GET`, `SET`, ...). It is also possible to track command latencies on a per-connection level instead a 
-per-server level (see `DefaultCommandLatencyCollectorOptions`).
+Command latencies are tracked on remote endpoint (distinction by host and port or socket path) and command type level (`GET`, `SET`, ...). It is possible to track command latencies on a per-connection level (see `DefaultCommandLatencyCollectorOptions`).
  
-Command latencies are transported using Events on the `EventBus`. The `EventBus` can be obtained from the [[ClientResources|Configuring Client resources]] of the client instance. Please keep in mind that the `EventBus` is used for various event types. Filter these if you're interested only in particular event types.
+Command latencies are transported using Events on the `EventBus`. The `EventBus` can be obtained from 
+the [[ClientResources|Configuring Client resources]] of the client instance. Please keep in mind that the `EventBus` is used for various 
+event types. Filter on the event type if you're interested only in particular event types.
 
 ```java
 RedisClient client = RedisClient.create();
@@ -22,13 +22,20 @@ Subscription subscription = eventBus.get()
                 .subscribe(e -> System.out.println(e.getLatencies()));
 ```
 
-The `EventBus` uses rx-java to publish events. This example prints the received latencies to `stdout`. The interval and
-the collection of command latency metrics can be configured in the `ClientResources`.
+The `EventBus` uses rx-java to publish events. This example prints the received latencies to `stdout`. The interval and the collection of command latency metrics can be configured in the `ClientResources`.
 
 ### Disabling command latency metrics
 
 To disable metrics collection, use own `ClientResources` with a disabled `DefaultCommandLatencyCollectorOptions`:
 
+```java
+ClientResources res = new DefaultClientResources
+        .Builder()
+        .commandLatencyCollectorOptions(DefaultCommandLatencyCollectorOptions.disabled())
+        .build();
+        
+RedisClient client = RedisClient.create(res);
+```
 
 ## CommandLatencyCollector Options
 
@@ -121,7 +128,6 @@ The following settings are available to configure from `DefaultEventPublisherOpt
     <td colspan="3">The interval for the event publishing.</td>
   </tr>
 </table>
-
 
 
 
