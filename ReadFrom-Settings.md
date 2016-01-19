@@ -50,12 +50,14 @@ The primary connection point is the Sentinel monitored master node.
 RedisURI sentinelUri = RedisURI.Builder.sentinel("sentinel-host", 26379, "master-name").build();
 RedisClient client = RedisClient.create();
 
-StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(client,
-            new Utf8StringCodec(), sentinelUri);
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(
+            client,
+            new Utf8StringCodec(), 
+            sentinelUri);
 
 connection.setReadFrom(ReadFrom.SLAVE);
-connection.sync().get("key");
-...
+
+connection.sync().get("key"); // Slave read
 
 connection.close();
 client.shutdown();
@@ -73,12 +75,14 @@ The node used within the `RedisURI` is the primary connection point.
 RedisURI masterUri = RedisURI.Builder.redis("master-host", 6379).build();
 RedisClient client = RedisClient.create();
 
-StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(client,
-            new Utf8StringCodec(), masterUri);
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(
+            client,
+            new Utf8StringCodec(), 
+            masterUri);
 
 connection.setReadFrom(ReadFrom.SLAVE);
-connection.sync().get("key");
-...
+
+connection.sync().get("key"); // Slave read
 
 connection.close();
 client.shutdown();
