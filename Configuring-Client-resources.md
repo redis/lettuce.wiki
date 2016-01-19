@@ -51,6 +51,19 @@ res.shutdown();
 
 Shared `ClientResources` are never shut down by the client. Same applies for shared `EventLoopGroupProvider`s that are an abstraction to provide `EventLoopGroup`s.
 
+### Why `Runtime.getRuntime().availableProcessors()` * 3? 
+
+Netty requires different `EventLoopGroup`s for NIO (TCP) and for EPoll (Unix Domain Socket) connections. 
+One additional `EventExecutorGroup` is used to perform computation tasks. `EventLoopGroup`s are started
+lazily to allocate Threads on-demand.
+
+### Shutdown
+
+Every client instance requires a call to `shutdown()` to clear used resources. Clients with dedicated `ClientResources` 
+(i.e. no `ClientResources` passed within the constructor/`create`-method) will shut down `ClientResources` on their own.
+
+Client instances with using shared `ClientResources` (i.e. `ClientResources` passed using the constructor/`create`-method)
+won't shut down the `ClientResources` on their own. The `ClientResources` instance needs to be shut down once its not used anymore.
 
 ## Configuration settings
 
