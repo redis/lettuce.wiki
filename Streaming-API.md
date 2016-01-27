@@ -2,9 +2,9 @@ Streaming API
 =============
 
 Redis can contain a huge set of data. Collections can burst your memory, when the amount of data is too massive for your heap.
-Lettuce can return your collection data either as List/Set/Map or can push the data on StreamingChannel interfaces.
-StreamingChannels are similar to callback methods. Every method, which can return bulk data (except transactions/multi and some
-config methods) specifies beside a regular method with a collection return class also method which accepts a StreamingChannel.
+Lettuce can return your collection data either as List/Set/Map or can push the data on `StreamingChannel` interfaces.
+
+`StreamingChannel`s are similar to callback methods. Every method, which can return bulk data (except transactions/multi and some config methods) specifies beside a regular method with a collection return class also method which accepts a `StreamingChannel.` Lettuce interacts with a `StreamingChannel` as the data arrives so data can be processed while the command is running and is not yet completed.
 
 There are 4 StreamingChannels accepting different data types:
 
