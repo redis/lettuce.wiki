@@ -40,7 +40,7 @@ If this flag is `true` the reconnect will be suspended on protocol errors. The r
 Reconnection can be activated again, but there is no public API to obtain the `ConnectionWatchdog` instance. 
 
 ```java
- RedisAsyncConnectionImpl<String, String> connection = (RedisAsyncConnectionImpl) client.connectAsync(redisUri);
+RedisAsyncConnectionImpl<String, String> connection = (RedisAsyncConnectionImpl) client.connectAsync(redisUri);
 
 Channel channel = (Channel) ReflectionTestUtils.getField(connection.getChannelWriter(), "channel");
 ConnectionWatchdog connectionWatchdog = channel.pipeline().get(ConnectionWatchdog.class);
@@ -54,6 +54,17 @@ Request queue size
 Default value: `2147483647` (Integer#MAX_VALUE)
 
 Controls the per-connection request queue size. The command invocation will lead to a `RedisException` if the queue size is exceeded. Setting the `requestQueueSize` to a lower value will lead earlier to exceptions during overload or while the connection is in a disconnected state. A higher value means hitting the boundary will take longer to occur, but more requests will potentially be queued up and more heap space is used.
+
+Disconnected behavior
+------------------
+Default value: `DEFAULT`
+
+A connection can behave in a disconnected state in various ways. The auto-connect feature allows in particular to retrigger commands that have been queued while a connection is disconnected. The disconnected behavior setting allows a fine-grained control over the behavior. Following settings are available:
+
+* `DEFAULT`: Accept commands when auto-reconnect is enabled, reject commands when auto-reconnect is disabled.
+* `ACCEPT_COMMANDS`: Accept commands in disconnected state.
+* `REJECT_COMMANDS`: Reject commands in disconnected state.
+
 
 ## Cluster-specific options
 
@@ -82,6 +93,12 @@ Default value: `60 SECONDS`
 
 Set the period between the refresh job runs. The effective period cannot be changed once the refresh job is active. Changes to the value will be ignored.
 
+Limitation of cluster redirects
+-------------------------------
+Default value: `5`
+
+When the assignment of a slot-hash is moved in a Redis Cluster and a client requests a key that is located on the moved slot-hash, the Cluster node responds with a `-MOVED` response. In this case, the client follows the redirection and queries the cluster specified within the redirection. Under some circumstances, the redirection can be endless. To protect the client and also the Cluster, a limit of max redirects can be configured. Once the limit is reached, the `-MOVED` error is returned to the caller. This limit also applies for `-ASK` redirections in case a slot is set to `MIGRATING` state.
+
 Request queue size and cluster
-------------------
+------------------------------
 Clustered operations use multiple connections. The resulting overall-queue limit is `requestQueueSize * ((number of cluster nodes * 2) + 1)`.
