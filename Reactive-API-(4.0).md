@@ -178,7 +178,6 @@ commands.get("key").subscribe(new Action1<String>() {
         @Override
         public void call(String value) {
             System.out.println(value);
-
         }
     });
 ```
@@ -186,12 +185,12 @@ commands.get("key").subscribe(new Action1<String>() {
 Alternatively, written in Java 8 lambdas:
 
 ```java
-commands.get("key").subscribe(value -> {
-            System.out.println(value);
-        });
+commands
+   .get("key")
+   .subscribe(value -> System.out.println(value));
 ```
 
-The execution is handled asynchronously, and the invoking Thread can be used to processed in processing while the operation is completed on the netty EventLoop threads. Due its decoupled nature, the calling method can be left before the execution of the `Observable<T>` is finished. You need to synchronize the execution of the `Observable<T>` if you wish to wait for the `Observable<T>` to finish.
+The execution is handled asynchronously, and the invoking Thread can be used to processed in processing while the operation is completed on the Netty EventLoop threads. Due its decoupled nature, the calling method can be left before the execution of the `Observable<T>` is finished. You need to synchronize the execution of the `Observable<T>` if you wish to wait for the `Observable<T>` to finish.
 
 lettuce observables can be used within the context of observable chaining to load multiple keys asynchronously:
 
@@ -212,9 +211,10 @@ Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<S
 Alternatively, written in Java 8 lambdas:
 
 ```java
-Observable.just("Ben", "Michael", "Mark").flatMap(commands::get).subscribe(document -> {
-            System.out.println("Got value: " + document);
-        });
+Observable
+   .just("Ben", "Michael", "Mark")
+   .flatMap(commands::get)
+   .subscribe(document -> System.out.println("Got value: " + document));
 ```
 
 ## Hot and Cold Observables
@@ -313,12 +313,14 @@ Observable.just("Ben", "Michael", "Mark").groupBy(new Func1<String, String>() {
 Alternatively, written in Java 8 lambdas:
 
 ```java
-Observable.just("Ben", "Michael", "Mark").groupBy(key -> key.substring(0, 1)).subscribe(groupedObservable -> {
-    groupedObservable.toList().subscribe(
-    strings -> {
-        System.out.println("First character: " + groupedObservable.getKey() + ", elements: " + strings);
-    });
-});
+Observable
+   .just("Ben", "Michael", "Mark")
+   .groupBy(key -> key.substring(0, 1))
+   .subscribe(grouped -> 
+      grouped
+         .toList()
+         .subscribe(strings -> 
+            System.out.println("First character: " + grouped.getKey() + ", elements: " + strings)));
 ```
 
 The example prints the following lines:
@@ -465,13 +467,17 @@ Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<?
 Alternatively, written in Java 8 lambdas:
 
 ```java
-Observable.just("Ben", "Michael", "Mark").flatMap(key -> commands.get(key))
-    .retryWhen(attempts -> attempts.zipWith(Observable.range(1, 3), (throwable, integer) -> integer).flatMap(i -> {
-        {
+Observable
+   .just("Ben", "Michael", "Mark")
+   .flatMap(key -> commands.get(key))
+   .retryWhen(attempts -> 
+      attempts
+         .zipWith(Observable.range(1, 3), (throwable, integer) -> integer)
+         .flatMap(i -> {
             System.out.println("delay retry by " + i + " second(s)");
             return Observable.timer(i, TimeUnit.SECONDS);
-        }
-    })).subscribe();
+          }))
+   .subscribe();
 ```
 
 The attempts get passed into the `retryWhen()` method and zipped with the number of seconds to wait. The timer method is used to complete once its timer is done.
