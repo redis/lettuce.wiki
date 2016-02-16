@@ -31,6 +31,7 @@
 * [[Command Interfaces (4.x)|Command-Interfaces-(4.0)]]
 * [[Stateful Connections (4.x)|Stateful-connections-(4.0)]]
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
+* [[Connection Pooling]]
 * [[Custom commands|Custom-commands,-outputs-and-command-mechanics]]
 
 **Integration and Extension**
