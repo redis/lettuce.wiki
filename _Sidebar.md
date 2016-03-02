@@ -2,8 +2,8 @@
 * [[About lettuce]]
 
 **Getting started**
-* [[Getting started (3.x)|Getting-started]]
-* [[Getting started (4.x)]]
+* [[Getting started (3.x)]]
+* [[Getting started (4.x)|Getting started]]
 * [[Redis URI and connection details]]
 * [[Migration from 3.x to 4.x]]
 * [[Basic usage]]
