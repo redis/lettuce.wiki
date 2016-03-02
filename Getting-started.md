@@ -10,7 +10,7 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>biz.paluch.redis</groupId>
     <artifactId>lettuce</artifactId>
-    <version>3.3.1.Final</version>
+    <version>3.4.2.Final</version>
 </dependency>
 ```
 
@@ -21,7 +21,7 @@ Add these lines to file ivy.xml:
 ```xml
 <ivy-module>
   <dependencies>
-    <dependency org="biz.paluch.redis" name="lettuce" rev="3.3.1.Final"/>
+    <dependency org="biz.paluch.redis" name="lettuce" rev="3.4.2.Final"/>
   </dependencies>
 </ivy-module>
 ```
@@ -32,7 +32,7 @@ Add these lines to file build.gradle:
 
 ```
 dependencies {
-  compile 'biz.paluch.redis:lettuce:3.3.1.Final'
+  compile 'biz.paluch.redis:lettuce:3.4.2.Final'
 }
 ```
 
@@ -70,3 +70,4 @@ Do you want to see working examples?
 * [Redis Sentinel](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisUsingRedisSentinel.java)
 * [Redis Cluster](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisCluster.java)
 * [lettuce with Spring](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/SpringExample.java)
+* [lettuce with Spring Data](http://docs.spring.io/spring-data/redis/docs/current/reference/html/#redis:sentinel)
