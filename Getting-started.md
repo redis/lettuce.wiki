@@ -10,7 +10,7 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>biz.paluch.redis</groupId>
     <artifactId>lettuce</artifactId>
-    <version>3.4.2.Final</version>
+    <version>4.1.1.Final</version>
 </dependency>
 ```
 
@@ -21,7 +21,7 @@ Add these lines to file ivy.xml:
 ```xml
 <ivy-module>
   <dependencies>
-    <dependency org="biz.paluch.redis" name="lettuce" rev="3.4.2.Final"/>
+    <dependency org="biz.paluch.redis" name="lettuce" rev="4.1.1.Final"/>
   </dependencies>
 </ivy-module>
 ```
@@ -32,7 +32,7 @@ Add these lines to file build.gradle:
 
 ```
 dependencies {
-  compile 'biz.paluch.redis:lettuce:3.4.2.Final'
+  compile 'biz.paluch.redis:lettuce:4.1.1.Final'
 }
 ```
 
@@ -52,10 +52,11 @@ import com.lambdaworks.redis.*;
 and now, write your code:
 
 ```java
-RedisClient redisClient = new RedisClient(RedisURI.create("redis://password@localhost:6379/0"));
-RedisConnection<String, String> connection = redisClient.connect();
+RedisClient redisClient = RedisClient.create("redis://password@localhost:6379/0");
+StatefulRedisConnection<String, String> connection = redisClient.connect();
+RedisCommands<String, String> syncCommands = connection.sync();
 
-connection.set("key", "Hello, Redis!");
+syncCommands.set("key", "Hello, Redis!");
 
 connection.close();
 redisClient.shutdown();
@@ -70,4 +71,3 @@ Do you want to see working examples?
 * [Redis Sentinel](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisUsingRedisSentinel.java)
 * [Redis Cluster](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisCluster.java)
 * [lettuce with Spring](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/SpringExample.java)
-* [lettuce with Spring Data](http://docs.spring.io/spring-data/redis/docs/current/reference/html/#redis:sentinel)
