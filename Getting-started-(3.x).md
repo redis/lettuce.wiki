@@ -65,9 +65,9 @@ Done!
 
 Do you want to see working examples?
 
-* [Standalone Redis](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedis.java)
-* [Standalone Redis with SSL](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisSSL.java)
-* [Redis Sentinel](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisUsingRedisSentinel.java)
-* [Redis Cluster](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisCluster.java)
-* [lettuce with Spring](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/SpringExample.java)
+* [Standalone Redis](https://github.com/mp911de/lettuce/blob/3.x/src/test/java/com/lambdaworks/examples/ConnectToRedis.java)
+* [Standalone Redis with SSL](https://github.com/mp911de/lettuce/blob/3.x/src/test/java/com/lambdaworks/examples/ConnectToRedisSSL.java)
+* [Redis Sentinel](https://github.com/mp911de/lettuce/blob/3.x/src/test/java/com/lambdaworks/examples/ConnectToRedisUsingRedisSentinel.java)
+* [Redis Cluster](https://github.com/mp911de/lettuce/blob/3.x/src/test/java/com/lambdaworks/examples/ConnectToRedisCluster.java)
+* [lettuce with Spring](https://github.com/mp911de/lettuce/blob/3.x/src/test/java/com/lambdaworks/examples/SpringExample.java)
 * [lettuce with Spring Data](http://docs.spring.io/spring-data/redis/docs/current/reference/html/#redis:sentinel)
