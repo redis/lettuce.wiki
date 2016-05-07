@@ -2,6 +2,20 @@ lettuce provides connection pooling for Redis Standalone and Redis Sentinel-mana
 
 _Connection pooling in lettuce is a deprecated feature. You should rather use own pooling mechanisms if you require pooling._
 
+## Prerequisites
+
+Lettuce requires Apache's [common-pool2](https://commons.apache.org/proper/commons-pool/) dependency (at least 2.2) to provide connection pooling. Make sure to include that dependency on your classpath, otherwise you won't be able using connection pooling.
+
+If using Maven, add following dependency to your `pom.xml`:
+
+```
+<dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-pool2</artifactId>
+    <version>2.4.2</version>
+</dependency>
+```
+
 ## Pooling for Redis Standalone and Redis Sentinel-managed connections
 lettuce provides connection pooling for Redis Standalone and Redis Sentinel-managed connections. The connection pool allows to create connections and use them as you require. Used connections can be returned to the pool and can be reused. Connection pooling is available for sync and async APIs.
 
