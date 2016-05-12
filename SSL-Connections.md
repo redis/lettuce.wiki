@@ -22,14 +22,14 @@ Next step is connecting lettuce over SSL to Redis.
 
 ```java
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withSsl(true).withPassword("authentication").withDatabase(2).build();
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = new RedisClient(redisUri);
 ```
 
 **Connecting to Redis using String RedisURI**
 
 ```java
 RedisURI redisUri = RedisURI.create("rediss://authentication@localhost/2");
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = new RedisClient(redisUri);
 ```
 
 lettuce supports SSL only on regular Redis connections. Master resolution using Redis Sentinel or Redis Cluster are not supported since both strategies provide Redis addresses to the native port. Redis Sentinel and Redis Cluster cannot provide the SSL ports.
