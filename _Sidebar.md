@@ -15,6 +15,7 @@
 * [[Transactions/Multi|Transactions]]
 
 **HA and Sharding**
+* [[Master/Slave|Master Slave]]
 * [[Redis Sentinel|Redis-Sentinel]]
 * [[Redis Cluster (3.x)|Redis-Cluster]]
 * [[Redis Cluster (4.x)|Redis Cluster (4.0)]]
