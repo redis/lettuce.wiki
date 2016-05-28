@@ -1,5 +1,7 @@
 Client resources are configuration settings for the client related to performance, concurrency, and events. A vast part of Client resources consists of thread pools (`EventLoopGroup`s and a `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
 
+Client resources are available since 3.4 and 4.1.
+
 Client resources are stateful and need to be shut down if they are supplied from outside the client.
 
 ## Creating Client resources
@@ -21,7 +23,7 @@ This approach fits the most needs.
 You can build instances of `DefaultClientResources` by using the embedded builder. It is designed to configure the resources to your needs. The builder accepts the configuration in a fluent fashion and then creates the ClientResources at the end:
 
 ```java
-ClientResources res = new DefaultClientResources.Builder().
+ClientResources res = DefaultClientResources.builder().
                         .ioThreadPoolSize(4)
                         .computationThreadPoolSize(4)
                         .build()
@@ -150,5 +152,21 @@ Values for the advanced options are listed in the table below and should not be 
   </tr>
   <tr>
     <td colspan="3">Command latencies can be published using the event bus. Latency events are emitted by default every 10 minutes. Event publishing can be disabled by setting <code>commandLatencyPublisherOptions(...)</code> to <code>DefaultEventPublisherOptions.disabled()</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>DNS Resolver</strong></td>
+    <td><code>dnsResolver</code></td>
+    <td><code>DnsResolvers.JVM_DEFAULT</code></td>
+  </tr>
+  <tr>
+    <td colspan="3">Since: 3.5, 4.2 <br/>Configures a DNS resolver to resolve hostnames to a <code>java.net.InetAddress</code>. Defaults to the JVM DNS resolution that uses blocking hostname resolution and caching of lookup results. Users of DNS-based Redis-HA setups (e.g. AWS ElastiCache) might want to configure a different DNS resolver. Lettuce comes with <code>DirContextDnsResolver</code> that uses Java's <code>DnsContextFactory</code> to resolve hostnames. <code>DirContextDnsResolver</code> allows using either the system DNS or custom DNS servers without caching of results so each hostname lookup yields in a DNS lookup.</td>
+  </tr>
+  <tr>
+    <td><strong>Reconnect Delay</strong></td>
+    <td><code>reconnectDelay</code></td>
+    <td><code>Delay.exponential()</code></td>
+  </tr>
+  <tr>
+    <td colspan="3">Since: 4.2 <br/>Configures a reconnect delay used to delay reconnect attempts. Defaults to binary exponential delay with an upper boundary of <code>30 SECONDS</code>. See <code>Delay</code> for more delay implementations.</td>
   </tr>
 </table>
