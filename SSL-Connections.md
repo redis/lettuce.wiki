@@ -1,4 +1,4 @@
-lettuce supports SSL connections since version 3.1. Redis has no native SSL support, SSL is implemented usually by using [stunnel](https://www.stunnel.org/index.html). 
+lettuce supports SSL connections since version 3.1 on Redis Standalone connections and since version 4.2 on Redis Cluster. Redis has no native SSL support, SSL is implemented usually by using [stunnel](https://www.stunnel.org/index.html). 
 
 An example stunnel configuration can look like:
 
@@ -22,17 +22,34 @@ Next step is connecting lettuce over SSL to Redis.
 
 ```java
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withSsl(true).withPassword("authentication").withDatabase(2).build();
-RedisClient client = new RedisClient(redisUri);
+RedisClient client = RedisClient.create(redisUri);
 ```
 
 **Connecting to Redis using String RedisURI**
 
 ```java
 RedisURI redisUri = RedisURI.create("rediss://authentication@localhost/2");
-RedisClient client = new RedisClient(redisUri);
+RedisClient client = RedisClient.create(redisUri);
 ```
 
-lettuce supports SSL only on regular Redis connections. Master resolution using Redis Sentinel or Redis Cluster are not supported since both strategies provide Redis addresses to the native port. Redis Sentinel and Redis Cluster cannot provide the SSL ports.
+
+**Connecting to Redis Cluster using RedisURI**
+
+```java
+RedisURI redisUri = RedisURI.Builder.redis("localhost").withSsl(true).withPassword("authentication").build();
+RedisClusterClient client = RedisClusterClient.create(redisUri);
+```
+
+**Connecting to Redis using String RedisURI**
+
+```java
+RedisURI redisUri = RedisURI.create("rediss://authentication@localhost");
+RedisClusterClient client = RedisClusterClient.create(redisUri);
+```
+
+Limitations
+-----------
+lettuce supports SSL only on Redis Standalone and Redis Cluster connections. Master resolution using Redis Sentinel or Redis Master/Slave are not supported since both strategies provide Redis addresses to the native port. Redis Sentinel and Redis Master/Slave cannot provide the SSL ports.
 
 Connection Procedure and Reconnect
 ----------------------------------
