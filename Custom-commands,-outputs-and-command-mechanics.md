@@ -1,4 +1,47 @@
-Lettuce covers nearly all Redis commands. Redis development is an ongoing process, and some commands are not covered by lettuce meaning there are use cases that require invocation of custom commands or custom outputs. Custom commands can be dispatched on the one hand using Lua and the `eval()` command, on the other side lettuce 4.x allows you to trigger own commands. That API is used by lettuce itself to dispatch commands and requires some knowledge of how commands are constructed and dispatched within lettuce.
+Lettuce covers nearly all Redis commands. Redis development is an ongoing process and the Redis Module system is intended to introduce new commands which are not part of the Redis Core. This requirement introduces the need to invoke custom commands or use custom outputs. Custom commands can be dispatched on the one hand using Lua and the `eval()` command, on the other side lettuce 4.x allows you to trigger own commands. That API is used by lettuce itself to dispatch commands and requires some knowledge of how commands are constructed and dispatched within lettuce. 
+
+Lettuce provides two levels of command dispatching:
+
+1. Using the synchronous, asynchronous or reactive API wrappers which invoke commands according to their nature
+2. Using the bare connection to influence the command nature and synchronization (advanced)
+
+**Example using `dispatch()` on the synchronous API**
+
+```java
+RedisCodec<String, String> codec = new Utf8StringCodec();
+RedisCommands<String, String> commands = ...
+
+String response = redis.dispatch(CommandType.SET, new StatusOutput<>(codec),
+                new CommandArgs<>(codec)
+                       .addKey(key)
+                       .addValue(value));
+```
+
+**Example using `dispatch()` on the asynchronous API**
+
+```java
+RedisCodec<String, String> codec = new Utf8StringCodec();
+RedisAsyncCommands<String, String> commands = ...
+
+RedisFuture<String> response = redis.dispatch(CommandType.SET, new StatusOutput<>(codec),
+                                    new CommandArgs<>(codec)
+                                        .addKey(key)
+                                        .addValue(value));
+```
+
+**Example using `dispatch()` on the reactive API**
+
+```java
+RedisCodec<String, String> codec = new Utf8StringCodec();
+RedisReactiveCommands<String, String> commands = ...
+
+Observable<String> response = redis.dispatch(CommandType.SET, new StatusOutput<>(codec),
+                                    new CommandArgs<>(codec)
+                                        .addKey(key)
+                                        .addValue(value));
+```
+
+**Example using a `RedisFuture` command wrapper**
 
 ```java
 StatefulRedisConnection<String, String> connection = redis.getStatefulConnection();
@@ -87,9 +130,9 @@ Command<String, String, List<String>> command = new Command<>(CommandType.HKEYS,
 
 ## Synchronous, asynchronous and reactive
 
-Great, that you made it up to here. You might want to know now, how to synchronize the command completion, work with `Future`s or how about the reactive API.
+Great, that you made it up to here. You might want to know now, how to synchronize the command completion, work with `Future`s or how about the reactive API. The simple way is using the `dispatch(…)` method of the according wrapper. If this is not sufficient, then continue on reading.
 
-The `dispatch()` method itself is not opinionated at all how you are using lettuce, whether it is synchronous or reactive. The only thing this method does is dispatching the command. The response handler handles decoding the command and completing the command once it's done. The asynchronous command processing is the only operating mode of lettuce.
+The `dispatch()` method on a stateful Redis connection is not opinionated at all how you are using lettuce, whether it is synchronous or reactive. The only thing this method does is dispatching the command. The response handler handles decoding the command and completing the command once it's done. The asynchronous command processing is the only operating mode of lettuce.
 
 The `RedisCommand` interface provides methods to `complete()`, `cancel()` and `completeExceptionally()` the command. The `complete()` methods are called by the response handler as soon as the command is completed. Redis commands can be wrapped and augmented by that way. Wrapping is used when using transactions (`MULTI`) or Redis Cluster.
 
@@ -131,7 +174,7 @@ connection.dispatch(async);
 
 ### Synchronous
 
-The synchronous API of lettuce uses future synchronization to provide a synchronous view. There is no command infrastructure that would achieve synchronous command execution when dispatching commands. 
+The synchronous API of lettuce uses future synchronization to provide a synchronous view.
 
 ### Reactive
 
