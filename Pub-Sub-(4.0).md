@@ -1,7 +1,7 @@
-lettuce provides support for publish/subscribe connections. The connection is notified on message/subscribed/unsubscribed events after subscribing to channels or patterns. Sync, async and reactive API's are available to operate on the connection.
+lettuce provides support for Publish/Subscribe on Redis Standalone and Redis Cluster connections. The connection is notified on message/subscribed/unsubscribed events after subscribing to channels or patterns. Sync, async and reactive API's are available to operate on the connection.
 
 ## Subscribing
-A connection can notify multiple listeners that implement `RedisPubSubListener` (lettuce provides a `RedisPubSubAdapter` for convenience). It does not matter over which API (sync, async or reactive) the listener registers. All listener registrations are kept within the `StatefulRedisPubSubConnection`.
+A connection can notify multiple listeners that implement `RedisPubSubListener` (lettuce provides a `RedisPubSubAdapter` for convenience). All listener registrations are kept within the `StatefulRedisPubSubConnection`/`StatefulRedisClusterConnection`.
 
 ## Synchronous example
 ```java
@@ -32,4 +32,13 @@ RedisPubSubReactiveCommands<String, String> reactive = connection.reactive();
 reactive.subscribe("channel").subscribe();
 
 reactive.observePatterns().doOnNext(patternMessage -> {...}).subscribe()
+```
+
+## Redis Cluster example
+```java
+StatefulRedisClusterConnection<String, String> connection = clusterClient.connectPubSub()
+connection.addListener(new RedisPubSubListener<String, String>() { ... })
+
+RedisPubSubCommands<String, String> sync = connection.sync();
+sync.subscribe("channel");
 ```
