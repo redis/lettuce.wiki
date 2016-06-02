@@ -4,12 +4,13 @@ The clustering support covers:
 
   * Support of all `CLUSTER` commands
   * Command routing based on the hash slot of the commands' key
-  * High-level abstraction for some cluster commands
+  * High-level abstraction for selected cluster commands
   * Execution of commands on multiple cluster nodes
   * `MOVED` and `ASK` redirection handling
   * Obtaining direct connections to cluster nodes by slot and host/port (since 3.3)
   * SSL and authentication (since 4.2)
   * Periodic and adaptive cluster topology updates
+  * Publish/Subscribe
 
 Connecting to a Redis Cluster requires one or more initial nodes. The initial cluster topology view (partitions) is obtained on the first connection.
 Lettuce holds multiple connections, which are opened on demand. You are free to operate on these connections. Connections can be bound to specific hosts or nodeIds. Connections bound to a nodeId will always stick to the nodeId, even if the nodeId is handled by a different host. Requests to unknown nodeId's or host/ports that are not part of the cluster are rejected. Do not close the connections. Otherwise, unpredictable behavior will occur. 
