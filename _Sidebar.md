@@ -1,5 +1,6 @@
 **Intro**
 * [[About lettuce]]
+* [[Who uses lettuce]]
 
 **Getting started**
 * [[Getting started (3.x)]]
@@ -44,4 +45,4 @@
 **Internals**
 * [[Command execution reliability|Command-execution-reliability]]
 * [[Connection Internals|Connection-Internals]]
-* [[Who uses lettuce]]
+* [[Dependency Compatibility Matrix|Dependency-compatibility-matrix]]
