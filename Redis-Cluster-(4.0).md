@@ -8,8 +8,8 @@ The clustering support covers:
   * Execution of commands on multiple cluster nodes
   * `MOVED` and `ASK` redirection handling
   * Obtaining direct connections to cluster nodes by slot and host/port (since 3.3)
-  * Node authentication
-  * Regular cluster topology updates
+  * SSL and authentication (since 4.2)
+  * Periodic and adaptive cluster topology updates
 
 Connecting to a Redis Cluster requires one or more initial nodes. The initial cluster topology view (partitions) is obtained on the first connection.
 Lettuce holds multiple connections, which are opened on demand. You are free to operate on these connections. Connections can be bound to specific hosts or nodeIds. Connections bound to a nodeId will always stick to the nodeId, even if the nodeId is handled by a different host. Requests to unknown nodeId's or host/ports that are not part of the cluster are rejected. Do not close the connections. Otherwise, unpredictable behavior will occur. 
@@ -19,7 +19,7 @@ Keep also in mind that the node connections are used by the cluster connection i
 
 The [concept of Redis Cluster](http://redis.io/topics/cluster-tutorial) bases on sharding. Every master node within the cluster handles one or more slots. Slots are the [unit of sharding](http://redis.io/topics/cluster-tutorial#redis-cluster-data-sharding) and calculated from the commands' key using `CRC16 MOD 16384`. Hash slots can also be specified using hash tags such as `{user:1000}.foo`.
 
-Every request, which incorporates at least one key is routed based on its hash slot to the corresponding node. Commands without a key are executed on the *default* connection that points most likely to the first provided `RedisURI`. The same rule applies to commands operating on multiple keys but with the limitation that all keys have to be on the same slot. Commands operating on multiple slots will be terminated with a `CROSSSLOT` error.
+Every request, which incorporates at least one key is routed based on its hash slot to the corresponding node. Commands without a key are executed on the *default* connection that points most likely to the first provided `RedisURI`. The same rule applies to commands operating on multiple keys but with the limitation that all keys have to be in the same slot. Commands operating on multiple slots will be terminated with a `CROSSSLOT` error.
 
 ## Cross-slot command execution/High-level abstraction for some cluster commands
 
@@ -72,16 +72,17 @@ A custom selection of nodes is available by implementing [custom predicates](htt
 
 The particular results map to a cluster node (`RedisClusterNode`) that was involved in the node selection. You can obtain the set of involved `RedisClusterNode`s and all results as `CompletableFuture` from `AsyncExecutions`. 
 
-The node selection API is a technical preview and can change at any time. That approach allows powerful operations but needs further feedback from the users. So feel free to contribute.
+The node selection API is a technical preview and can change at any time. That approach allows powerful operations but it requires further feedback from the users. So feel free to contribute.
 
 ## Refreshing the cluster topology view
 
-The Redis Cluster configuration may change at runtime. New nodes can be added, the master for a specific slot can change. Lettuce handles `MOVED` and `ASK` redirects transparently but in case too many commands run into redirects, you should refresh the cluster topology view. The topology is bound to a `RedisClusterClient` instance. All cluster connections that are created by one `RedisClusterClient` instance share the same cluster topology view. The view can be updated in two ways: 
+The Redis Cluster configuration may change at runtime. New nodes can be added, the master for a specific slot can change. Lettuce handles `MOVED` and `ASK` redirects transparently but in case too many commands run into redirects, you should refresh the cluster topology view. The topology is bound to a `RedisClusterClient` instance. All cluster connections that are created by one `RedisClusterClient` instance share the same cluster topology view. The view can be updated in three ways: 
 
 1. Either by calling `RedisClusterClient.reloadPartitions`
-2. Regular updates in the background.
+2. [Periodic updates](https://github.com/mp911de/lettuce/wiki/Client-options#periodic-cluster-topology-refresh) in the background based on an interval
+3. [Adaptive updates](https://github.com/mp911de/lettuce/wiki/Client-options#adaptive-cluster-topology-refresh) in the background based on persistent disconnects and `MOVED`/`ASK` redirections
 
-By default, commands are executed up to 5 times (up to 4 redirects) until the command execution is considered to be failed.
+By default, commands are executed up to [5 times (up to 4 redirects)](https://github.com/mp911de/lettuce/wiki/Client-options#limitation-of-cluster-redirects) until the command execution is considered to be failed.
 
 ## Client-options
 
@@ -104,20 +105,36 @@ connection.close();
 clusterClient.shutdown();
 ```
 
-**Enabling regular cluster topology view updates**
+**Enabling periodic cluster topology view updates**
 ```java
 RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.Builder.redis("localhost").build());
-clusterClient.setOptions(new ClusterClientOptions.Builder()
-                                           .refreshClusterView(true)
-                                           .refreshPeriod(1, TimeUnit.MINUTE)
-                                           .build());
 
-StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
-RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
+ClusterTopologyRefreshOptions topologyRefreshOptions = ClusterTopologyRefreshOptions.builder()
+                                .enablePeriodicRefresh(10, TimeUnit.MINUTES)
+                                .build();
 
+clusterClient.setOptions(ClusterClientOptions.builder()
+                                .topologyRefreshOptions(topologyRefreshOptions)
+                                .build());
 ...
 
-connection.close();
+clusterClient.shutdown();
+```
+
+**Enabling adaptive cluster topology view updates**
+```java
+RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.Builder.redis("localhost").build());
+
+ClusterTopologyRefreshOptions topologyRefreshOptions = ClusterTopologyRefreshOptions.builder()
+                                .enableAdaptiveRefreshTrigger(RefreshTrigger.MOVED_REDIRECT, RefreshTrigger.PERSISTENT_RECONNECTS)
+                                .adaptiveRefreshTriggersTimeout(30, TimeUnit.SECONDS)
+                                .build();
+
+clusterClient.setOptions(ClusterClientOptions.builder()
+                                .topologyRefreshOptions(topologyRefreshOptions)
+                                .build());
+...
+
 clusterClient.shutdown();
 ```
 
