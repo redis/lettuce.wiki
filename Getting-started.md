@@ -70,4 +70,7 @@ Do you want to see working examples?
 * [Standalone Redis with SSL](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisSSL.java)
 * [Redis Sentinel](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisUsingRedisSentinel.java)
 * [Redis Cluster](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisCluster.java)
+* [Connecting to a ElastiCache Master](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToElastiCacheMaster.java)
+* [Connecting to ElastiCache with Master/Slave](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToMasterSlaveUsingElastiCacheCluster.java)
+* [Connecting to Azure Redis Cluster](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/ConnectToRedisClusterSSL.java)
 * [lettuce with Spring](https://github.com/mp911de/lettuce/blob/master/src/test/java/com/lambdaworks/examples/SpringExample.java)
