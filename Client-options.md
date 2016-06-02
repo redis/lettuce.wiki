@@ -137,6 +137,13 @@ Since: 4.2
 
 Discover cluster nodes from topology and use the discovered nodes as the source for the cluster topology. Using dynamic refresh will query all discovered nodes for the cluster topology and calculate the number of clients for each node. If set to `false`, only the initial seed nodes will be used as sources for topology discovery and the number of clients will be obtained only for the initial seed nodes. This can be useful when using Redis Cluster with many nodes.
 
+Close stale connections
+-------------------------------
+Default value: `true`
+Since: 3.3, 4.1
+
+Stale connections are existing connections to nodes which are no longer part of the Redis Cluster. If this flag is set to `true`, then stale connections are closed upon topology refreshes. It's strongly advised to close stale connections as open connections will attempt to reconnect nodes if the node is no longer available and open connections require system resources.
+
 Limitation of cluster redirects
 -------------------------------
 Default value: `5`
