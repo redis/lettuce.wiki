@@ -1,12 +1,12 @@
-lettuce provides connection pooling for Redis Standalone and Redis Sentinel-managed connections. While pooling is not necessary when using lettuce it can be handy for some certain scenarios. Lettuce connections are designed to be long-lived and feature [auto-reconnection](Client-options#auto-reconnect). Multiple threads can use one connection concurrently.
-
-_Connection pooling in lettuce is a deprecated feature. You should rather use own pooling mechanisms if you require pooling._
+Lettuce connections are designed to be long-lived and feature [auto-reconnection](Client-options#auto-reconnect). 
+While connection pooling is not necessary in most cases it can be helpful in certain use cases.
+lettuce provides connection pooling for Redis Standalone and Redis Sentinel-managed connections, but it's a _[deprecated feature|#rationale-for-deprecating-connection-pooling]_ with currently no replacement. You should rather use own pooling mechanisms if you require pooling.
 
 ## Prerequisites
 
-Lettuce requires Apache's [common-pool2](https://commons.apache.org/proper/commons-pool/) dependency (at least 2.2) to provide connection pooling. Make sure to include that dependency on your classpath, otherwise you won't be able using connection pooling.
+Lettuce requires Apache's [common-pool2](https://commons.apache.org/proper/commons-pool/) dependency (at least 2.2) to provide connection pooling. Make sure to include that dependency on your classpath. Otherwise you won't be able using connection pooling.
 
-If using Maven, add following dependency to your `pom.xml`:
+If using Maven, add the following dependency to your `pom.xml`:
 
 ```
 <dependency>
@@ -57,3 +57,7 @@ The connection pool can be configured with `maxIdle` and `maxActive` parameters 
 ## Pooling for Redis Cluster
 
 Pooling for Redis Cluster connections is not supported. The main reason is that cluster connections do not allow global transactions at all and connection pooling was deprecated with lettuce 4.0.
+
+## Rationale for deprecating connection pooling
+
+Lettuce is thread-safe by design which is sufficient for most cases. All Redis user operations are executed single-threaded. Using multiple connections does not impact the performance of an application in a positive way. The use of blocking operations usually goes hand in hand with worker threads that get their dedicated connection. The use of Redis Transactions is the typical use case for dynamic connection pooling as the number of threads requiring a dedicated connection tends to be dynamic. That said, the requirement for dynamic connection pooling is limited. Connection pooling always comes with issues. Configuration or default settings do not fit the targeted use and raise questions. That's the reason to deprecated connection pooling like it's implemented today.
