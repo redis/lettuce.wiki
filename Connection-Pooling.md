@@ -1,6 +1,6 @@
 Lettuce connections are designed to be long-lived and feature [auto-reconnection](Client-options#auto-reconnect). 
 While connection pooling is not necessary in most cases it can be helpful in certain use cases.
-lettuce provides connection pooling for Redis Standalone and Redis Sentinel-managed connections, but it's a _[deprecated feature|#rationale-for-deprecating-connection-pooling]_ with currently no replacement. You should rather use own pooling mechanisms if you require pooling.
+lettuce provides connection pooling for Redis Standalone and Redis Sentinel-managed connections, but it's a _[deprecated feature](#rationale-for-deprecating-connection-pooling)_ with currently no replacement. You should rather use own pooling mechanisms if you require pooling.
 
 ## Prerequisites
 
