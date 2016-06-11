@@ -63,7 +63,7 @@ lettuce uses Java defaults for the trust store that is usually `cacerts` in your
 
 ```java
 System.setProperty("javax.net.ssl.trustStore", "yourtruststore.jks");
-System.setProperty("javax.net.ssl.keyStorePassword", "changeit");
+System.setProperty("javax.net.ssl.trustStorePassword", "changeit");
 ```
 
 Host/Peer Verification
