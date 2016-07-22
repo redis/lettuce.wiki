@@ -58,7 +58,7 @@ redis.exec(); // result: list("OK", "OK", list("1", "2"), 0L)
 **Using WATCH**
 
 ```java
-redis.watch(key));
+redis.watch(key);
 
 RedisConnection<String, String> redis2 = client.connect();
 redis2.set(key, value + "X");
