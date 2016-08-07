@@ -3,7 +3,7 @@ Client options allow controlling behavior for some specific features.
 Client options are immutable. Connections inherit the current options at the moment the connection is created. Changes to options will not affect existing connections.
 
 ```java
-client.setOptions(new ClientOptions.Builder()
+client.setOptions(ClientOptions.Builder()
                        .autoReconnect(false)
                        .pingBeforeActivateConnection(true)
                        .build());
