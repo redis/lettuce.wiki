@@ -3,7 +3,7 @@ Client options allow controlling behavior for some specific features.
 Client options are immutable. Connections inherit the current options at the moment the connection is created. Changes to options will not affect existing connections.
 
 ```java
-client.setOptions(ClientOptions.Builder()
+client.setOptions(ClientOptions.builder()
                        .autoReconnect(false)
                        .pingBeforeActivateConnection(true)
                        .build());
@@ -79,12 +79,12 @@ Cluster client options extend the regular client options by some cluster specifi
 Cluster client options are immutable. Connections inherit the current options at the moment the connection is created. Changes to options will not affect existing connections.
 
 ```java
-ClusterTopologyRefreshOptions topologyRefreshOptions = new ClusterTopologyRefreshOptions.Builder()
+ClusterTopologyRefreshOptions topologyRefreshOptions = ClusterTopologyRefreshOptions.builder()
                 .enablePeriodicRefresh(refreshPeriod(10, TimeUnit.MINUTES))
                 .enableAllAdaptiveRefreshTriggers()
                 .build();
 
-client.setOptions(new ClusterClientOptions.Builder()
+client.setOptions(ClusterClientOptions.builder()
                        .topologyRefreshOptions(topologyRefreshOptions)
                        .build());
 ```
