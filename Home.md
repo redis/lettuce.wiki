@@ -20,7 +20,7 @@ Following rules should give a guidance for the stream in which a particular chan
 * New Redis commands (such as `HSTRLEN`)
 * Bugfixes
 
-**Changes for the 4.x stream only**
+**Changes for the 4.x stream only**test
 * New Redis paradigms
 * Enriching the API (such as multi-key command execution in the Cluster API)
 * Technical improvements to the client (such as the [[Reactive API|Reactive API (4.0)]])
