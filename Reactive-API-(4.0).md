@@ -329,6 +329,72 @@ First character: B, elements: [Ben]
 First character: M, elements: [Michael, Mark]
 ```
 
+## Absent values
+
+The presence and absence of values is an essential part of reactive programming. Traditional approaches consider `null` as an absence of a particular value. With Java 8, `Optional<T>` was introduced to encapsulate nullability.
+
+In the scope of Redis, an absent value is an empty list, a non-existent key or any other empty data structure. 
+Reactive programming discourages the use of `null` as value. Newer reactive specifications, like [reactive-streams.org](http://www.reactive-streams.org/) prohibit the use of `null`. The reactive answer to absent values is just not emitting any value that is possible due the `0` to `N` nature of `Observable<T>`.
+
+Suppose we have the keys `Ben` and `Michael` set each to the value `value`. We query those and another, absent key with the following code:
+
+
+```java
+Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<String>>() {
+    @Override
+    public Observable<String> call(String s) {
+        return reactive.get(s);
+    }
+}).doOnNext(new Action1<String>() {
+    @Override
+    public void call(String value) {
+        System.out.println(value);
+    }
+}).subscribe();
+```
+
+The example prints the following lines:
+
+```
+value
+value
+```
+
+The output is just two values. The `GET` to the absent key `Mark` does not emit a value. 
+
+The reactive API provides operators to work with empty results when you require a value. You can use one of the following operators:
+
+* `defaultIfEmpty`: Emit a default value if the `Observable<T>` did not emit any value at all
+* `switchIfEmpty`: Switch to a fallback `Observable<T>` to emit values
+* `isEmpty`: Emit an `Observable<Boolean>` that contains a flag whether the original `Observable<T>` is empty
+* `firstOrDefault`/`singleOrDefault`/`lastOrDefault`/`elementAtOrDefault`: Positional operators to retrieve the first/last/`N`th element or emit a default value
+
+### Differing behavior regarding `null` values
+The lettuce API behaves with three commands in a different way: `MGET`, `HMGET` and `EXEC`. These commands retrieve a `List` of keys/fields/operations and emit values in the order of the specified keys/field names. Absent values return in the synchronous and asynchronous API `null` elements inside the resulting `List`.
+
+Suppressing `null` values causes ambiguity about keys/fields/operations. If a value is missing, it's no longer possible to correlate to which key/field/operation the absent value belongs and at which offset the values are present again. `MGET`, `HMGET` and `EXEC` will emit `null` values to indicate absence for a particular key/field/operation.
+
+This code example uses `MGET` to retrieve multiple keys in one operation. `Ben` and `Michael` are set again to the value `value` and `Mark` is a non-existent key.
+
+```java
+reactive.mget("Ben", "Michael", "Mark").doOnNext(new Action1<String>() {
+    @Override
+    public void call(String value) {
+        System.out.println(value);
+    }
+}).subscribe();
+```
+
+The example prints the following lines:
+
+```
+value
+value
+null
+```
+
+It's foreseeable this behavior will change with future releases of the reactive API.
+
 ## Filtering observables
 The values emitted by an `Observable<T>` can be filtered in case you need only specific results. Filtering does not change the emitted values itself. Filters affect how many items and at which point (and if at all) they are emitted.
 
