@@ -80,7 +80,7 @@ redis.get(key) == "00100011"
 **Java serialized object**
 
 ```java
-public class SerializedObjectCodec extends RedisCodec<String, Object> {
+public class SerializedObjectCodec implements RedisCodec<String, Object> {
     private Charset charset = Charset.forName("UTF-8");
 
     @Override
