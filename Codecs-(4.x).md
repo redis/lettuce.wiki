@@ -51,7 +51,7 @@ Compression can be used with any codec, the compressor just wraps the inner `Red
 **BitString codec**
 
 ```java
-public class BitStringCodec extends Utf8StringCodec {
+public class BitStringCodec implements Utf8StringCodec {
     @Override
     public String decodeValue(ByteBuffer bytes) {
         StringBuilder bits = new StringBuilder(bytes.remaining() * 8);
