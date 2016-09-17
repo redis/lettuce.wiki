@@ -6,7 +6,7 @@ Connections can be obtained from the `MasterSlave` connection provider by supply
 
 ## Redis Sentinel
 
-Master/Slave using Redis Sentinel uses Redis Sentinel as registry and notification source for topology events. Details about the master and its slaves are obtained from Redis Sentinel. lettuce subscribes to Redis Sentinel events for notifications to all supplied Sentinels. 
+Master/Slave using [Redis Sentinel](Redis-Sentinel) uses Redis Sentinel as registry and notification source for topology events. Details about the master and its slaves are obtained from [Redis Sentinel](Redis-Sentinel). lettuce subscribes to [Redis Sentinel](Redis-Sentinel) events for notifications to all supplied Sentinels. 
 
 ## Standalone Master/Slave
 
