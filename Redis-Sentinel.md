@@ -1,11 +1,16 @@
-There are two ways, how to use Redis Sentinel with Lettuce.
+When using lettuce, you can interact with Redis Sentinel and Redis Sentinel-managed nodes in multiple ways:
 
-  1. Direct connection to Redis Sentinel, for issuing Redis Sentinel commands
-  2. Redis discovery using Redis Sentinel
+  1. [Direct connection to Redis Sentinel](#direct-connection-redis-sentinel-nodes), for issuing Redis Sentinel commands
+  2. Using Redis Sentinel to [connect to a master] (#redis-discovery-using-redis-sentinel)
+  3. Using Redis Sentinel to connect to masters and slaves through the [Master-Slave API](Master-Slave).
 
 In both cases, you need to supply a `RedisURI` since the Redis Sentinel integration supports multiple Sentinel hosts to provide high availability.
 
 Please note: Redis Sentinel (lettuce 3.x) integration provides only asynchronous connections and no connection pooling.
+
+## Direct connection Redis Sentinel nodes
+
+Lettuce exposes an API to interact with Redis Sentinel nodes directly. This is useful for performing administrative tasks using lettuce. You can monitor new masters, query master addresses, slaves and much more. A connection to a Redis Sentinel node is established by `RedisClient.connectSentinel()`. 
 
 ## Redis discovery using Redis Sentinel
 
@@ -19,7 +24,7 @@ Read more at http://redis.io/topics/sentinel
 
 ### Examples
 
-**Sentinel connection**
+**Redis Sentinel node connection**
 
 ```java
 RedisURI redisUri = RedisURI.Builder.sentinel("sentinelhost1", "mymaster").withSentinel("sentinelhost2").build();
