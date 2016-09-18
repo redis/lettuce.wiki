@@ -4,13 +4,13 @@ Each connection may have its codec passed to the extended
 `RedisClient.connect` methods:
 
 ```java
-RedisConnection<K, V> connect(RedisCodec<K, V> codec)
-RedisAsyncConnection<K, V> connectAsync(RedisCodec<K, V> codec)
-RedisPubSubConnection<K, V> connectPubSub(RedisCodec<K, V> codec)
+StatefulRedisConnection<K, V> connect(RedisCodec<K, V> codec)
+StatefulRedisPubSubConnection<K, V> connectPubSub(RedisCodec<K, V> codec)
 ```
 
 lettuce ships with two predefined codecs:
 * `com.lambdaworks.redis.codec.ByteArrayCodec` - use `byte[]` for keys and values
+* `com.lambdaworks.redis.codec.StringCodec` - use Strings for keys and values. Using the default charset or a specified `Charset` with improved support for `US_ASCII` and `UTF-8`.
 * `com.lambdaworks.redis.codec.Utf8StringCodec` - use Strings for keys and values and convert Strings using UTF-8 to store them within Redis
 
 Publish/Subscribe connections use channel names and patterns for keys; messages are treated as values.
@@ -37,10 +37,10 @@ Codec needs to be thread-safe (by shared-nothing, pooling or synchronization). E
 Compression can be a good idea when storing larger chunks of data within Redis. Any textual data structures (such as JSON or XML) are suited for compression. Compression is handled at Codec-level which means you do not have to change your application to apply compression. The `CompressionCodec` provides basic and transparent compression for values using either GZIP or Deflate compression:
 
 ```java
-RedisCommands<String, Object> connection = client.connect(
+StatefulRedisConnection<String, Object> connection = client.connect(
                 CompressionCodec.valueCompressor(new SerializedObjectCodec(), CompressionCodec.CompressionType.GZIP)).sync(); 
 
-RedisCommands<String, String> connection = client.connect(
+StatefulRedisConnection<String, String> connection = client.connect(
                 CompressionCodec.valueCompressor(new Utf8StringCodec(), CompressionCodec.CompressionType.DEFLATE)).sync(); 
 ```
 
@@ -65,7 +65,8 @@ public class BitStringCodec implements Utf8StringCodec {
     }
 }
 
-RedisConnection<String, String> redis = client.connect(new BitStringCodec());
+StatefulRedisConnection<String, String> connection = client.connect(new BitStringCodec());
+RedisCommands<String, String> redis = connection.sync();
 
 redis.setbit(key, 0, 1);
 redis.setbit(key, 1, 1);
