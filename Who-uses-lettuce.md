@@ -1,6 +1,7 @@
 This page lists the organizations who use lettuce in their projects or products. Make sure to sort the list alphabetically and keep the list up-to-date.
 
 * [1&1](http://1und1.de)
+* [Ecosio](https://ecosio.com/de/) is an all-around provider of EDI services, optimally prepared for Industry 4.0 and flexible supply chain management.
 * [Hibernate OGM](http://hibernate.org/ogm/) provides Java Persistence (JPA) support for NoSQL solutions.
 * [Hightail Spaces](https://spaces.hightail.com/) is a great new way to share files, get feedback and take your creative project from concept to completion.
 * [Kaufland Informationssysteme](www.kaufland.de/it)
