@@ -21,7 +21,7 @@ For more information about Reactive Streams see http://reactive-streams.org.
 
 Asynchronous processing decouples I/O or computation from the thread that invoked the operation. A handle to the result is given back, usually a `java.util.concurrent.Future` or similar, that returns either a single object, a collection or an exception. Retrieving a result, that was fetched asynchronously is usually not the end of processing one flow. Once data is obtained, further requests can be issued, either always or conditionally. With Java 8 or the Promise pattern, linear chaining of futures can be set up so that subsequent asynchronous requests are issued. Once conditional processing is needed, the asynchronous flow has to be interrupted and synchronized. While this approach is possible, it does not fully utilize the advantage of asynchronous processing.
 
-In contrast to the preceding examples, `Observable` objects answer the multiplicity and asynchronous questions in a different fashion: By inverting the `Pull` pattern into a `Push` pattern.
+In contrast to the preceding examples, `Publisher<T>` objects answer the multiplicity and asynchronous questions in a different fashion: By inverting the `Pull` pattern into a `Push` pattern.
 
 **A Publisher is the asynchronous/push “dual” to the synchronous/pull Iterable**
 
@@ -163,7 +163,7 @@ Flux.just("Ben", "Michael", "Mark").subscribe(new Subscriber<String>() {
 
 ## From push to pull
 
-The examples from above illustrated how observables can be set up in a not-opinionated style about blocking or non-blocking execution. A `Flux<T>` can be converted explicitly into an `Iterable<T>` or synchronized with `block()`. Avoid calling `block()` in your code as you start expressing the nature of execution inside your code. Calling `block()` removes all non-blocking advantages of the reactive chain to your application.
+The examples from above illustrated how publishers can be set up in a not-opinionated style about blocking or non-blocking execution. A `Flux<T>` can be converted explicitly into an `Iterable<T>` or synchronized with `block()`. Avoid calling `block()` in your code as you start expressing the nature of execution inside your code. Calling `block()` removes all non-blocking advantages of the reactive chain to your application.
 
 ```java
 String last = Flux.just("Ben", "Michael", "Mark").last().block();
@@ -176,7 +176,7 @@ The example prints the following line:
 Mark
 ```
 
-A blocking observable can be used to synchronize the observable chain and find back a way into the plain and well-known `Pull` pattern.
+A blocking call can be used to synchronize the publisher chain and find back a way into the plain and well-known `Pull` pattern.
 
 ```java
 List<String> list = Flux.just("Ben", "Michael", "Mark").collectList().block();
@@ -192,7 +192,7 @@ The example prints the following line:
 
 ## Creating `Flux` and `Mono` using lettuce
 
-There are many ways to establish observables. You have already seen `just()`, `take()` and `collectList()`. Refer to the [Project Reactor documentation](http://projectreactor.io/docs/) for many more methods that you can use to create `Flux` and `Mono`.
+There are many ways to establish publishers. You have already seen `just()`, `take()` and `collectList()`. Refer to the [Project Reactor documentation](http://projectreactor.io/docs/) for many more methods that you can use to create `Flux` and `Mono`.
 
 lettuce publishers can be used for initial and chaining operations. When using lettuce publishers, you will notice the non-blocking behavior. This is because all I/O and command processing are handled asynchronously using the netty EventLoop.
 
@@ -232,7 +232,7 @@ Flux.just("Ben", "Michael", "Mark").
         subscribe(value -> System.out.println("Got value: " + value));
 ```
 
-## Hot and Cold Observables
+## Hot and Cold Publishers
 
 There is a distinction between Publishers that was not covered yet:
 
@@ -272,7 +272,7 @@ Flux.just("Ben", "Michael", "Mark")
         .subscribe(result -> System.out.println("Number of elements in sets: " + result));
 ```
 
-Now let's take a look at grouping observables. The following example emits three observables and groups them by the beginning character.
+Now let's take a look at grouping emitted items. The following example emits three items and groups them by the beginning character.
 
 ```java
 Flux.just("Ben", "Michael", "Mark")
@@ -325,7 +325,7 @@ The reactive API provides operators to work with empty results when you require 
 * `Flux.hasElements`/`Flux.hasElement`: Emit a `Mono<Boolean>` that contains a flag whether the original `Publisher<T>` is empty
 * `next`/`last`/`elementAt`: Positional operators to retrieve the first/last/`N`th element or emit a default value
 
-## Filtering observables
+## Filtering items
 The values emitted by a `Publisher<T>` can be filtered in case you need only specific results. Filtering does not change the emitted values itself. Filters affect how many items and at which point (and if at all) they are emitted.
 
 ```java
@@ -368,7 +368,7 @@ Error handling is an indispensable component of every real world application and
 In general, you want to react in the following ways:
 
 * Return a default value instead
-* Use a backup observable
+* Use a backup publisher
 * Retry the Publisher (immediately or with delay)
 
 The following code falls back to a default value after it throws an exception at the first emitted item:
@@ -403,36 +403,6 @@ Flux.just("Ben", "Michael", "Mark")
 ```
 
 Use the following code if you want to retry with backoff:
-
-```java
-Observable.just("Ben", "Michael", "Mark").flatMap(new Func1<String, Observable<?>>() {
-    @Override
-    public Observable<?> call(String key) {
-        return commands.get(key);
-    }
-}).retryWhen(new Func1<Observable<? extends Throwable>, Observable<?>>() {
-    @Override
-    public Observable<?> call(Observable<? extends Throwable> attempts) {
-
-        return attempts.zipWith(Observable.range(1, 3), new Func2<Throwable, Integer, Integer>() {
-            @Override
-            public Integer call(Throwable throwable, Integer integer) {
-                return integer;
-            }
-        }).flatMap(new Func1<Integer, Observable<Long>>() {
-            @Override
-            public Observable<Long> call(Integer i) {
-                {
-                    System.out.println("delay retry by " + i + " second(s)");
-                    return Observable.timer(i, TimeUnit.SECONDS);
-                }
-            }
-        });
-    }
-}).subscribe();
-```
-
-Alternatively, written in Java 8 lambdas:
 
 ```java
 Flux.just("Ben", "Michael", "Mark")
@@ -521,7 +491,7 @@ Flux.just("Ben", "Michael", "Mark").flatMap(key -> {
 ).subscribeOn(Schedulers.parallel()).subscribe();
 ```
 
-The output of the example shows the effect of `subscribeOn()`. You can see that the Observable is executed on the same thread, but on the computation thread pool:
+The output of the example shows the effect of `subscribeOn()`. You can see that the Publisher is executed on the same thread, but on the computation thread pool:
 
 ```
 Map 1: Ben (parallel-1)
@@ -559,9 +529,9 @@ Two things differ from the standalone examples:
 1. The values are set rather concurrently than sequentially
 2. The second `flatMap()` transformation prints the netty EventLoop thread name
 
-This is because the lettuce observables are executed and completed on the netty EventLoop threads by default.
+This is because lettuce publishers are executed and completed on the netty EventLoop threads by default.
 
-`publishOn` instructs an Observable to call its observer’s `onNext`, `onError`, and `onCompleted` methods on a particular Scheduler. Here, the order matters:
+`publishOn` instructs an Publisher to call its observer’s `onNext`, `onError`, and `onCompleted` methods on a particular Scheduler. Here, the order matters:
 
 ```java
 Flux.just("Ben", "Michael", "Mark").flatMap(key -> {
