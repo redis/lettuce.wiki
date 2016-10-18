@@ -239,7 +239,7 @@ There is a distinction between Publishers that was not covered yet:
 * A cold Publishers waits for a subscription until it emits values and does this freshly for every subscriber.
 * A hot Publishers begins emitting values upfront and presents them to every subscriber subsequently.
 
-All Publishers returned from the Redis Standalone, Redis Cluster, and Redis Sentinel API are [cold](https://github.com/ReactiveX/RxJava/wiki/Backpressure#hot-and-cold-observables-and-multicasted-observables), meaning that no I/O happens until they are subscribed to. As such a subscriber is guaranteed to see the whole sequence from the beginning. So just creating a Publisher will not cause any network I/O thus creating and discarding Publishers is cheap. Publishers created for a Publish/Subscribe emit `PatternMessage`s and `ChannelMessage`s once they are subscribed to. Publishers guarantee however to emit all items from the beginning until their end. While this is true for Publish/Subscribe publishers, the nature of subscribing to a Channel/Pattern allows missed messages due to its subscription nature and less to the Hot/Cold distinction of publishers.
+All Publishers returned from the Redis Standalone, Redis Cluster, and Redis Sentinel API are cold, meaning that no I/O happens until they are subscribed to. As such a subscriber is guaranteed to see the whole sequence from the beginning. So just creating a Publisher will not cause any network I/O thus creating and discarding Publishers is cheap. Publishers created for a Publish/Subscribe emit `PatternMessage`s and `ChannelMessage`s once they are subscribed to. Publishers guarantee however to emit all items from the beginning until their end. While this is true for Publish/Subscribe publishers, the nature of subscribing to a Channel/Pattern allows missed messages due to its subscription nature and less to the Hot/Cold distinction of publishers.
 
 ## Transforming publishers
 Publishers can transform the emitted values in various ways. One of the most basic transformations is `flatMap()` which you have seen from the examples above that converts the incoming value into a different one. Another one is `map()`. The difference between `map()` and `flatMap()` is that `flatMap()` allows you to do those transformations with `Publisher<T>` calls.
@@ -429,7 +429,7 @@ The attempts get passed into the `retryWhen()` method delayed with the number of
 ## Schedulers and threads
 Schedulers in Project Reactor are used to instruct multi-threading. Some operators have variants that take a Scheduler as a parameter. These instruct the operator to do some or all of its work on a particular Scheduler.
 
-RxJava ships with a set of preconfigured Schedulers, which are all accessible through the `Schedulers` class:
+Project Reactor ships with a set of preconfigured Schedulers, which are all accessible through the `Schedulers` class:
 
 * Schedulers.parallel(): Executes the computational work such as event-loops and callback processing.
 * Schedulers.immediate(): Executes the work immediately in the current thread
@@ -554,7 +554,7 @@ Map 2: OK (parallel-1)
 Map 2: OK (parallel-1)
 ```
 
-Schedulers allow direct scheduling of operations. Refer to the [Project Reactor documentation](https://github.com/ReactiveX/RxJava/wiki/Scheduler#using-schedulers) for further information.
+Schedulers allow direct scheduling of operations. Refer to the [Project Reactor documentation](https://projectreactor.io/core/docs/api/reactor/core/scheduler/Schedulers.html) for further information.
 
 ## Redis Transactions
 
