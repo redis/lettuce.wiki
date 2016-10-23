@@ -250,7 +250,7 @@ Built-in parameter types:
 * `Range` - used together with `ZCOUNT`/`ZRANGEBYLEX`/`ZRANGEBYSCORE` commands. Numerical commands are converted to numerical boundaries (`+inf`, `(1.0`, `[1.0`). Value-typed `Range` parameters are encoded to their value boundary representation (`+`, `-`, `[value`, `(value`).
 
 
-Command methods accept other, special parameter types such as `Timeout` or `FlushMode` that control <<commandinterfaces.executionmodel,execution-model specific>> behavior. Those parameters are filtered from command arguments.
+Command methods accept other, special parameter types such as `Timeout` or `FlushMode` that control <<execution-model,execution-model specific>> behavior. Those parameters are filtered from command arguments.
 
 [[commandinterfaces.codecs]]
 === Codecs
