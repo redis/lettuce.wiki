@@ -278,7 +278,7 @@ You can choose amongst various return types that map to a particular https://git
 
 `RedisCommandFactory` comes with built-in command outputs that are resolved from `OutputRegistry`. You can choose from built-in command output types or register your own `CommandOutput`. 
 
-A command method can return its response directly or wrapped in a response wrapper. See <<commandinterfaces.executionmodel>> for execution-specific wrapper types.
+A command method can return its response directly or wrapped in a response wrapper. See <<execution-models>> for execution-specific wrapper types.
 
 
 .Built-in command output types
@@ -419,7 +419,7 @@ interface KeyCommands extends Commands {
 
 === Reactive Execution
 
-You can declare command methods that wrap their response in `Flux` or `Mono`. Using reactive wrapper types execute their commands in a reactive fashion. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<commandinterfaces.responsetypes,result streaming>> by emitting data as it's received from the I/O channel.
+You can declare command methods that wrap their response in `Flux` or `Mono`. Using reactive wrapper types execute their commands in a reactive fashion. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<response-types,result streaming>> by emitting data as it's received from the I/O channel.
 
 See https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[Reactive API] for more details.
 
