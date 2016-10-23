@@ -197,7 +197,6 @@ interface MixedCommands extends Commands {
 }
 ----
 
-[[commandinterfaces.parameters]]
 === Parameters
 
 Most Redis commands take one or more parameters to operate with your data. Using command methods with Redis appends all parameters in their specified order to the command as arguments. You have already seen commands annotated with `@Command("MGET")` or with no annotation at all. Commands append their parameters as command arguments as declared in the method signature.
@@ -219,7 +218,6 @@ Index-based references (`?0`, `?1`, …) are zero-based. Name-based parameters (
 
 NOTE: The same parameter can be referenced multiple times. Not referenced parameters are appended as arguments after the last command segment.
 
-[[commandinterfaces.parameters.keyvalue]]
 ==== Keys and values
 
 Redis commands are usually less concerned about key and value type since all data is bytes anyway. In the context of Redis Cluster, the very first key affects command routing. Keys and values are discovered by verifying their declared type assignability to `RedisCodec` key and value types. In some cases, where keys and values are indistinguishable from their types, it might be required to hint command methods about keys and values. You can annotate key and value parameters with `@Key` and `@Value` to control which parameters should be treated as keys or values.
@@ -254,7 +252,6 @@ Built-in parameter types:
 
 Command methods accept other, special parameter types such as `Timeout` or `FlushMode` that control <<execution-models,execution-model specific>> behavior. Those parameters are filtered from command arguments.
 
-[[commandinterfaces.codecs]]
 === Codecs
 
 Redis command interfaces use ``RedisCodec``s for key/value encoding and decoding. Each command method performs `RedisCodec` resolution so each command method can use a different `RedisCodec`. Codec resolution is based on key and value types declared in the command method signature. Key and value parameters can be annotated with `@Key`/`@Value` annotations to hint codec resolution to the appropriate types. Codec resolution checks all annotated parameters for compatibility. If types are assignable to codec types, the codec is selected for a particular command method.
@@ -271,7 +268,6 @@ RedisCommandFactory factory = new RedisCommandFactory(connection, Arrays.asList(
 
 The resolved codec is also applied to command response deserialization that allows you to use parametrized command response types.
 
-[[commandinterfaces.responsetypes]]
 === Response types
 
 Another aspect of command methods is their response type. Redis command responses consist of simple strings, bulk strings (byte streams) or arrays with nested elements depending on the issued command.
@@ -369,8 +365,6 @@ A command method can return its response directly or wrapped in a response wrapp
 
 |===
 
-
-[[commandinterfaces.executionmodel]]
 == Execution models
 
 Each declared command methods requires a synchronization mode, more specific an execution model. Lettuce uses an event-driven command execution model to send commands, process responses, and signal completion. Command methods can execute their commands in a synchronous, https://github.com/mp911de/lettuce/wiki/Asynchronous-API-%284.0%29[asynchronous] or https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[reactive] fashion. 
