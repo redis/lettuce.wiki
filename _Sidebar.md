@@ -12,6 +12,7 @@
 * [[Reactive API (5.x)|Reactive API (5.0)]]
 * [[Publish/Subscribe|Pub-Sub-(4.0)]]
 * [[Transactions/Multi|Transactions]]
+* [[Redis Command Interfaces|Redis-Command-Interfaces|]]
 
 **HA and Sharding**
 * [[Master/Slave|Master Slave]]
@@ -26,7 +27,6 @@
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
 * [[Streaming API|Streaming-API]]
 * [[Events|Connection-Events]]
-* [[Command Interfaces|Command-Interfaces-(4.0)]]
 * [[Stateful Connections|Stateful-connections-(4.0)]]
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
 * [[Connection Pooling]]
