@@ -1,5 +1,3 @@
-= Working with Redis Command Interfaces
-
 The Redis Command Interface abstraction provides a dynamic way for typesafe Redis command invocation. It allows you to declare an interface with command methods to significantly reduce boilerplate code required to invoke a Redis command.
 
 
