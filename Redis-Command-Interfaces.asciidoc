@@ -33,7 +33,7 @@ public interface KeyCommands extends Commands {
 
 The interface from above declares several methods. Let's take a brief look at `String set(String key, String value)`. We can derive from that declaration certain things:
 
-* It should be executed synchronously – there’s no <<asynchronous-future-execution-1,asynchronous>> or <<reactive-execution,reactive>> wrapper declared in the result type.
+* It should be executed synchronously – there’s no <<asynchronous-future-execution,asynchronous>> or <<reactive-execution,reactive>> wrapper declared in the result type.
 * The Redis command method returns a `String` - that reveals something regarding the command result expectation. This command expects a reply that can be represented as `String`.
 * The method is named `set` so the derived command will be named `set`.
 * There are two parameters defined: `String key` and `String value`. Although Redis does not take any other parameter types than bulk strings, we still can apply a transformation to the parameters – we can conclude their serialization from the declared type.
@@ -394,18 +394,6 @@ interface KeyCommands extends Commands {
 KeyCommands commands = …
 
 commands.get("key", Timeout.create(10, TimeUnit.SECONDS));
-----
-
-=== Asynchronous (Future) Execution
-
-Command methods wrapping their response in `Future`, `CompletableFuture`, `CompletionStage` or `RedisFuture` will execute their commands asynchronously. Invoking an asynchronous command method will send the command to Redis at invocation time and return a return handle that allows you to synchronize or chain command execution.
-
-[source, java]
-----
-interface KeyCommands extends Commands {
-  
-    RedisFuture<String> get(String key, Timeout timeout);
-}
 ----
 
 === Asynchronous (Future) Execution
