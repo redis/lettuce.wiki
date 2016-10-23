@@ -278,7 +278,7 @@ You can choose amongst various return types that map to a particular https://git
 
 `RedisCommandFactory` comes with built-in command outputs that are resolved from `OutputRegistry`. You can choose from built-in command output types or register your own `CommandOutput`. 
 
-A command method can return its response directly or wrapped in a response wrapper. See <<execution-models>> for execution-specific wrapper types.
+A command method can return its response directly or wrapped in a response wrapper. See <<execution-models,Execution models>> for execution-specific wrapper types.
 
 
 .Built-in command output types
