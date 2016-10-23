@@ -30,7 +30,7 @@ public interface KeyCommands extends Commands {
 
 The interface from above declares several methods. Let's take a brief look at `String set(String key, String value)`. We can derive from that declaration certain things:
 
-* It should be executed synchronously – there’s no <<commands.asynchronous,asynchronous>> or <<commands.reactive,reactive>> wrapper declared in the result type.
+* It should be executed synchronously – there’s no <<asynchronous-future-execution-1,asynchronous>> or <<reactive-execution,reactive>> wrapper declared in the result type.
 * The Redis command method returns a `String` - that reveals something regarding the command result expectation. This command expects a reply that can be represented as `String`.
 * The method is named `set` so the derived command will be named `set`.
 * There are two parameters defined: `String key` and `String value`. Although Redis does not take any other parameter types than bulk strings, we still can apply a transformation to the parameters – we can conclude their serialization from the declared type.
@@ -175,7 +175,7 @@ You can choose amongst multiple strategies:
 
 You already learned, that method names are used as command type any by default all arguments are appended to the command. Some cases, such as the example from above, require in Java declaring a method with a different name because of variance in the return type. `mgetAsValues` would execute a non-existent command `MGETASVALUES`.
 
-Annotating command methods with `@Command` lets you take control over implicit conventions. The annotation value overrides the command name and provides command segments to command methods. Command segments are parts of a command that are sent to Redis. The semantics of a command segment depend on context and the command itself. ``@Command("CLIENT SETNAME")`` denotes a subcommand of the `CLIENT` command while a method annotated with `@Command("SET key")` invokes `SET`, using `mykey` as key. `@Command` lets you specify whole command strings and reference <<commandinterfaces.parameters,parameters>> to construct custom commands.
+Annotating command methods with `@Command` lets you take control over implicit conventions. The annotation value overrides the command name and provides command segments to command methods. Command segments are parts of a command that are sent to Redis. The semantics of a command segment depend on context and the command itself. ``@Command("CLIENT SETNAME")`` denotes a subcommand of the `CLIENT` command while a method annotated with `@Command("SET key")` invokes `SET`, using `mykey` as key. `@Command` lets you specify whole command strings and reference <<parameters,parameters>> to construct custom commands.
 
 [source, java]
 ----
@@ -198,7 +198,7 @@ interface MixedCommands extends Commands {
 [[commandinterfaces.parameters]]
 === Parameters
 
-Most Redis commands take one or more parameters to operate with your data. Using command methods with Redis appends all parameters in their specified order to the command as arguments. You have already seen commands annotated with `@Command("MGET")` or with no annotation at all. That commands appends its declared parameters as arguments from as declared in its method signature.
+Most Redis commands take one or more parameters to operate with your data. Using command methods with Redis appends all parameters in their specified order to the command as arguments. You have already seen commands annotated with `@Command("MGET")` or with no annotation at all. Commands append their parameters as command arguments as declared in the method signature.
 
 [source, java]
 ----
@@ -419,7 +419,7 @@ interface KeyCommands extends Commands {
 
 === Reactive Execution
 
-You can declare command methods that wrap their response in `Flux` or `Mono`. Using reactive wrapper types execute their commands in a reactive fashion. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscripton. Using reactive wrapper types allow <<commandinterfaces.responsetypes,result streaming>> by emitting data as it's received from the I/O channel.
+You can declare command methods that wrap their response in `Flux` or `Mono`. Using reactive wrapper types execute their commands in a reactive fashion. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<commandinterfaces.responsetypes,result streaming>> by emitting data as it's received from the I/O channel.
 
 See https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[Reactive API] for more details.
 
