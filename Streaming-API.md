@@ -39,7 +39,7 @@ redis.lpush("key", "one")
 redis.lpush("key", "two")
 redis.lpush("key", "three")
 
-Long count = redis.hgetall(new ValueStreamingChannel<String, String>()
+Long count = redis.lrange(new ValueStreamingChannel<String, String>()
     {
         @Override
         public void onValue(String value)
