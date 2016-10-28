@@ -14,4 +14,4 @@ _Notes_
 
 * netty versions before `4.0.20` might work but do not contain SSL support that is used in lettuce. Required netty modules are `netty-common`, `netty-transport`, `netty-handler`. Adding `netty-transport-native-epoll` enables Unix Domain Sockets.
 * rxjava is required for the internal `EventBus` and in 4.x version for the reactive API. So even if not using the reactive API it's required.
-* Projecg Reactor is required for the internal `EventBus` and in 5.x version for the reactive API. So even if not using the reactive API it's required.
+* Project Reactor is required for the internal `EventBus` and in 5.x version for the reactive API. So even if not using the reactive API it's required.
