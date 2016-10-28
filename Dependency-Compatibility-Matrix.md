@@ -8,6 +8,7 @@ Dependency matrix for various lettuce versions:
 | lettuce 3.5 | `4.0.20 - 4.1` | `1.0.8 - 1.*` | not required    | `15.0 -`          | `2.0 - 2.*`<br/>_optional_ | `2.0 - 2.*`<br/>_optional_  |
 | lettuce 4.1 | `4.0.20 - 4.1` | `1.0.8 - 1.*` | not required    | `15.0 -`          | `2.0 - 2.*`                | `2.0 - 2.*`<br/>_optional_  |
 | lettuce 4.2 | `4.0.20 - 4.1` | `1.0.8 - 1.*` | not required    | `15.0 -`          | `2.0 - 2.*`<br/>_optional_ | `2.0 - 2.*`<br/>_optional_  |
+| lettuce 4.3 | `4.0.20 - 4.1` | `1.0.8 - 1.*` | not required    | `15.0 -`          | `2.0 - 2.*`<br/>_optional_ | `2.0 - 2.*`<br/>_optional_  |
 | lettuce 5.0 | `4.0.20 - 4.1` | not required  | `3.0 -`         | not required      | `2.0 - 2.*`<br/>_optional_ | `2.0 - 2.*`<br/>_optional_  |
 
 _Notes_
