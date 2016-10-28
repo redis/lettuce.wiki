@@ -27,7 +27,7 @@ Releases of lettuce are available in the maven central repository.
 
 **Pre-release**
 
-*4.x branch*
+*5.x branch*
 
 ```xml
 <dependency>
