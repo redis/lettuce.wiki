@@ -31,7 +31,7 @@ StatefulRedisPubSubConnection<String, String> connection = client.connectPubSub(
 RedisPubSubReactiveCommands<String, String> reactive = connection.reactive();
 reactive.subscribe("channel").subscribe();
 
-reactive.observePatterns().doOnNext(patternMessage -> {...}).subscribe()
+reactive.observeChannels().doOnNext(patternMessage -> {...}).subscribe()
 ```
 
 ## Redis Cluster example
