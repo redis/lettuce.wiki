@@ -106,9 +106,24 @@ connection.close();
 clusterClient.shutdown();
 ```
 
+**Connecting to a Redis Cluster with multiple seed nodes**
+```java
+RedisURI node1 = RedisURI.create("node1", 6379);
+RedisURI node2 = RedisURI.create("node2", 6379);
+
+RedisClusterClient clusterClient = RedisClusterClient.create(Arrays.asList(node1, node2));
+StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
+RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
+
+...
+
+connection.close();
+clusterClient.shutdown();
+```
+
 **Enabling periodic cluster topology view updates**
 ```java
-RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.Builder.redis("localhost").build());
+RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.create("localhost", 6379));
 
 ClusterTopologyRefreshOptions topologyRefreshOptions = ClusterTopologyRefreshOptions.builder()
                                 .enablePeriodicRefresh(10, TimeUnit.MINUTES)
@@ -124,7 +139,10 @@ clusterClient.shutdown();
 
 **Enabling adaptive cluster topology view updates**
 ```java
-RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.Builder.redis("localhost").build());
+RedisURI node1 = RedisURI.create("node1", 6379);
+RedisURI node2 = RedisURI.create("node2", 6379);
+
+RedisClusterClient clusterClient = RedisClusterClient.create(Arrays.asList(node1, node2));
 
 ClusterTopologyRefreshOptions topologyRefreshOptions = ClusterTopologyRefreshOptions.builder()
                                 .enableAdaptiveRefreshTrigger(RefreshTrigger.MOVED_REDIRECT, RefreshTrigger.PERSISTENT_RECONNECTS)
@@ -142,9 +160,10 @@ clusterClient.shutdown();
 **Obtaining a node connection**
 
 ```java
-RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").build();
+RedisURI node1 = RedisURI.create("node1", 6379);
+RedisURI node2 = RedisURI.create("node2", 6379);
 
-RedisClusterClient clusterClient = RedisClusterClient.create(rediUri);
+RedisClusterClient clusterClient = RedisClusterClient.create(Arrays.asList(node1, node2));
 StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
 
 RedisClusterCommands<String, String> node1 = connection.getConnection("host", 7379).sync();
