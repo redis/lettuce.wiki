@@ -31,28 +31,32 @@ Why would you want to do this? A flush is an [expensive system call](https://git
 
 Controlling the flush behavior is only available on the async API. The sync API emulates blocking calls and as soon as you invoke a command, you're no longer able to interact with the connection until the blocking call ends.
 
-The `AutoFlushCommands` state is set per connection and affects therefore all threads using the shared connection. If you want to omit this effect, use dedicated connections. The `AutoFlushCommands` state cannot be set on pooled connections by the lettuce connection pooling.
+The `AutoFlushCommands` state is set per connection and therefore affects all threads using the shared connection. If you want to omit this effect, use dedicated connections. The `AutoFlushCommands` state cannot be set on pooled connections by the lettuce connection pooling.
 
 **Example code**
 
 ```java
-RedisAsyncConnection<String, String> connection = client.connectAsync();
+StatefulRedisConnection<String, String> connection = client.connect();
+RedisAsyncCommands<String, String> commands = connection.async();
 
 // disable auto-flushing
-connection.setAutoFlushCommands(false); 
+commands.setAutoFlushCommands(false); 
 
 // perform a series of independent calls
 List<RedisFuture<?>> futures = Lists.newArrayList(); 
 for (int i = 0; i < iterations; i++) {
-    futures.add(connection.set("key-" + i, "value-" + i);
+    futures.add(commands.set("key-" + i, "value-" + i);
 }
 
 // write all commands to the transport layer
-connection.flushCommands(); 
+commands.flushCommands(); 
 
 // synchronization example: Wait until all futures complete
 boolean result = LettuceFutures.awaitAll(5, TimeUnit.SECONDS, 
                    futures.toArray(new RedisFuture[futures.size()]));
+
+// later
+connection.close();
 ```
 
 ### Performance impact
