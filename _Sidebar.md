@@ -5,7 +5,6 @@
 **Getting started**
 * [[Getting started|Getting started]]
 * [[Redis URI and connection details]]
-* [[Migration from 3.x to 4.x]]
 * [[Basic usage]]
 * [[Asynchronous API|Asynchronous-API]]
 * [[Reactive API (4.x)|Reactive API (4.0)]]
@@ -13,6 +12,7 @@
 * [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
+* [[Migration from 3.x to 4.x]]
 
 **HA and Sharding**
 * [[Master/Slave|Master Slave]]
@@ -27,15 +27,21 @@
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
 * [[Streaming API|Streaming-API]]
 * [[Events|Connection-Events]]
-* [[Stateful Connections|Stateful-connections-(4.0)]]
+* [[Stateful Connections|Stateful-Connections]]
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
 * [[Connection Pooling]]
 * [[Custom commands|Custom-commands,-outputs-and-command-mechanics]]
 
 **Integration and Extension**
-* [[Codecs|Codecs-(4.x)]]
+* [[Codecs|Codecs]]
 * [[CDI Support|CDI-Support]]
 * [[Spring Support|Spring-Support]]
+
+**Archive**
+* [[Getting started (3.x)|Getting-started-(3.x)]]
+* [[Redis Cluster (3.x)]]
+* [[Publish/Subscribe (3.x)|Pub-Sub-(3.x)]]
+* [[Codecs|Codecs-(3.x)]]
 
 **Internals**
 * [[Command execution reliability|Command-execution-reliability]]
