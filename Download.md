@@ -5,18 +5,6 @@ Releases of lettuce are available in the maven central repository.
 
 **Stable**
 
-*3.x branch*
-
-```xml
-<dependency>
-  <groupId>biz.paluch.redis</groupId>
-  <artifactId>lettuce</artifactId>
-  <version>3.5.0.Final</version>
-</dependency>
-```
-
-*4.x branch*
-
 ```xml
 <dependency>
   <groupId>biz.paluch.redis</groupId>
