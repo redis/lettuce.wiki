@@ -5,13 +5,13 @@ Redis supports 400+ commands. These commands are grouped within multiple interfa
 | Type             | Stateful           | Sync               | Async              | Reactive           |
 | ---------------- |:------------------:|:------------------:|:------------------:|:------------------:|
 | Redis Standalone | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| Redis PubSub     | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Pub/Sub    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Redis Sentinel   | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| Redis Cluster    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Master/Slave     | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Cluster          | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| Redis Cluster Pub/Sub  | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Redis Advanced Cluster | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Cluster Node-Selection | :no_entry: | :white_check_mark: | :white_check_mark: | :clock1: |
-| Connection Pool | :no_entry: | :white_check_mark: | :white_check_mark: | :no_entry: |
-
 
 **Legend**
 
