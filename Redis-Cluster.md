@@ -81,7 +81,7 @@ The Redis Cluster configuration may change at runtime. New nodes can be added, t
 2. [Periodic updates](https://github.com/mp911de/lettuce/wiki/Client-options#periodic-cluster-topology-refresh) in the background based on an interval
 3. [Adaptive updates](https://github.com/mp911de/lettuce/wiki/Client-options#adaptive-cluster-topology-refresh) in the background based on persistent disconnects and `MOVED`/`ASK` redirections
 
-By default, commands follow `-ASK` and `-MOVED` redirects  [up to 5 times](https://github.com/mp911de/lettuce/wiki/Client-options#limitation-of-cluster-redirects) until the command execution is considered to be failed.
+By default, commands follow `-ASK` and `-MOVED` redirects  [up to 5 times](https://github.com/mp911de/lettuce/wiki/Client-options#limitation-of-cluster-redirects) until the command execution is considered to be failed. Background topology updating starts with the first connection obtained through `RedisClusterClient`.
 
 ## Client-options
 
