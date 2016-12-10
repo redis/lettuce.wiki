@@ -1,1 +1,1 @@
-**This moved to [[Asynchronous-API]]**.
+**This page moved to [[Asynchronous-API]]**.
