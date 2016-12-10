@@ -1,3 +1,7 @@
+❗️**Documentation page for lettuce 3.x**. Find the recent documentation for lettuce 4.x here: [[Asynchronous-API]]
+
+----
+
 This guide will give you an impression how and when to use the asynchronous API provided by lettuce 3.x.
 
 ## Motivation
