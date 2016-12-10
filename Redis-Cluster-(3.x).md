@@ -1,3 +1,7 @@
+❗️**Documentation page for lettuce 3.x**. Find the recent documentation for lettuce 4.x here: [[Redis Cluster]]
+
+----
+
 lettuce has a dedicated client for Redis Cluster (since 3.0) 
 
 The clustering support covers:
