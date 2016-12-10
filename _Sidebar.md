@@ -7,10 +7,10 @@
 * [[Redis URI and connection details]]
 * [[Migration from 3.x to 4.x]]
 * [[Basic usage]]
-* [[Asynchronous API|Asynchronous-API-(4.0)]]
+* [[Asynchronous API|Asynchronous-API]]
 * [[Reactive API (4.x)|Reactive API (4.0)]]
 * [[Reactive API (5.x)|Reactive API (5.0)]]
-* [[Publish/Subscribe|Pub-Sub-(4.0)]]
+* [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
 
