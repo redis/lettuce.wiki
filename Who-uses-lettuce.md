@@ -4,7 +4,7 @@ This page lists the organizations who use lettuce in their projects or products.
 * [Ecosio](https://ecosio.com/de/) is an all-around provider of EDI services, optimally prepared for Industry 4.0 and flexible supply chain management.
 * [Hibernate OGM](http://hibernate.org/ogm/) provides Java Persistence (JPA) support for NoSQL solutions.
 * [Hightail Spaces](https://spaces.hightail.com/) is a great new way to share files, get feedback and take your creative project from concept to completion.
-* [Kaufland Informationssysteme](www.kaufland.de/it)
+* [Kaufland Informationssysteme](http://www.kaufland.de/it)
 * LINE [Live](https://live.line.me/) chat.
 * [Ratpack](http://ratpack.io) is a simple, capable, toolkit for creating high performance web applications
 * [Spinach](https://github.com/mp911de/spinach) is a scalable thread-safe [Disque](https://github.com/antirez/disque) client providing both synchronous and asynchronous connections.
