@@ -16,8 +16,8 @@
 
 **HA and Sharding**
 * [[Master/Slave|Master Slave]]
-* [[Redis Sentinel|Redis-Sentinel]]
-* [[Redis Cluster|Redis Cluster (4.0)]]
+* [[Redis Sentinel|Redis Sentinel]]
+* [[Redis Cluster|Redis Cluster]]
 * [[ReadFrom Settings]]
 
 **Advanced usage**
