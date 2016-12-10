@@ -1,3 +1,7 @@
+❗️**Documentation page for lettuce 3.x**. Find the recent documentation for lettuce 4.x here: [[Codecs]]
+
+----
+
 Codecs are a pluggable mechanism for transcoding keys and values between your application and Redis. The default codec supports UTF-8 encoded String keys and values.
 
 Each connection may have its codec passed to the extended
