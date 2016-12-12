@@ -151,7 +151,7 @@ Since: 3.1, 4.0
 
 When the assignment of a slot-hash is moved in a Redis Cluster and a client requests a key that is located on the moved slot-hash, the Cluster node responds with a `-MOVED` response. In this case, the client follows the redirection and queries the cluster specified within the redirection. Under some circumstances, the redirection can be endless. To protect the client and also the Cluster, a limit of max redirects can be configured. Once the limit is reached, the `-MOVED` error is returned to the caller. This limit also applies for `-ASK` redirections in case a slot is set to `MIGRATING` state.
 
-Validate Cluster Node Membership
+Validate cluster node membership
 --------------------------------
 Default value: `true`
 Since: 3.3, 4.0
