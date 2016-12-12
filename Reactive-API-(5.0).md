@@ -41,7 +41,7 @@ The last key point of a `Publisher<T>` is that the underlying processing is not 
 
 ## A word on the lettuce Reactive API
 
-All commands return a `Flux<T>`, `Mono<T>` or `Mono<Void>` to which a `Subscriber` can subscribe to. That subscriber reacts to whatever item or sequence of items the `Publisher<T>` emits. This pattern facilitates concurrent operations because it does not need to block while waiting for the `Publisher<T>` to emit objects. Instead, it creates a sentry in the form of a `Subscriber` that stands ready to react appropriately at whatever future time the `Publisher<T> does so.
+All commands return a `Flux<T>`, `Mono<T>` or `Mono<Void>` to which a `Subscriber` can subscribe to. That subscriber reacts to whatever item or sequence of items the `Publisher<T>` emits. This pattern facilitates concurrent operations because it does not need to block while waiting for the `Publisher<T>` to emit objects. Instead, it creates a sentry in the form of a `Subscriber` that stands ready to react appropriately at whatever future time the `Publisher<T>` does so.
 
 ## Consuming `Publisher<T>`
 The first thing you want to do when working with publishers is to consume them. Consuming a publisher means subscribing to it. Here is an example that subscribes and prints out all the items emitted:
