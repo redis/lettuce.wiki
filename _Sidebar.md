@@ -23,6 +23,7 @@
 **Advanced usage**
 * [[Configuring Client resources]]
 * [[Client options]]
+* [[Dynamic Command Interfaces|Redis-Command-Interfaces]]
 * [[SSL Connections|SSL-Connections]]
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
 * [[Streaming API|Streaming-API]]
