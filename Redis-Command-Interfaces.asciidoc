@@ -403,7 +403,13 @@ interface KeyCommands extends Commands {
 
 === Reactive Execution
 
-You can declare command methods that wrap their response in `Flux` and `Mono`, RxJava 1's `Single` and `Observable` or RxJava 2's `Single`, `Maybe` and `Flowable`. Using reactive wrapper types execute their commands in a reactive fashion. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<response-types,result streaming>> by emitting data as it's received from the I/O channel.
+You can declare command methods that wrap their response in a reactive type for reactive command execution. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<response-types,result streaming>> by emitting data as it's received from the I/O channel.
+
+Currently supported reactive types:
+
+* Project Reactor `Mono` and `Flux` (native)
+* RxJava 1 `Single` and `Observable` (via `rxjava-reactive-streams`)
+* RxJava 2 `Single`, `Maybe` and `Flowable` (via `rxjava` 2.0)
 
 See https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[Reactive API] for more details.
 
