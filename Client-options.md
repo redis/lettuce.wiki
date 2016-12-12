@@ -151,6 +151,17 @@ Since: 3.1, 4.0
 
 When the assignment of a slot-hash is moved in a Redis Cluster and a client requests a key that is located on the moved slot-hash, the Cluster node responds with a `-MOVED` response. In this case, the client follows the redirection and queries the cluster specified within the redirection. Under some circumstances, the redirection can be endless. To protect the client and also the Cluster, a limit of max redirects can be configured. Once the limit is reached, the `-MOVED` error is returned to the caller. This limit also applies for `-ASK` redirections in case a slot is set to `MIGRATING` state.
 
+Validate Cluster Node Membership
+--------------------------------
+Default value: `true`
+Since: 3.3, 4.0
+
+Validate the cluster node membership before allowing connections to that node. The current implementation performs redirects using `MOVED` and `ASK` and allows obtaining connections to the particular cluster nodes. The validation was introduced during the development of version 3.3 to prevent security breaches and only allow connections to the known hosts of the `CLUSTER NODES` output. 
+
+There are some scenarios, where the strict validation is an obstruction: 
+* `MOVED`/`ASK` redirection but the cluster topology view is stale Connecting to cluster nodes using different IP's/hostnames (e.g. private/public IP's)
+* Connecting to non-cluster members to reconfigure those while using the RedisClusterClient connection.
+
 Request queue size and cluster
 ------------------------------
 Clustered operations use multiple connections. The resulting overall-queue limit is `requestQueueSize * ((number of cluster nodes * 2) + 1)`.
