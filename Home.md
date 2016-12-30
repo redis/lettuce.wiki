@@ -25,9 +25,9 @@ Following rules should give a guidance for the stream in which a particular chan
 * New Redis commands (such as `HSTRLEN`)
 * Bugfixes
 
-**Changes for the 4.x stream only**
+**Changes in the 4.x stream only**
 * New Redis paradigms
 * Enriching the API (such as multi-key command execution in the Cluster API)
 * Technical improvements to the client (such as the [[Reactive API|Reactive API (4.0)]])
 
-The 3.x stream will be maintained until end of 2016.
+The 3.x stream will be maintained until the end of 2016.
