@@ -312,7 +312,7 @@ use the `thenAcceptAsync()`/`thenRunAsync()` methods to fork the
 processing to another thread. The `...async()` methods need a threading
 infrastructure for execution, by default the `ForkJoinPool.commonPool()`
 is used. The `ForkJoinPool` is statically constructed and does not grow
-with increasing load. Using default `Executor`s is almost always the
+with increasing load. Using default ``Executor``s is almost always the
 better idea.
 
 [source,java]
@@ -495,7 +495,7 @@ In general, you want to react in the following ways:
 * Use a backup future
 * Retry the future
 
-`RedisFuture<T>`s transport exceptions if any occurred. Calls to the
+``RedisFuture<T>``s transport exceptions if any occurred. Calls to the
 `get()` method throw the occurred exception wrapped within an
 `ExecutionException` (this is different to lettuce 3.x). You can find
 more details within the Javadoc on
