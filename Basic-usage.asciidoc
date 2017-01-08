@@ -31,9 +31,8 @@ Synchronous methods will throw a `RedisCommandExecutionException` in
 case Redis responds with an error. Asynchronous connections do not throw
 exceptions when Redis responds with an error.
 
-[[redisuri]]
-== RedisURI
-
+[[basic.redisuri]]
+=== RedisURI
 
 The RedisURI contains the host/port and can carry
 authentication/database details. On a successful connect you get
@@ -52,15 +51,15 @@ for using Redis Sentinel
 * `redis-socket:///path/to/socket` link:Unix-Domain-Sockets[Unix Domain
 Socket] connection to Redis
 
-[[exceptions]]
-== Exceptions
+[[basic.exceptions]]
+=== Exceptions
 
 In the case of an exception/error response from Redis, you’ll receive a
 `RedisException` containing +
 the error message. `RedisException` is a `RuntimeException`.
 
-[[examples]]
-== Examples
+[[basic.examples]]
+=== Examples
 
 *Using Host and Port and set the default timeout to 20 seconds*
 
