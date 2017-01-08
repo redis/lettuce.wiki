@@ -1,5 +1,3 @@
-== Redis URI
-
 Connections to a Redis Standalone, Sentinel, or Cluster require a
 specification of the connection details. The unified form is `RedisURI`.
 You can provide the database, password and timeouts within the
@@ -17,8 +15,8 @@ You can provide the database, password and timeouts within the
 
     new RedisURI("localhost", 6379, 60, TimeUnit.SECONDS);
 
-[[uri-syntax]]
-== URI syntax
+[[redisuri.uri-syntax]]
+=== URI syntax
 
 
 *Redis Standalone*
@@ -54,8 +52,7 @@ _redis-sentinel_ *://* [_password_@] _host1_[*:* _port1_] [, _host2_[*:* _port2_
 * `us` Microseconds
 * `ns` Nanoseconds
 
-Hint: The database parameter within the query part has higher precedence
-than the database in the path.
+Hint: The database parameter within the query part has higher precedence than the database in the path.
 
 RedisURI supports Redis Standalone, Redis Sentinel and Redis Cluster
 with plain, SSL, TLS and unix domain socket connections.
