@@ -3,7 +3,7 @@ https://github.com/mp911de/lettuce/wiki/Asynchronous-API[asynchronous] and https
 Multiple connections are efficiently managed by the excellent https://github.com/netty/netty[netty] NIO
 framework. Support for advanced Redis features such as Sentinel, Cluster, and Redis data models is included.
 
-## So, why lettuce?
+=== So, why lettuce?
 
 lettuce was https://github.com/wg/lettuce[originally] written by Will Glozer as scalable and thread-safe Java Redis client. It was the most advanced client providing the greatest Redis command coverage, but the maintenance stopped somewhere mid-2013. 
 
