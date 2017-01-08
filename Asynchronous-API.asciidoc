@@ -1,7 +1,7 @@
 This guide will give you an impression how and when to use the
 asynchronous API provided by lettuce 4.x.
 
-[[motivation]]
+[[asynchronous-api.motivation]]
 == Motivation
 
 Asynchronous methodologies allow you to utilize better system resources,
@@ -14,7 +14,7 @@ commands concurrently, it is convenient to take advantage from the
 asynchronicity. It is way harder to turn a blocking and synchronous
 working software into a concurrently processing system.
 
-[[understanding-asynchronicity]]
+[[asynchronous-api.understanding-asynchronicity]]
 === Understanding Asynchronicity
 
 Asynchronicity permits other processing to continue before the
@@ -64,7 +64,7 @@ command so it can process computational work or issue another Redis
 command. The client can work with the command result as soon as the
 response is available.
 
-[[impact-of-asynchronicity-to-the-synchronous-api]]
+[[asynchronous-api.impact-of-asynchronicity-to-the-synchronous-api]]
 === Impact of asynchronicity to the synchronous API
 
 While this guide helps you to understand the asynchronous API it is
@@ -110,7 +110,7 @@ list), the blocked connection is unblocked and can proceed after that.
 * Transactions
 * Using multiple databases
 
-[[result-handles]]
+[[asynchronous-api.result-handles]]
 === Result handles
 
 Every command invocation on the asynchronous API creates a
@@ -219,7 +219,7 @@ You can find the full reference for the `CompletionStage<T>` type in the
 https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.html[Java
 8 API documentation].
 
-[[creating-futures-using-lettuce]]
+[[asynchronous-api.creating-futures-using-lettuce]]
 == Creating futures using lettuce
 
 lettuce futures can be used for initial and chaining operations. When
@@ -247,7 +247,7 @@ operation:
 RedisFuture<String> future = commands.get("key");
 ----
 
-[[consuming-futures]]
+[[asynchronous-api.consuming-futures]]
 == Consuming futures
 
 The first thing you want to do when working with futures is to consume
@@ -328,7 +328,7 @@ future.thenAcceptAsync(new Consumer<String>() {
 }, sharedExecutor);
 ----
 
-[[synchronizing-futures]]
+[[asynchronous-api.synchronizing-futures]]
 == Synchronizing futures
 
 A key point when using futures is the synchronization. Futures are
@@ -345,7 +345,7 @@ There are several ways how to wait or get notified in case a future
 completes. Certain synchronization techniques apply to some motivations
 why you want to use futures.
 
-[[blocking-synchronization]]
+[[asynchronous-api.blocking-synchronization]]
 === Blocking synchronization
 
 Blocking synchronization comes handy if you perform batching/add
@@ -403,7 +403,7 @@ While the `isDone()` method does not aim primarily for synchronization
 use, it might come handy to perform other computational efforts while
 the command is executed.
 
-[[chaining-synchronization]]
+[[asynchronous-api.chaining-synchronization]]
 === Chaining synchronization
 
 Futures can be synchronized/chained in a non-blocking style to improve
@@ -482,7 +482,7 @@ future.acceptEither(slave.get("key"), new Consumer<String>() {
 });
 ----
 
-[[error-handling]]
+[[asynchronous-api.error-handling]]
 == Error handling
 
 Error handling is an indispensable component of every real world
@@ -541,10 +541,10 @@ future.exceptionally(new Function<Throwable, String>() {
 ----
 
 Retrying futures and recovery using futures is not part of the Java 8
-`CompleteableFuture<T>`. See the link:Reactive-API-(4.0)[Reactive API]
+`CompleteableFuture<T>`. See the https://github.com/mp911de/lettuce/wiki/Reactive-API-%284.0%29[Reactive API]
 for comfortable ways handling with exceptions.
 
-[[examples]]
+[[asynchronous-api.examples]]
 == Examples
 
 *Basic operations*
