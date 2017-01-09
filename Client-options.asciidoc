@@ -83,6 +83,14 @@ A connection can behave in a disconnected state in various ways. The auto-connec
 * `ACCEPT_COMMANDS`: Accept commands in disconnected state.
 * `REJECT_COMMANDS`: Reject commands in disconnected state.
 
+|SSL Options
+|sslOptions
+|(none), use JDK defaults
+
+3+|Since: 4.3
+
+Configure SSL options regarding SSL providers (JDK/OpenSSL), a trust-store and a trust-store password.
+
 |===
 
 [[clientoptions.cluster-specific-options]]
