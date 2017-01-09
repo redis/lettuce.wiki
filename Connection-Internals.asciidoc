@@ -1,0 +1,40 @@
+:img: wiki
+
+Connections and netty connection events in lettuce are handled by a chain of channel handlers.
+
+* Channel Initializer
+* SSL Handler (for SSL connections)
+* Channel Activator
+* Connection Watchdog (Reconnect)
+* Channel Group Listener (register channels in a channel group)
+* Command Handler (buffering commands/reply state machine/encode commands to channel)
+* Connection (command trigger, external command control by lettuce users)
+
+Connecting to lettuce has four phases:
+
+1.  Not connected
+2.  Connected to channel (usually triggered by `connect()`, the TCP channel is open)
+3.  Connection initialized (e. g. SSL Handshake done or `channelActive()` on plain connections)
+4.  Ready to use (`login`/`select` commands will be issued and connection returns on success)
+
+The same flow applies on reconnect.
+
+[[connection-internals.connect-plain]]
+== Connect Plain
+
+image:{img}/assets/Connect Plain.png[]
+
+[[connection-internals.connect-ssl]]
+== Connect SSL
+
+image:{img}/assets/Connect SSL.png[]
+
+[[connection-internals.reconnect]]
+== Reconnect
+
+image:{img}/assets/Reconnect.png[]
+
+[[connection-internals.close-connection]]
+== Close Connection
+
+image:{img}/assets/Close.png[]
