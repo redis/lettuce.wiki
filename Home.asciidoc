@@ -8,10 +8,10 @@ Welcome to the lettuce wiki! You can find topics in the sidebar on the right.
 |====
 |Overview |Getting started |Downloads |Technical Documentation
 
-|image::{img}/assets/lightbulb-o_969696_64.png[link="About-Lettuce"]
-|image::{img}/assets/fighter-jet_969696_64.png[link="Getting-started"] 
-|image::{img}/assets/cloud-download_969696_64.png[link="Download"] 
-|image::{img}/assets/book_969696_64.png[link="Technical-Documentation"]
+|image:{img}/assets/lightbulb-o_969696_64.png[link="About-Lettuce",align="center"]
+|image:{img}/assets/fighter-jet_969696_64.png[link="Getting-started",align="center"] 
+|image:{img}/assets/cloud-download_969696_64.png[link="Download",align="center"] 
+|image:{img}/assets/book_969696_64.png[link="Technical-Documentation",align="center"]
 
 |link:About-Lettuce[About lettuce]
 |link:Getting-started[Getting-started]
