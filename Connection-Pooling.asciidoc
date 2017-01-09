@@ -1,35 +1,40 @@
-Lettuce connections are designed to be thread-safe so one connection can be shared amongst multiple threads and lettuce connections [auto-reconnection](Client-options#auto-reconnect) by default. 
+Lettuce connections are designed to be thread-safe so one connection can be shared amongst multiple threads and lettuce connections link:Client-options#auto-reconnect[auto-reconnection] by default.
 While connection pooling is not necessary in most cases it can be helpful in certain use cases.
 lettuce provides generic connection pooling support.
 
-## Is connection pooling necessary?
+[[connection-pooling.is-connection-pooling-necessary]]
+== Is connection pooling necessary?
 
-Lettuce is thread-safe by design which is sufficient for most cases. All Redis user operations are executed single-threaded. Using multiple connections does not impact the performance of an application in a positive way. The use of blocking operations usually goes hand in hand with worker threads that get their dedicated connection. The use of Redis Transactions is the typical use case for dynamic connection pooling as the number of threads requiring a dedicated connection tends to be dynamic. That said, the requirement for dynamic connection pooling is limited. Connection pooling always comes with a cost of complexity and maintenance. 
+Lettuce is thread-safe by design which is sufficient for most cases. All Redis user operations are executed single-threaded. Using multiple connections does not impact the performance of an application in a positive way. The use of blocking operations usually goes hand in hand with worker threads that get their dedicated connection. The use of Redis Transactions is the typical use case for dynamic connection pooling as the number of threads requiring a dedicated connection tends to be dynamic. That said, the requirement for dynamic connection pooling is limited. Connection pooling always comes with a cost of complexity and maintenance.
 
-## Prerequisites
+[[connection-pooling.prerequisites]]
+== Prerequisites
 
-Lettuce requires Apache's [common-pool2](https://commons.apache.org/proper/commons-pool/) dependency (at least 2.2) to provide connection pooling. Make sure to include that dependency on your classpath. Otherwise you won't be able using connection pooling.
+Lettuce requires Apache's https://commons.apache.org/proper/commons-pool/[common-pool2] dependency (at least 2.2) to provide connection pooling. Make sure to include that dependency on your classpath. Otherwise you won't be able using connection pooling.
 
 If using Maven, add the following dependency to your `pom.xml`:
 
-```
+[source,xml]
+----
 <dependency>
     <groupId>org.apache.commons</groupId>
     <artifactId>commons-pool2</artifactId>
     <version>2.4.2</version>
 </dependency>
-```
+----
 
-## Connection pool support
+[[connection-pooling.connection-pool-support]]
+== Connection pool support
+
 lettuce provides generic connection pool support. It requires a connection `Supplier` that is used to create connections of any supported type (Redis Standalone, Pub/Sub, Sentinel, Master/Slave, Redis Cluster). `ConnectionPoolSupport` will create a `GenericObjectPool` or `SoftReferenceObjectPool`, depending on your needs. The pool can allocate either wrapped or direct connections.
 
 * Wrapped instances will return the connection back to the pool when called `StatefulConnection.close()`.
 * Regular connections need to be returned to the pool with `GenericObjectPool.returnObject(…)`.
 
+*Basic usage*
 
-**Basic usage**
-
-```java
+[source,java]
+----
 RedisClient client = RedisClient.create(RedisURI.create(host, port));
 GenericObjectPool<StatefulRedisConnection<String, String>> pool = ConnectionPoolSupport
                .createGenericObjectPool(() -> client.connect(), new GenericObjectPoolConfig());
@@ -45,11 +50,12 @@ try (StatefulRedisConnection<String, String> connection = pool.borrowObject()) {
 // terminating
 pool.close();
 client.shutdown();
-```
+----
 
-**Cluster usage**
+*Cluster usage*
 
-```java
+[source,java]
+----
 RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.create(host, port));
 GenericObjectPool<StatefulRedisClusterConnection<String, String>> pool = ConnectionPoolSupport
                .createGenericObjectPool(() -> clusterClient.connect(), new GenericObjectPoolConfig());
@@ -63,13 +69,17 @@ try (StatefulRedisClusterConnection<String, String> connection = pool.borrowObje
 // terminating
 pool.close();
 clusterClient.shutdown();
-```
+----
 
-## Pooling for Redis Standalone and Redis Sentinel-managed connections (deprecated)
+[[connection-pooling.pooling-for-standalone-sentinel]]
+== Pooling for Redis Standalone and Redis Sentinel-managed connections (deprecated)
+
 lettuce provides connection pooling for Redis Standalone and Redis Sentinel-managed connections. The connection pool allows to create connections and use them as you require. Used connections can be returned to the pool and can be reused. Connection pooling is available for sync and async APIs.
 
-**Basic usage**
-```
+*Basic usage*
+
+[source,java]
+----
 RedisConnectionPool<RedisConnection<String, String>> pool = client.pool();
 try (RedisConnection<String, String> connection = pool.allocateConnection()) {
     connection.multi();
@@ -80,10 +90,12 @@ try (RedisConnection<String, String> connection = pool.allocateConnection()) {
 
 // when terminating
 pool.close();
-```
+----
 
-**Async usage**
-```
+*Async usage*
+
+[source,java]
+----
 RedisConnectionPool<RedisAsyncConnection<String, String>> pool = client.asyncPool();
 try (RedisConnection<String, String> connection = pool.allocateConnection()) {
     connection.multi();
@@ -94,7 +106,7 @@ try (RedisConnection<String, String> connection = pool.allocateConnection()) {
 
 // when terminating
 pool.close();
-```
+----
 
 Pooled connections implement `AutoCloseable` to support try-with-resources notion. Calling `close()` on a pooled instance will redirect the call to release the connection back to the pool. Pooled connections are only useful if:
 
@@ -102,4 +114,3 @@ Pooled connections implement `AutoCloseable` to support try-with-resources notio
 * You use transactions (`MULTI`/`EXEC`). Transactions will switch your connection in a transactional state. Other threads which share the connection would fall unintentionally into the transaction.
 
 The connection pool can be configured with `maxIdle` and `maxActive` parameters which default to `5` and `20`.
-
