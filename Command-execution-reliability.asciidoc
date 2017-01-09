@@ -124,6 +124,6 @@ Command execution on master nodes, which is rejected by a `MOVED` response are t
 
 When the cluster topology changes, generally spoken, the cluster slots or master/slave state is reconfigured, following rules apply:
 
-* at-most-once: If the connection is disconnected, queued commands are canceled and buffered commands, which were not sent, are executed by using the new cluster view
-* at-least-once: If the connection is disconnected, queued and buffered commands, which were not sent, are executed by using the new cluster view
+* *at-most-once* If the connection is disconnected, queued commands are canceled and buffered commands, which were not sent, are executed by using the new cluster view
+* *at-least-once* If the connection is disconnected, queued and buffered commands, which were not sent, are executed by using the new cluster view
 * If the connection is not disconnected, queued commands are finished and buffered commands, which were not sent, are executed by using the new cluster view
