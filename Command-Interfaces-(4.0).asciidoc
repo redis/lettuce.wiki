@@ -1,0 +1,109 @@
+:javadoc: http://redis.paluch.biz/docs/api/releases/latest
+
+Redis supports 400+ commands. These commands are grouped within multiple interfaces.
+
+[[api-matrix]]
+== API Matrix
+
+
+|===
+|Type |Stateful |Sync |Async |Reactive
+|Redis Standalone |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Pub/Sub |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Sentinel |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Master/Slave |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Cluster |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Cluster Pub/Sub |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Advanced Cluster |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Cluster Node-Selection |:no_entry: |:white_check_mark: |:white_check_mark: |:clock1:
+|===
+
+*Legend*
+
+* :white_check_mark: Available
+* :no_entry: No/Not applicable
+* :clock1: Not yet
+
+[[synchronous]]
+== Synchronous
+
+[[complete-api]]
+=== Complete API
+
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisCommands.html[RedisCommands]
+
+[[segregated-api]]
+=== Segregated API
+
+* {javadoc}/com/lambdaworks/redis/api/sync/BaseRedisCommands.html[BaseRedisCommands]
+* {javadoc}/com/lambdaworks/redis/cluster/api/sync/RedisClusterCommands.html[RedisClusterCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisCommands.html[RedisCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisHashCommands.html[RedisHashCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisHLLCommands.html[RedisHLLCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisKeyCommands.html[RedisKeyCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisListCommands.html[RedisListCommands]
+* {javadoc}/com/lambdaworks/redis/pubsub/api/sync/RedisPubSubCommands.html[RedisPubSubCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisScriptingCommands.html[RedisScriptingCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisSentinelCommands.html[RedisSentinelCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisServerCommands.html[RedisServerCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisSetCommands.html[RedisSetCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisSortedSetCommands.html[RedisSortedSetCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisStringCommands.html[RedisStringCommands]
+* {javadoc}/com/lambdaworks/redis/api/sync/RedisTransactionalCommands.html[RedisTransactionalCommands]
+
+[[asynchronous]]
+== Asynchronous
+
+[[complete-api-1]]
+=== Complete API
+
+* {javadoc}/com/lambdaworks/redis/api/async/RedisAsyncCommands.html[RedisAsyncCommands]
+
+[[segregated-api-1]]
+=== Segregated API
+
+* {javadoc}/com/lambdaworks/redis/api/async/BaseRedisAsyncCommands.html[BaseRedisAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/cluster/api/async/RedisClusterAsyncCommands.html[RedisClusterAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisAsyncCommands.html[RedisAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisHashAsyncCommands.html[RedisHashAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisHLLAsyncCommands.html[RedisHLLAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisKeyAsyncCommands.html[RedisKeyAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisListAsyncCommands.html[RedisListAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/pubsub/api/async/RedisPubSubAsyncCommands.html[RedisPubSubAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisScriptingAsyncCommands.html[RedisScriptingAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisSentinelAsyncCommands.html[RedisSentinelAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisServerAsyncCommands.html[RedisServerAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisSetAsyncCommands.html[RedisSetAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisSortedSetAsyncCommands.html[RedisSortedSetAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisStringAsyncCommands.html[RedisStringAsyncCommands]
+* {javadoc}/com/lambdaworks/redis/api/async/RedisTransactionalAsyncCommands.html[RedisTransactionalAsyncCommands]
+
+[[reactive]]
+== Reactive
+
+[[complete-api-2]]
+=== Complete API
+
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisReactiveCommands.html[RedisReactiveCommands]
+
+[[segregated-api-2]]
+=== Segregated API
+
+* {javadoc}/com/lambdaworks/redis/api/rx/BaseRedisReactiveCommands.html[BaseRedisReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/cluster/api/rx/RedisClusterReactiveCommands.html[RedisClusterReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisReactiveCommands.html[RedisReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisHashReactiveCommands.html[RedisHashReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisHLLReactiveCommands.html[RedisHLLReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisKeyReactiveCommands.html[RedisKeyReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisListReactiveCommands.html[RedisListReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/pubsub/api/rx/RedisPubSubReactiveCommands.html[RedisPubSubReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisScriptingReactiveCommands.html[RedisScriptingReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisSentinelReactiveCommands.html[RedisSentinelReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisServerReactiveCommands.html[RedisServerReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisSetReactiveCommands.html[RedisSetReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisSortedSetReactiveCommands.html[RedisSortedSetReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisStringReactiveCommands.html[RedisStringReactiveCommands]
+* {javadoc}/com/lambdaworks/redis/api/rx/RedisTransactionalReactiveCommands.html[RedisTransactionalReactiveCommands]
+
+The grouping is similar to the Redis command grouping.
+All interfaces operate on a link:Stateful-connections-(4.0)[Stateful Connection]. You can obtain a different API for the same physical connection without the need to create a new connection Call `getStatefulConnection().sync()` to obtain the sync API or `getStatefulConnection().async()` (except pooled connections).
