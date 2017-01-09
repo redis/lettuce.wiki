@@ -46,6 +46,6 @@ Following rules should give a guidance for the stream in which a particular chan
 
 * New Redis paradigms
 * Enriching the API (such as multi-key command execution in the Cluster API)
-* Technical improvements to the client (such as the [[Reactive API|Reactive API (4.0)]])
+* Technical improvements to the client (such as the link:Reactive-API-(4.0)[Reactive API])
 
 The 3.x stream will be maintained until the end of 2016.
