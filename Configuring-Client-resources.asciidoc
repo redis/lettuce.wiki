@@ -81,7 +81,7 @@ won't shut down the `ClientResources` on their own. The `ClientResources` instan
 The basic configuration options are listed in the table below:
 
 [options="header",cols="d,m,m"]]
-|====
+|===
 |Name|Method|Default
 
 |*I/O Thread Pool Size*
@@ -96,7 +96,7 @@ The basic configuration options are listed in the table below:
 
 3+|The number of threads in the computation thread pool. The number defaults to the number of available processors that the runtime returns (which, as a well-known fact, sometimes does not represent the actual number of processors). Every thread represents an internal event loop where all computation tasks are run. The minimum computation threads are `3`. A pool with fewer threads can cause undefined behavior.
 
-|====
+|===
 
 [[clientresources.advanced-settings]]
 == Advanced settings
@@ -104,7 +104,7 @@ The basic configuration options are listed in the table below:
 Values for the advanced options are listed in the table below and should not be changed unless there is a truly good reason to do so.
 
 [options="header",cols="d,m,m"]]
-|====
+|===
 |Name|Method|Default
 
 |*Provider for EventLoopGroup*
@@ -160,4 +160,4 @@ Configures a DNS resolver to resolve hostnames to a `java.net.InetAddress`. Defa
 
 Configures a reconnect delay used to delay reconnect attempts. Defaults to binary exponential delay with an upper boundary of `30 SECONDS`. See `Delay` for more delay implementations.
 
-|====
+|===
