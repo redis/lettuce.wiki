@@ -22,7 +22,7 @@ The same flow applies on reconnect.
 [[connection-internals.connect-plain]]
 == Connect Plain
 
-image:{img}/assets/Connect Plain.png[]
+image:{img}/assets/Connect%20Plain.png[]
 
 [[connection-internals.connect-ssl]]
 == Connect SSL
