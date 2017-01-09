@@ -115,13 +115,13 @@ All `ReadFrom` settings except `MASTER` may return stale data because slaves rep
 |====
 |Setting |Description
 
-|MASTER |Default mode. Read from the current master node.
+|`MASTER` |Default mode. Read from the current master node.
 
-|MASTER_PREFERRED |Read from the master, but if it is unavailable, read from slave nodes.
+|`MASTER_PREFERRED` |Read from the master, but if it is unavailable, read from slave nodes.
 
-|SLAVE |Read from slave nodes.
+|`SLAVE` |Read from slave nodes.
 
-|NEAREST |Read from any node of the cluster with the lowest latency.
+|`NEAREST` |Read from any node of the cluster with the lowest latency.
 |====
 
 TIP: The latency of the nodes is determined upon cluster topology refresh. If the topology view is never refreshed, values from the initial cluster nodes read are used.
