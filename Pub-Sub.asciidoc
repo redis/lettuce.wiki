@@ -3,16 +3,16 @@ Redis Cluster connections. The connection is notified on
 message/subscribed/unsubscribed events after subscribing to channels or
 patterns. https://github.com/mp911de/lettuce/wiki/Basic-usage[Synchronous], https://github.com/mp911de/lettuce/wiki/Asynchronous-API[asynchronous] and https://github.com/mp911de/lettuce/wiki/Reactive-API-%284.0%29[reactive] API's are provided to interact with Redis Publish/Subscribe features.
 
-[[subscribing]]
-== Subscribing
+[[pubsub.subscribing]]
+=== Subscribing
 
 A connection can notify multiple listeners that implement
 `RedisPubSubListener` (lettuce provides a `RedisPubSubAdapter` for
 convenience). All listener registrations are kept within the
 `StatefulRedisPubSubConnection`/`StatefulRedisClusterConnection`.
 
-[[synchronous-example]]
-== Synchronous example
+[[pubsub.synchronous-example]]
+=== Synchronous example
 
 [source,java]
 ----
@@ -23,8 +23,8 @@ RedisPubSubCommands<String, String> sync = connection.sync();
 sync.subscribe("channel");
 ----
 
-[[asynchronous-example]]
-== Asynchronous example
+[[pubsub.asynchronous-example]]
+=== Asynchronous example
 
 [source,java]
 ----
@@ -35,8 +35,8 @@ RedisPubSubAsyncCommands<String, String> async = connection.async();
 RedisFuture<Void> future = async.subscribe("channel");
 ----
 
-[[reactive-api]]
-== Reactive API
+[[pubsub.reactive-api]]
+=== Reactive API
 
 The reactive API provides hot ``Observable``s to listen on
 ``ChannelMessage``s and ``PatternMessage``s. The ``Observable``s receive all
@@ -54,8 +54,8 @@ reactive.subscribe("channel").subscribe();
 reactive.observeChannels().doOnNext(patternMessage -> {...}).subscribe()
 ----
 
-[[redis-cluster-example]]
-== Redis Cluster example
+[[pubsub.redis-cluster-example]]
+=== Redis Cluster example
 
 [source,java]
 ----
