@@ -1,0 +1,37 @@
+This page contains documentation for the 3.x and 4.x branches.
+
+[[general-and-3.x-topics]]
+== General and 3.x Topics
+
+* link:Basic-usage[Basic usage]
+* link:SSL-Connections[SSL Connections]
+* link:Unix-Domain-Sockets[Unix Domain Sockets]
+* link:Client-options[Client options]
+* link:Streaming-API[Streaming API]
+* link:Redis-Sentinel[Redis Sentinel]
+* link:Redis-Cluster[Redis Cluster]
+* link:Asynchronous-Connections[Asynchronous Connections]
+* link:Pub-Sub[Publish/Subscribe]
+* link:Connection-Events[Connection Events]
+* link:Transactions[Transactions/Multi]
+* link:Connection-Interfaces[Connection Interfaces]
+* link:Codecs[Codecs]
+* link:CDI-Support[CDI Support]
+* link:Spring-Support[Spring Support]
+
+[[x-specific-topics]]
+== 4.x-specific Topics
+
+* link:Asynchronous-API-(4.0)[Asynchronous API]
+* link:Pub-Sub-(4.0)[Publish/Subscribe]
+* link:Stateful-connections-(4.0)[Stateful Connections]
+* link:Command-Interfaces-(4.0)[Command Interfaces API]
+* link:Migration-from-3.x-to-4.x[Migration from 3.x to 4.x]
+* link:Codecs-(4.x)[Codecs]
+* link:Custom-commands%2C-outputs-and-command-mechanics[Custom commands, outputs and command mechanics]
+
+[[internals]]
+== Internals
+
+* link:Command-execution-reliability[Command execution reliability]
+* link:Connection-Internals[Connection Internals]
