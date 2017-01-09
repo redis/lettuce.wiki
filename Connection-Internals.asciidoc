@@ -26,14 +26,14 @@ image:assets/Connect%20Plain.png[]
 [[connection-internals.connect-ssl]]
 == Connect SSL
 
-image:{img}/assets/Connect SSL.png[]
+image:assets/Connect%20SSL.png[]
 
 [[connection-internals.reconnect]]
 == Reconnect
 
-image:{img}/assets/Reconnect.png[]
+image:assets/Reconnect.png[]
 
 [[connection-internals.close-connection]]
 == Close Connection
 
-image:{img}/assets/Close.png[]
+image:assets/Close.png[]
