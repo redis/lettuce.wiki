@@ -499,7 +499,7 @@ In general, you want to react in the following ways:
 `get()` method throw the occurred exception wrapped within an
 `ExecutionException` (this is different to lettuce 3.x). You can find
 more details within the Javadoc on
-https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.html[CompletionStage]
+https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.html[CompletionStage].
 
 The following code falls back to a default value after it runs to an
 exception by using the `handle()` method:
