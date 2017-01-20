@@ -1,7 +1,13 @@
+ifdef::env-github[]
+:basic-synchronous-link: link:Basic-usage[Synchronous]
+:asynchronous-link: link:Asynchronous-API[asynchronous]
+:reactive-link: link:Reactive-API-%284.0%29[reactive]
+endif::[]
+
 lettuce provides support for Publish/Subscribe on Redis Standalone and
 Redis Cluster connections. The connection is notified on
 message/subscribed/unsubscribed events after subscribing to channels or
-patterns. https://github.com/mp911de/lettuce/wiki/Basic-usage[Synchronous], https://github.com/mp911de/lettuce/wiki/Asynchronous-API[asynchronous] and https://github.com/mp911de/lettuce/wiki/Reactive-API-%284.0%29[reactive] API's are provided to interact with Redis Publish/Subscribe features.
+patterns. {basic-synchronous-link}, {asynchronous-link} and {reactive-link} API's are provided to interact with Redis Publish/Subscribe features.
 
 [[pubsub.subscribing]]
 === Subscribing
