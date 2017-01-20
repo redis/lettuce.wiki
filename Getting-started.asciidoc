@@ -12,7 +12,7 @@ You can get started with lettuce in various ways.
 
 Add these lines to file pom.xml:
 
-[source,xml]
+[source,xml,subs="verbatim,quotes,attributes"]
 ----
 <dependency>
     <groupId>biz.paluch.redis</groupId>
@@ -26,7 +26,7 @@ Add these lines to file pom.xml:
 
 Add these lines to file ivy.xml:
 
-[source,xml]
+[source,xml,subs="verbatim,quotes,attributes"]
 ----
 <ivy-module>
   <dependencies>
@@ -39,11 +39,12 @@ Add these lines to file ivy.xml:
 
 Add these lines to file build.gradle:
 
-....
+[source,groovy,subs="verbatim,quotes,attributes"]
+----
 dependencies {
   compile 'biz.paluch.redis:lettuce:{version}'
 }
-....
+----
 
 [[getting-started.plain-java]]
 === Plain Java
