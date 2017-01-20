@@ -1,3 +1,11 @@
+ifdef::env-github[]
+:clientoptions.cluster-specific-options: link:SSL-Connections[SSL]
+:cco-up-to-5-times: link:Client-options#limitation-of-cluster-redirects[up to 5 times]
+:cco-link: link:Client-options#cluster-specific-options[Cluster-specific Client options]
+:cco-periodic-link: link:Client-options#periodic-cluster-topology-refresh[Periodic updates]
+:cco-adaptive-link: link:Client-options#periodic-cluster-topology-refresh[Adaptive updates]
+endif::[]
+
 lettuce supports Redis Cluster with:
 
 * Support of all `CLUSTER` commands
@@ -85,15 +93,15 @@ The node selection API is a technical preview and can change at any time. That a
 The Redis Cluster configuration may change at runtime. New nodes can be added, the master for a specific slot can change. Lettuce handles `MOVED` and `ASK` redirects transparently but in case too many commands run into redirects, you should refresh the cluster topology view. The topology is bound to a `RedisClusterClient` instance. All cluster connections that are created by one `RedisClusterClient` instance share the same cluster topology view. The view can be updated in three ways:
 
 1.  Either by calling `RedisClusterClient.reloadPartitions`
-2.  link:Client-options#periodic-cluster-topology-refresh[Periodic updates] in the background based on an interval
-3.  link:Client-options#adaptive-cluster-topology-refresh[Adaptive updates] in the background based on persistent disconnects and `MOVED`/`ASK` redirections
+2.  {cco-periodic-link} in the background based on an interval
+3.  {cco-adaptive-link} in the background based on persistent disconnects and `MOVED`/`ASK` redirections
 
-By default, commands follow `-ASK` and `-MOVED` redirects link:Client-options#limitation-of-cluster-redirects[up to 5 times] until the command execution is considered to be failed. Background topology updating starts with the first connection obtained through `RedisClusterClient`.
+By default, commands follow `-ASK` and `-MOVED` redirects {cco-up-to-5-times} until the command execution is considered to be failed. Background topology updating starts with the first connection obtained through `RedisClusterClient`.
 
 [[redis-cluster.client-options]]
 == Client-options
 
-See link:Client-options#cluster-specific-options[Cluster-specific Client options].
+See {cco-link}.
 
 [[redis-cluster.examples]]
 === Examples
