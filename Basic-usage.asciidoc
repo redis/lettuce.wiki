@@ -1,4 +1,7 @@
-
+ifdef::env-github[]
+:ssl-link: link:SSL-Connections[SSL]
+:uds-link: link:Unix-Domain-Sockets[Unix Domain Socket]
+endif::[]
 
 [source,java]
 ----
@@ -45,11 +48,10 @@ are:
 * `redis://[password@]host[:port][/databaseNumber]` Plaintext Redis
 connection
 * `rediss://[password@]host[:port][/databaseNumber]`
-link:SSL-Connections[SSL] Redis connection
+{ssl-link} Redis connection
 * `redis-sentinel://[password@]host[:port][,host2[:port2]][/databaseNumber]#sentinelMasterId`
 for using Redis Sentinel
-* `redis-socket:///path/to/socket` link:Unix-Domain-Sockets[Unix Domain
-Socket] connection to Redis
+* `redis-socket:///path/to/socket` {uds-link} connection to Redis
 
 [[basic.exceptions]]
 === Exceptions
