@@ -1,4 +1,8 @@
-Lettuce connections are designed to be thread-safe so one connection can be shared amongst multiple threads and lettuce connections link:Client-options#auto-reconnect[auto-reconnection] by default.
+ifdef::env-github[]
+:auto-reconnect-link: link:Client-options#auto-reconnect[auto-reconnection]
+endif::[]
+
+Lettuce connections are designed to be thread-safe so one connection can be shared amongst multiple threads and lettuce connections {auto-reconnect-link} by default.
 While connection pooling is not necessary in most cases it can be helpful in certain use cases.
 lettuce provides generic connection pooling support.
 
