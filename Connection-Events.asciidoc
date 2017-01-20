@@ -1,3 +1,8 @@
+ifdef::env-github[]
+:client-resources-link: link:Configuring-Client-resources[client resources]
+:reactive-api: link:Reactive-API-%284.0%29[Reactive API]
+endif::[]
+
 [[events.before-3.44.1]]
 == Before 3.4/4.1
 
@@ -39,7 +44,7 @@ client.addListener(new RedisConnectionStateListener()
 [[events.since-3.44.1]]
 == Since 3.4/4.1
 
-The client produces events during its operation and uses an event bus for the transport. The `EventBus` can be configured and obtained from the link:Configuring-Client-resources[client resources] and is used for client- and custom events.
+The client produces events during its operation and uses an event bus for the transport. The `EventBus` can be configured and obtained from the {client-resources-link} and is used for client- and custom events.
 
 Following events are sent by the client:
 
@@ -68,9 +73,9 @@ eventBus.get().subscribe(new Action1<Event>() {
 client.shutdown();
 ----
 
-Calls to the `subscribe()` method will return a `Subscription`. If you plan to unsubscribe from the event stream, you can do so by calling the `Subscription.unsubscribe()` method. The event bus utilizes [[RxJava|http://reactivex.io]] and the [[Reactive API|Reactive API (4.0)]] to transport events from the publisher to its subscribers.
+Calls to the `subscribe()` method will return a `Subscription`. If you plan to unsubscribe from the event stream, you can do so by calling the `Subscription.unsubscribe()` method. The event bus utilizes [[RxJava|http://reactivex.io]] and the {reactive-api} to transport events from the publisher to its subscribers.
 
-A thread of the computation thread pool (can be configured using link:Configuring-Client-resources#advanced-settings[client resources]) transports the events.
+A thread of the computation thread pool (can be configured using {client-resources-link}) transports the events.
 
 [[events.connection-events]]
 === Connection events
@@ -85,7 +90,7 @@ When working with events, multiple events occur. These can be used to monitor co
 [[events.metrics-events]]
 === Metrics events
 
-Client command metrics is published using the event bus. The current event carries command latency metrics. Latency metrics is segregated by connection or server and command which means you can get detailed statistics on every command. Connection distinction allows to see how particular connections perform. Server distinction how particular servers perform. You can configure metrics collection using link:Configuring-Client-resources#advanced-settings[client resources].
+Client command metrics is published using the event bus. The current event carries command latency metrics. Latency metrics is segregated by connection or server and command which means you can get detailed statistics on every command. Connection distinction allows to see how particular connections perform. Server distinction how particular servers perform. You can configure metrics collection using {client-resources-link}.
 
 In detail, two command latencies are recorded:
 
@@ -103,7 +108,7 @@ The latency metrics provide following statistics:
 
 *First Response Latency*
 
-The first response latency measuring begins at the moment the command sending begins (command flush on the netty event loop). That is not the time at when at which the command was issued from the client API. The latency time recording ends at the moment the client receives the first command bytes and starts to process the command response. Both conditions must be met to end the latency recording. The client could be busy with processing the previous command while the first bytes are already available to read. That scenario would be a good time to file an https://github.com/mp911de/lettuce/issues[issue] for improving the client performance :smile:. The first response latency value is good to determine the lag/network performance and can give a hint on the client and server performance.
+The first response latency measuring begins at the moment the command sending begins (command flush on the netty event loop). That is not the time at when at which the command was issued from the client API. The latency time recording ends at the moment the client receives the first command bytes and starts to process the command response. Both conditions must be met to end the latency recording. The client could be busy with processing the previous command while the first bytes are already available to read. That scenario would be a good time to file an https://github.com/mp911de/lettuce/issues[issue] for improving the client performance. The first response latency value is good to determine the lag/network performance and can give a hint on the client and server performance.
 
 *Completion Latency*
 
