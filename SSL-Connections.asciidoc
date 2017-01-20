@@ -1,3 +1,7 @@
+ifdef::env-github[]
+:client-options-link: link:Client-options[Client options]
+endif::[]
+
 lettuce supports SSL connections since version 3.1 on Redis Standalone connections and since version 4.2 on Redis Cluster. Redis has no native SSL support, SSL is implemented usually by using https://www.stunnel.org/index.html[stunnel].
 
 An example stunnel configuration can look like:
@@ -77,7 +81,7 @@ Reconnection behavior is also different to plain text connections. If an SSL han
 [[ssl.certificate-chainsroot-certificateself-signed-certificates]]
 == Certificate Chains/Root Certificate/Self-Signed Certificates
 
-lettuce uses Java defaults for the trust store that is usually `cacerts` in your `jre/lib/security` directory and comes with customizable SSL options via link:Client-options[Client options]. If you need to add you own root certificate, so you can configure `SslOptions`, import it either to `cacerts` or you provide an own trust store and set the necessary system properties:
+lettuce uses Java defaults for the trust store that is usually `cacerts` in your `jre/lib/security` directory and comes with customizable SSL options via {client-options-link}. If you need to add you own root certificate, so you can configure `SslOptions`, import it either to `cacerts` or you provide an own trust store and set the necessary system properties:
 
 .Configuring `SslOptions` via Client options
 ====
