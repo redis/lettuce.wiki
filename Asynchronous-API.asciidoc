@@ -1,3 +1,7 @@
+ifdef::env-github[]
+:reactive-api-link: link:Reactive-API-%284.0%29[Reactive API]
+endif::[]
+
 This guide will give you an impression how and when to use the
 asynchronous API provided by lettuce 4.x.
 
@@ -541,7 +545,7 @@ future.exceptionally(new Function<Throwable, String>() {
 ----
 
 Retrying futures and recovery using futures is not part of the Java 8
-`CompleteableFuture<T>`. See the https://github.com/mp911de/lettuce/wiki/Reactive-API-%284.0%29[Reactive API]
+`CompleteableFuture<T>`. See the {reactive-api-link}
 for comfortable ways handling with exceptions.
 
 [[asynchronous-api.examples]]
