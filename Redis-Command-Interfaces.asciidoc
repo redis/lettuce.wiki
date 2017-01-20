@@ -190,7 +190,7 @@ You can choose amongst multiple strategies:
 
 You already learned, that method names are used as command type any by default all arguments are appended to the command. Some cases, such as the example from above, require in Java declaring a method with a different name because of variance in the return type. `mgetAsValues` would execute a non-existent command `MGETASVALUES`.
 
-Annotating command methods with `@Command` lets you take control over implicit conventions. The annotation value overrides the command name and provides command segments to command methods. Command segments are parts of a command that are sent to Redis. The semantics of a command segment depend on context and the command itself. ``@Command("CLIENT SETNAME")`` denotes a subcommand of the `CLIENT` command while a method annotated with `@Command("SET key")` invokes `SET`, using `mykey` as key. `@Command` lets you specify whole command strings and reference <<parameters,parameters>> to construct custom commands.
+Annotating command methods with `@Command` lets you take control over implicit conventions. The annotation value overrides the command name and provides command segments to command methods. Command segments are parts of a command that are sent to Redis. The semantics of a command segment depend on context and the command itself. ``@Command("CLIENT SETNAME")`` denotes a subcommand of the `CLIENT` command while a method annotated with `@Command("SET key")` invokes `SET`, using `mykey` as key. `@Command` lets you specify whole command strings and reference <<command-interfaces.parameters,parameters>> to construct custom commands.
 
 [source, java]
 ----
@@ -210,6 +210,7 @@ interface MixedCommands extends Commands {
 }
 ----
 
+[[command-interfaces.parameters]]
 === Parameters
 
 Most Redis commands take one or more parameters to operate with your data. Using command methods with Redis appends all parameters in their specified order to the command as arguments. You have already seen commands annotated with `@Command("MGET")` or with no annotation at all. Commands append their parameters as command arguments as declared in the method signature.
@@ -264,7 +265,7 @@ Built-in parameter types:
 * `Range` - used together with `ZCOUNT`/`ZRANGEBYLEX`/`ZRANGEBYSCORE` commands. Numerical commands are converted to numerical boundaries (`+inf`, `(1.0`, `[1.0`). Value-typed `Range` parameters are encoded to their value boundary representation (`+`, `-`, `[value`, `(value`).
 
 
-Command methods accept other, special parameter types such as `Timeout` or `FlushMode` that control <<execution-models,execution-model specific>> behavior. Those parameters are filtered from command arguments.
+Command methods accept other, special parameter types such as `Timeout` or `FlushMode` that control <<command-interfaces.execution-models,execution-model specific>> behavior. Those parameters are filtered from command arguments.
 
 === Codecs
 
@@ -282,6 +283,7 @@ RedisCommandFactory factory = new RedisCommandFactory(connection, Arrays.asList(
 
 The resolved codec is also applied to command response deserialization that allows you to use parametrized command response types.
 
+[[command-interfaces.response-types]]
 === Response types
 
 Another aspect of command methods is their response type. Redis command responses consist of simple strings, bulk strings (byte streams) or arrays with nested elements depending on the issued command.
@@ -290,7 +292,7 @@ You can choose amongst various return types that map to a particular {custom-com
 
 `RedisCommandFactory` comes with built-in command outputs that are resolved from `OutputRegistry`. You can choose from built-in command output types or register your own `CommandOutput`. 
 
-A command method can return its response directly or wrapped in a response wrapper. See <<execution-models,Execution models>> for execution-specific wrapper types.
+A command method can return its response directly or wrapped in a response wrapper. See <<command-interfaces.execution-models,Execution models>> for execution-specific wrapper types.
 
 
 .Built-in command output types
@@ -379,6 +381,7 @@ A command method can return its response directly or wrapped in a response wrapp
 
 |===
 
+[[command-interfaces.execution-models]]
 == Execution models
 
 Each declared command methods requires a synchronization mode, more specific an execution model. Lettuce uses an event-driven command execution model to send commands, process responses, and signal completion. Command methods can execute their commands in a synchronous, {asynchronous-link} or {reactive-link} way. 
@@ -417,7 +420,7 @@ interface KeyCommands extends Commands {
 
 === Reactive Execution
 
-You can declare command methods that wrap their response in a reactive type for reactive command execution. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<response-types,result streaming>> by emitting data as it's received from the I/O channel.
+You can declare command methods that wrap their response in a reactive type for reactive command execution. Invoking a reactive command method will not send the command to Redis until the resulting subscriber signals demand for data to its subscription. Using reactive wrapper types allow <<rcommand-interfaces.response-types,result streaming>> by emitting data as it's received from the I/O channel.
 
 Currently supported reactive types:
 
