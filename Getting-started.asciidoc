@@ -1,3 +1,7 @@
+ifndef::version[]
+:version: 4.3.0.Final
+endif::[]
+
 You can get started with lettuce in various ways.
 
 [[getting-started.get-it]]
@@ -13,7 +17,7 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>biz.paluch.redis</groupId>
     <artifactId>lettuce</artifactId>
-    <version>4.3.0.Final</version>
+    <version>{version}</version>
 </dependency>
 ----
 
@@ -26,7 +30,7 @@ Add these lines to file ivy.xml:
 ----
 <ivy-module>
   <dependencies>
-    <dependency org="biz.paluch.redis" name="lettuce" rev="4.3.0.Final"/>
+    <dependency org="biz.paluch.redis" name="lettuce" rev="{version}"/>
   </dependencies>
 </ivy-module>
 ----
@@ -37,7 +41,7 @@ Add these lines to file build.gradle:
 
 ....
 dependencies {
-  compile 'biz.paluch.redis:lettuce:4.3.0.Final'
+  compile 'biz.paluch.redis:lettuce:{version}'
 }
 ....
 
