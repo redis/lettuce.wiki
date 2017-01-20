@@ -1,5 +1,5 @@
-Lettuce is a scalable thread-safe Redis client providing https://github.com/mp911de/lettuce/wiki/Basic-usage[synchronous],
-https://github.com/mp911de/lettuce/wiki/Asynchronous-API[asynchronous] and https://github.com/mp911de/lettuce/wiki/Reactive-API-%284.0%29[reactive] APIs. Multiple threads may share one connection if they avoid blocking and transactional operations such as `BLPOP` and  `MULTI`/`EXEC`.
+Lettuce is a scalable thread-safe Redis client providing link:Basic-usage[synchronous],
+link:Asynchronous-API[asynchronous] and link:Reactive-API-%284.0%29[reactive] APIs. Multiple threads may share one connection if they avoid blocking and transactional operations such as `BLPOP` and  `MULTI`/`EXEC`.
 Multiple connections are efficiently managed by the excellent https://github.com/netty/netty[netty] NIO
 framework. Support for advanced Redis features such as Sentinel, Cluster, and Redis data models is included.
 
