@@ -1,3 +1,12 @@
+ifdef::env-github[]
+:custom-commands-command-output-link: https://github.com/mp911de/lettuce/wiki/Custom-commands%2C-outputs-and-command-mechanics#outputs[CommandOutput]
+:custom-commands-command-exec-model-link: https://github.com/mp911de/lettuce/wiki/Custom-commands,-outputs-and-command-mechanics#synchronous-asynchronous-and-reactive[Custom commands]
+
+:reactive-api-link: https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[Reactive API]
+:asynchronous-link: https://github.com/mp911de/lettuce/wiki/Asynchronous-API-%284.0%29[asynchronous]
+:reactive-link: https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[reactive]
+endif::[]
+
 = Working with dynamic Redis Command Interfaces
 ifdef::env-github[]
 :toc: preamble
@@ -222,6 +231,7 @@ Index-based references (`?0`, `?1`, …) are zero-based. Name-based parameters (
 
 NOTE: The same parameter can be referenced multiple times. Not referenced parameters are appended as arguments after the last command segment.
 
+[[commandinterfaces.parameters.keyvalue]]
 ==== Keys and values
 
 Redis commands are usually less concerned about key and value type since all data is bytes anyway. In the context of Redis Cluster, the very first key affects command routing. Keys and values are discovered by verifying their declared type assignability to `RedisCodec` key and value types. In some cases, where keys and values are indistinguishable from their types, it might be required to hint command methods about keys and values. You can annotate key and value parameters with `@Key` and `@Value` to control which parameters should be treated as keys or values.
@@ -276,7 +286,7 @@ The resolved codec is also applied to command response deserialization that allo
 
 Another aspect of command methods is their response type. Redis command responses consist of simple strings, bulk strings (byte streams) or arrays with nested elements depending on the issued command.
 
-You can choose amongst various return types that map to a particular https://github.com/mp911de/lettuce/wiki/Custom-commands%2C-outputs-and-command-mechanics#outputs[`CommandOutput`]. A command output can return either its return type directly (`List<String>` for `StringListOutput`) or stream individual elements (`String` for `StringListOutput` as it implements `StreamingOutput<String>`). Command output resolution depends on whether the declared return type supports streaming. The currently only supported streaming output are reactive wrappers such as `Flux`.
+You can choose amongst various return types that map to a particular {custom-commands-command-output-link}. A command output can return either its return type directly (`List<String>` for `StringListOutput`) or stream individual elements (`String` for `StringListOutput` as it implements `StreamingOutput<String>`). Command output resolution depends on whether the declared return type supports streaming. The currently only supported streaming output are reactive wrappers such as `Flux`.
 
 `RedisCommandFactory` comes with built-in command outputs that are resolved from `OutputRegistry`. You can choose from built-in command output types or register your own `CommandOutput`. 
 
@@ -371,13 +381,13 @@ A command method can return its response directly or wrapped in a response wrapp
 
 == Execution models
 
-Each declared command methods requires a synchronization mode, more specific an execution model. Lettuce uses an event-driven command execution model to send commands, process responses, and signal completion. Command methods can execute their commands in a synchronous, https://github.com/mp911de/lettuce/wiki/Asynchronous-API-%284.0%29[asynchronous] or https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[reactive] way. 
+Each declared command methods requires a synchronization mode, more specific an execution model. Lettuce uses an event-driven command execution model to send commands, process responses, and signal completion. Command methods can execute their commands in a synchronous, {asynchronous-link} or {reactive-link} way. 
 
 The choice of a particular execution model is made on return type level, more specific on the return type wrapper. Each command method may use a different execution model so command methods within a command interface may mix different execution models.
 
 === Synchronous (Blocking) Execution
 
-Declaring a non-wrapped return type (like `List<V>`, `String`) will execute commands synchronously. See https://github.com/mp911de/lettuce/wiki/Custom-commands,-outputs-and-command-mechanics#synchronous-asynchronous-and-reactive[Custom commands] on more details on synchronous command execution.
+Declaring a non-wrapped return type (like `List<V>`, `String`) will execute commands synchronously. See {custom-commands-command-exec-model-link} on more details on synchronous command execution.
 
 Blocking command execution applies by default timeouts set on connection level. Command methods support timeouts on invocation level by defining a special `Timeout` parameter. The parameter position does not affect command segments since special parameters are filtered from the command arguments. Supplying `null` will apply connection defaults.
 
@@ -415,7 +425,7 @@ Currently supported reactive types:
 * RxJava 1 `Single` and `Observable` (via `rxjava-reactive-streams`)
 * RxJava 2 `Single`, `Maybe` and `Flowable` (via `rxjava` 2.0)
 
-See https://github.com/mp911de/lettuce/wiki/Reactive-API-%285.0%29[Reactive API] for more details.
+See {reactive-api-link} for more details.
 
 [source, java]
 ----
