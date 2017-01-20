@@ -10,7 +10,7 @@ client.setOptions(ClientOptions.builder()
                        .build());
 ----
 
-[cols="d,m,m"]]
+[cols="a,m,m"]]
 |===
 |Name|Method|Default
 
@@ -112,7 +112,7 @@ client.setOptions(ClusterClientOptions.builder()
                        .build());
 ----
 
-[cols="d,m,m"]]
+[cols="a,m,m"]]
 |===
 |Name|Method|Default
 
