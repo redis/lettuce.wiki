@@ -1,8 +1,12 @@
+ifdef::env-github[]
+:master-slave-api-link: link:Master-Slave[Master-Slave API]
+endif::[]
+
 When using lettuce, you can interact with Redis Sentinel and Redis Sentinel-managed nodes in multiple ways:
 
 1.  link:#direct-connection-redis-sentinel-nodes[Direct connection to Redis Sentinel], for issuing Redis Sentinel commands
 2.  Using Redis Sentinel to <<sentinel.redis-discovery-using-redis-sentinel,connect to a master>>
-3.  Using Redis Sentinel to connect to masters and slaves through the link:Master-Slave[Master-Slave API].
+3.  Using Redis Sentinel to connect to masters and slaves through the {master-slave-api-link}.
 
 In both cases, you need to supply a `RedisURI` since the Redis Sentinel integration supports multiple Sentinel hosts to provide high availability.
 
