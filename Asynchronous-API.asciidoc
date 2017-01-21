@@ -617,7 +617,7 @@ get.get(1, TimeUnit.MINUTES) == "value"
 ----
 ====
 
-.Using listeners with `RedisFuture`
+.Using a listener with `RedisFuture`
 ====
 [source,java]
 ----
