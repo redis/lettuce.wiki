@@ -59,6 +59,7 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
 
 RedisClusterClient client = RedisClusterClient.create(redisUri);
 ----
+====
 
 [[ssl.limitations]]
 == Limitations
