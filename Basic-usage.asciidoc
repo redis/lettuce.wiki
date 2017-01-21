@@ -63,16 +63,17 @@ the error message. `RedisException` is a `RuntimeException`.
 [[basic.examples]]
 === Examples
 
-*Using Host and Port and set the default timeout to 20 seconds*
-
+.Using Host and Port and set the default timeout to 20 seconds
+====
 [source,java]
 ----
 RedisClient client = new RedisClient("localhost", 6379);
 client.setDefaultTimeout(20, TimeUnit.SECONDS);
 ----
+====
 
-*Using RedisURI*
-
+.Using RedisURI
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.redis("localhost")
@@ -81,9 +82,10 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .build();
 RedisClient client = new RedisClient(rediUri);
 ----
+====
 
-*SSL RedisURI*
-
+.SSL RedisURI
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.redis("localhost")
@@ -93,11 +95,13 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .build();
 RedisClient client = new RedisClient(redisUri);
 ----
+====
 
-*String RedisURI*
-
+.String RedisURI
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.create("redis://authentication@localhost/2");
 RedisClient client = new RedisClient(rediUri);
 ----
+====
