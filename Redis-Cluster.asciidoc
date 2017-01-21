@@ -64,6 +64,8 @@ Cross-slot command execution is available on the following APIs:
 
 Sometimes commands have to be executed on multiple cluster nodes. The advanced cluster API allows to select a set of nodes (e.g. all masters, all slaves) and trigger a command on this set.
 
+.Using `NodeSelection` API to read all keys from all slaves
+====
 [source,java]
 ----
 RedisAdvancedClusterAsyncCommands<String, String> async = clusterClient.connect().async();
@@ -72,6 +74,7 @@ AsyncNodeSelection<String, String> slaves = connection.slaves();
 AsyncExecutions<List<String>> executions = slaves.commands().keys("*");
 executions.forEach(result -> result.thenAccept(keys -> System.out.println(keys)));
 ----
+====
 
 The commands are triggered concurrently. This API is currently only available for async commands. Commands are dispatched to the nodes within the selection, the result (CompletionStage) is available through `AsyncExecutions`.
 
@@ -106,8 +109,8 @@ See {cco-link}.
 [[redis-cluster.examples]]
 === Examples
 
-*Connecting to a Redis Cluster*
-
+.Connecting to a Redis Cluster
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").build();
@@ -121,9 +124,10 @@ RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
 connection.close();
 clusterClient.shutdown();
 ----
+====
 
-*Connecting to a Redis Cluster with multiple seed nodes*
-
+.Connecting to a Redis Cluster with multiple seed nodes
+====
 [source,java]
 ----
 RedisURI node1 = RedisURI.create("node1", 6379);
@@ -138,9 +142,10 @@ RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
 connection.close();
 clusterClient.shutdown();
 ----
+====
 
-*Enabling periodic cluster topology view updates*
-
+.Enabling periodic cluster topology view updates
+====
 [source,java]
 ----
 RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.create("localhost", 6379));
@@ -156,9 +161,10 @@ clusterClient.setOptions(ClusterClientOptions.builder()
 
 clusterClient.shutdown();
 ----
+====
 
-*Enabling adaptive cluster topology view updates*
-
+.Enabling adaptive cluster topology view updates
+====
 [source,java]
 ----
 RedisURI node1 = RedisURI.create("node1", 6379);
@@ -178,9 +184,10 @@ clusterClient.setOptions(ClusterClientOptions.builder()
 
 clusterClient.shutdown();
 ----
+====
 
-*Obtaining a node connection*
-
+.Obtaining a node connection
+====
 [source,java]
 ----
 RedisURI node1 = RedisURI.create("node1", 6379);
@@ -192,8 +199,9 @@ StatefulRedisClusterConnection<String, String> connection = clusterClient.connec
 RedisClusterCommands<String, String> node1 = connection.getConnection("host", 7379).sync();
 
 ...
-
 // do not close node1
+
 connection.close();
 clusterClient.shutdown();
 ----
+====
