@@ -50,7 +50,7 @@ dependencies {
 === Plain Java
 
 Download the latest binary package from
-https://github.com/mp911de/lettuce/releases and extract the archive
+https://github.com/mp911de/lettuce/releases and extract the archive.
 
 [[getting-started.start-coding]]
 == 2. Start coding
