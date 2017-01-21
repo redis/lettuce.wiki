@@ -1,7 +1,7 @@
 lettuce supports since version 3.2 Unix Domain Sockets for connecting to Redis.
 
-*Connecting to Redis using RedisURI*
-
+.Connecting to Redis using RedisURI
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder
@@ -12,18 +12,20 @@ RedisURI redisUri = RedisURI.Builder
 
 RedisClient client = new RedisClient(redisUri);
 ----
+====
 
-*Connecting to Redis using String RedisURI*
-
+.Connecting to Redis using String RedisURI
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.create("redis-socket:///tmp/redis");
 RedisClient client = new RedisClient(redisUri);
 ----
+====
 
 Unix Domain Sockets are inter-process communication channels on POSIX compliant systems. They allow to exchange data between processes on the same host operating system. When using Redis, which is usually a network service, Unix Domain Sockets are usable only if connecting locally to a single instance. Redis Sentinel and Redis Cluster, maintain tables of remote or local nodes and act therefore as a registry. Unix Domain Sockets are not beneficial with Redis Sentinel and Redis Cluster.
 
-Using RedisClusterClient with Unix Domain Sockets would connect to the local node using a socket and then open TCP connection to all the other hosts. A good example is connecting locally to a standalone or a single cluster node
+Using `RedisClusterClient` with Unix Domain Sockets would connect to the local node using a socket and then open TCP connection to all the other hosts. A good example is connecting locally to a standalone or a single cluster node
 to gain performance.
 
 [[unixdomainsockets.limitations]]
