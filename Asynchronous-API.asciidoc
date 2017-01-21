@@ -97,11 +97,6 @@ Client _A_
 * Client _B_ receives the response and unblocks the program flow of
 Client _B_
 
-Beginning with lettuce 4.0 two threads may share one connection with the
-use of the same or the different API. So one thread may use the
-synchronous API without affecting another thread using the asynchronous
-API.
-
 However, there are some cases you should not share a connection among
 threads to avoid side-effects. The cases are:
 
@@ -124,6 +119,8 @@ to the result that is initially unknown since the computation of its
 value is yet incomplete. A `RedisFuture<T>` provides operations for
 synchronization and chaining.
 
+.First steps with `CompletableFuture`
+====
 [source,java]
 ----
 CompletableFuture<String> future = new CompletableFuture<>();
@@ -135,6 +132,7 @@ future.complete("my value");
 System.out.println("Current state: " + future.isDone());
 System.out.println("Got value: " + future.get());
 ----
+====
 
 The example prints the following lines:
 
@@ -151,6 +149,8 @@ guarantees a callback/notification and thus it has come to its name.
 
 A simple listener that gets called once the future completes:
 
+.Using listeners with `CompletableFuture`
+====
 [source,java]
 ----
 final CompletableFuture<String> future = new CompletableFuture<>();
@@ -171,6 +171,7 @@ System.out.println("Current state: " + future.isDone());
 future.complete("my value");
 System.out.println("Current state: " + future.isDone());
 ----
+====
 
 The value processing moves from the caller into a listener that is then
 called by whoever completes the future. The example prints the following
@@ -195,6 +196,8 @@ sophisticated handling of futures. A `CompletionStage<T>` can consume,
 transform and build a chain of value processing. The code from above can
 be rewritten in Java 8 in the following style:
 
+.Using a `Consumer` future listener
+====
 [source,java]
 ----
 CompletableFuture<String> future = new CompletableFuture<>();
@@ -210,6 +213,7 @@ System.out.println("Current state: " + future.isDone());
 future.complete("my value");
 System.out.println("Current state: " + future.isDone());
 ----
+====
 
 The example prints the following lines:
 
@@ -258,17 +262,22 @@ The first thing you want to do when working with futures is to consume
 them. Consuming a futures means obtaining the value. Here is an example
 that blocks the calling thread and prints the value:
 
+.`GET` a key
+====
 [source,java]
 ----
 RedisFuture<String> future = commands.get("key");
 String value = future.get();
 System.out.println(value);
 ----
+====
 
 Invocations to the `get()` method (pull-style) block the calling thread
 at least until the value is computed but in the worst case indefinitely.
 Using timeouts is always a good idea to not exhaust your threads.
 
+.Blocking synchronization
+====
 [source,java]
 ----
 try {
@@ -279,6 +288,7 @@ try {
     e.printStackTrace();
 }
 ----
+====
 
 The example will wait at most 1 minute for the future to complete. If
 the timeout exceeds, a `TimeoutException` is thrown to signal the
@@ -287,6 +297,8 @@ timeout.
 Futures can also be consumed in a push style, meaning when the
 `RedisFuture<T>` is completed, a follow-up action is triggered:
 
+.Using a `Consumer` listener with `GET`
+====
 [source,java]
 ----
 RedisFuture<String> future = commands.get("key");
@@ -298,15 +310,19 @@ future.thenAccept(new Consumer<String>() {
     }
 });
 ----
+====
 
 Alternatively, written in Java 8 lambdas:
 
+.Using a `Consumer` lambda with `GET`
+====
 [source,java]
 ----
 RedisFuture<String> future = commands.get("key");
 
 future.thenAccept(System.out::println);
 ----
+====
 
 lettuce futures are completed on the netty EventLoop. Consuming and
 chaining futures on the default thread is always a good idea except for
@@ -319,6 +335,8 @@ is used. The `ForkJoinPool` is statically constructed and does not grow
 with increasing load. Using default ``Executor``s is almost always the
 better idea.
 
+.Asynchronous listener notification
+====
 [source,java]
 ----
 Executor sharedExecutor = ...
@@ -331,6 +349,7 @@ future.thenAcceptAsync(new Consumer<String>() {
     }
 }, sharedExecutor);
 ----
+====
 
 [[asynchronous-api.synchronizing-futures]]
 == Synchronizing futures
@@ -357,6 +376,8 @@ concurrency to certain parts of your system. An example to batching can
 be setting/retrieving multiple values and awaiting the results before a
 certain point within processing.
 
+.Getting multiple keys asynchronously
+====
 [source,java]
 ----
 List<RedisFuture<String>> futures = new ArrayList<RedisFuture<String>>();
@@ -367,6 +388,7 @@ for (int i = 0; i < 10; i++) {
 
 LettuceFutures.awaitAll(1, TimeUnit.MINUTES, futures.toArray(new RedisFuture[futures.size()]));
 ----
+====
 
 The code from above does not wait until a certain command completes
 before it issues another one. The synchronization is done after all
@@ -376,6 +398,8 @@ Fire&Forget pattern by omitting the call to `LettuceFutures.awaitAll()`.
 A single future execution can be also awaited, meaning an opt-in to wait
 for a certain time but without raising an exception:
 
+.Using `RedisFuture.await` to wait for a result
+====
 [source,java]
 ----
 RedisFuture<String> future = commands.get("key");
@@ -384,6 +408,7 @@ if(!future.await(1, TimeUnit.MINUTES)) {
     System.out.println("Could not complete within the timeout");
 }
 ----
+====
 
 Calling `await()` is friendlier to call since it throws only an
 `InterruptedException` in case the blocked thread is interrupted. You
@@ -418,6 +443,8 @@ handles a part in the computation. The `CompletionStage<T>` API offers
 various methods to chain and transform futures. A simple transformation
 of the value can be done using the `thenApply()` method:
 
+.Future chaining
+====
 [source,java]
 ----
 future.thenApply(new Function<String, Integer>() {
@@ -432,14 +459,18 @@ future.thenApply(new Function<String, Integer>() {
     }
 });
 ----
+====
 
 Alternatively, written in Java 8 lambdas:
 
+.Future chaining with lambdas
+====
 [source,java]
 ----
 future.thenApply(String::length)
     .thenAccept(integer -> System.out.println("Got value: " + integer));
 ----
+====
 
 The `thenApply()` method accepts a function that transforms the value
 into another one. The final `thenAccept()` method consumes the value for
@@ -463,8 +494,7 @@ Keep in mind to execute the `Runnable` on a custom `Executor` if you are
 doing blocking calls within the `Runnable`.
 
 Another chaining method worth mentioning is the either-or chaining.
-While either-or fits not fully to synchronization its worthwhile to see
-it in action. A couple of `...Either()` methods are available on a
+A couple of `...Either()` methods are available on a
 `CompletionStage<T>`, see the
 https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.html[Java
 8 API docs] for the full reference. The either-or pattern consumes the
@@ -472,6 +502,8 @@ value from the first future that is completed. A good example might be
 two services returning the same data, for instance, a Master-Slave
 scenario, but you want to return the data as fast as possible:
 
+.Read from Master and Slave and continue with the first response
+====
 [source,java]
 ----
 RedisStringAsyncCommands<String, String> master = masterClient.connect().async();
@@ -485,6 +517,7 @@ future.acceptEither(slave.get("key"), new Consumer<String>() {
     }
 });
 ----
+====
 
 [[asynchronous-api.error-handling]]
 == Error handling
@@ -508,6 +541,8 @@ https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.h
 The following code falls back to a default value after it runs to an
 exception by using the `handle()` method:
 
+.Future listener receiving result and error objects 
+====
 [source,java]
 ----
 future.handle(new BiFunction<String, Throwable, String>() {
@@ -525,11 +560,14 @@ future.handle(new BiFunction<String, Throwable, String>() {
     }
 });
 ----
+====
 
 More sophisticated code could decide on behalf of the throwable type
 that value to return, as the shortcut example using the
 `exceptionally()` method:
 
+.Future recovery with Exception handlers
+====
 [source,java]
 ----
 future.exceptionally(new Function<Throwable, String>() {
@@ -543,6 +581,7 @@ future.exceptionally(new Function<Throwable, String>() {
     }
 });
 ----
+====
 
 Retrying futures and recovery using futures is not part of the Java 8
 `CompleteableFuture<T>`. See the {reactive-api-link}
@@ -551,9 +590,8 @@ for comfortable ways handling with exceptions.
 [[asynchronous-api.examples]]
 == Examples
 
-*Basic operations*
-
-
+.Basic operations
+====
 [source,java]
 ----
 RedisAsyncCommands<String, String> async = client.connect().async();
@@ -563,9 +601,10 @@ RedisFuture<String> get = async.get("key");
 set.get() == "OK"
 get.get() == "value"
 ----
+====
 
-*Waiting for a future with a timeout*
-
+.Waiting for a future with a timeout
+====
 [source,java]
 ----
 RedisAsyncCommands<String, String> async = client.connect().async();
@@ -576,9 +615,10 @@ set.await(1, SECONDS) == true
 set.get() == "OK"
 get.get(1, TimeUnit.MINUTES) == "value"
 ----
+====
 
-*Using listeners for a future*
-
+.Using listeners with `RedisFuture`
+====
 [source,java]
 ----
 RedisStringAsyncCommands<String, String> async = client.connect().async();
@@ -593,3 +633,4 @@ Runnable listener = new Runnable() {
 
 set.thenRun(listener);
 ----
+====
