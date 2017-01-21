@@ -10,7 +10,7 @@ client.setOptions(ClientOptions.builder()
                        .build());
 ----
 
-[cols="a,m,m"]]
+[cols="d,m,m"]]
 |===
 |Name|Method|Default
 
@@ -52,17 +52,6 @@ If this flag is `true` the reconnect will be suspended on protocol errors. The r
 
 Reconnection can be activated again, but there is no public API to obtain the `ConnectionWatchdog` instance.
 
-[source,java]
-----
-RedisAsyncConnectionImpl<String, String> connection = (RedisAsyncConnectionImpl) client.connectAsync(redisUri);
-
-Channel channel = (Channel) ReflectionTestUtils.getField(connection.getChannelWriter(), "channel");
-ConnectionWatchdog connectionWatchdog = channel.pipeline().get(ConnectionWatchdog.class);
-
-connectionWatchdog.setReconnectSuspended(false);
-connectionWatchdog.scheduleReconnect();
-----
-
 |Request queue size
 |requestQueueSize
 |2147483647 (`Integer#MAX_VALUE`)
@@ -79,9 +68,11 @@ Controls the per-connection request queue size. The command invocation will lead
 
 A connection can behave in a disconnected state in various ways. The auto-connect feature allows in particular to retrigger commands that have been queued while a connection is disconnected. The disconnected behavior setting allows fine-grained control over the behavior. Following settings are available:
 
-* `DEFAULT`: Accept commands when auto-reconnect is enabled, reject commands when auto-reconnect is disabled.
-* `ACCEPT_COMMANDS`: Accept commands in disconnected state.
-* `REJECT_COMMANDS`: Reject commands in disconnected state.
+`DEFAULT`: Accept commands when auto-reconnect is enabled, reject commands when auto-reconnect is disabled.
+
+`ACCEPT_COMMANDS`: Accept commands in disconnected state.
+
+`REJECT_COMMANDS`: Reject commands in disconnected state.
 
 |SSL Options
 |sslOptions
@@ -112,7 +103,7 @@ client.setOptions(ClusterClientOptions.builder()
                        .build());
 ----
 
-[cols="a,m,m"]]
+[cols="d,m,m"]]
 |===
 |Name|Method|Default
 
@@ -142,9 +133,7 @@ Set the period between the refresh job runs. The effective interval cannot be ch
 
 Enables selectively adaptive topology refresh triggers. Adaptive refresh triggers initiate topology view updates based on events happened during Redis Cluster operations. Adaptive triggers lead to an immediate topology refresh. These refreshes are rate-limited using a timeout since events can happen on a large scale. Adaptive refresh triggers are disabled by default. Following triggers can be enabled:
 
-* `MOVED_REDIRECT`
-* `ASK_REDIRECT`
-* `PERSISTENT_RECONNECTS` (see also reconnect attempts for the reconnect trigger)
+`MOVED_REDIRECT`, `ASK_REDIRECT`, `PERSISTENT_RECONNECTS` (see also reconnect attempts for the reconnect trigger)
 
 |Adaptive refresh triggers timeout
 |adaptiveRefreshTriggersTimeout
@@ -196,8 +185,9 @@ Validate the cluster node membership before allowing connections to that node. T
 
 There are some scenarios, where the strict validation is an obstruction:
 
-* `MOVED`/`ASK` redirection but the cluster topology view is stale Connecting to cluster nodes using different IP's/hostnames (e.g. private/public IP's)
-* Connecting to non-cluster members to reconfigure those while using the RedisClusterClient connection.
+`MOVED`/`ASK` redirection but the cluster topology view is stale Connecting to cluster nodes using different IP's/hostnames (e.g. private/public IP's)
+
+Connecting to non-cluster members to reconfigure those while using the RedisClusterClient connection.
 
 |===
 
