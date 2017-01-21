@@ -35,8 +35,8 @@ Controlling the flush behavior is only available on the async API. The sync API 
 
 The `AutoFlushCommands` state is set per connection and therefore affects all threads using the shared connection. If you want to omit this effect, use dedicated connections. The `AutoFlushCommands` state cannot be set on pooled connections by the lettuce connection pooling.
 
-*Example code*
-
+.Asynchronous Pipelining
+====
 [source,java]
 ----
 StatefulRedisConnection<String, String> connection = client.connect();
@@ -61,6 +61,7 @@ boolean result = LettuceFutures.awaitAll(5, TimeUnit.SECONDS,
 // later
 connection.close();
 ----
+====
 
 [[pipelining.performance-impact]]
 === Performance impact
