@@ -17,9 +17,8 @@ A connection can notify multiple listeners that implement
 convenience). All listener registrations are kept within the
 `StatefulRedisPubSubConnection`/`StatefulRedisClusterConnection`.
 
-[[pubsub.synchronous-example]]
-=== Synchronous example
-
+.Synchronous subscription
+====
 [source,java]
 ----
 StatefulRedisPubSubConnection<String, String> connection = client.connectPubSub()
@@ -27,11 +26,13 @@ connection.addListener(new RedisPubSubListener<String, String>() { ... })
 
 RedisPubSubCommands<String, String> sync = connection.sync();
 sync.subscribe("channel");
+
+// application flow continues
 ----
+====
 
-[[pubsub.asynchronous-example]]
-=== Asynchronous example
-
+.Asynchronous subscription
+====
 [source,java]
 ----
 StatefulRedisPubSubConnection<String, String> connection = client.connectPubSub()
@@ -39,7 +40,10 @@ connection.addListener(new RedisPubSubListener<String, String>() { ... })
 
 RedisPubSubAsyncCommands<String, String> async = connection.async();
 RedisFuture<Void> future = async.subscribe("channel");
+
+// application flow continues
 ----
+====
 
 [[pubsub.reactive-api]]
 === Reactive API
@@ -50,6 +54,8 @@ inbound messages. You can do filtering using the observable chain if you
 need to filter out the interesting ones, The `Observable` stops
 triggering events when the subscriber unsubscribes from it.
 
+.Reactive subscription
+====
 [source,java]
 ----
 StatefulRedisPubSubConnection<String, String> connection = client.connectPubSub()
@@ -58,11 +64,13 @@ RedisPubSubReactiveCommands<String, String> reactive = connection.reactive();
 reactive.subscribe("channel").subscribe();
 
 reactive.observeChannels().doOnNext(patternMessage -> {...}).subscribe()
+
+// application flow continues
 ----
+====
 
-[[pubsub.redis-cluster-example]]
-=== Redis Cluster example
-
+.Redis Cluster Publish/Subscribe
+====
 [source,java]
 ----
 StatefulRedisClusterConnection<String, String> connection = clusterClient.connectPubSub()
@@ -71,3 +79,4 @@ connection.addListener(new RedisPubSubListener<String, String>() { ... })
 RedisPubSubCommands<String, String> sync = connection.sync();
 sync.subscribe("channel");
 ----
+====
