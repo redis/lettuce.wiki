@@ -3,17 +3,30 @@ ifdef::env-github[]
 :uds-link: link:Unix-Domain-Sockets[Unix Domain Socket]
 endif::[]
 
+.Basic usage
+====
 [source,java]
 ----
-RedisClient client = new RedisClient("localhost");
-RedisStringsConnection<String, String> connection = client.connect();
-String value = connection.get("key");
+RedisClient client = RedisClient.create("redis://localhost");          <1>
+
+RedisStringsConnection<String, String> connection = client.connect();  <2>
+
+String value = connection.get("foo");                                  <3>
 
 ...
 
-connection.close();
-client.shutdown();
+connection.close();                                                    <4>
+
+client.shutdown();                                                     <5>
 ----
+<1> Create the `RedisClient` instance and provide a Redis URI pointing to
+localhost, Port 6379 (default port)
+<2> Open a Redis Standalone connection. The endpoint is used from the initialized `RedisClient`
+<3> Issue a `GET` command to get the key `foo`
+<4> Close the connection when you're done. This happens usually at the very end of your application. 
+Connections are designed to be long-lived.
+<5> Shut down the client instance to free threads and resources. This happens usually at the very end of your application.
+====
 
 Each Redis command is implemented by one or more methods with names
 identical to the lowercase Redis command name. Complex commands with
@@ -63,12 +76,16 @@ the error message. `RedisException` is a `RuntimeException`.
 [[basic.examples]]
 === Examples
 
-.Using Host and Port and set the default timeout to 20 seconds
+.Using host and port and set the default timeout to 20 seconds
 ====
 [source,java]
 ----
-RedisClient client = new RedisClient("localhost", 6379);
+RedisClient client = RedisClient.create(RedisURI.create("localhost", 6379));
 client.setDefaultTimeout(20, TimeUnit.SECONDS);
+
+// …
+
+client.shutdown();
 ----
 ====
 
@@ -81,6 +98,10 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .withDatabase(2)
                                 .build();
 RedisClient client = new RedisClient(rediUri);
+
+// …
+
+client.shutdown();
 ----
 ====
 
@@ -94,6 +115,10 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .withDatabase(2)
                                 .build();
 RedisClient client = new RedisClient(redisUri);
+
+// …
+
+client.shutdown();
 ----
 ====
 
@@ -103,5 +128,9 @@ RedisClient client = new RedisClient(redisUri);
 ----
 RedisURI redisUri = RedisURI.create("redis://authentication@localhost/2");
 RedisClient client = new RedisClient(rediUri);
+
+// …
+
+client.shutdown();
 ----
 ====
