@@ -25,8 +25,8 @@ connect = 127.0.0.1:6479
 
 Next step is connecting lettuce over SSL to Redis.
 
-*Connecting to Redis using RedisURI*
-
+.Connecting to Redis with SSL using `RedisURI`
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.redis("localhost")
@@ -37,17 +37,19 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
 
 RedisClient client = RedisClient.create(redisUri);
 ----
+====
 
-*Connecting to Redis using String RedisURI*
-
+.Connecting to Redis with SSL using String `RedisURI`
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.create("rediss://authentication@localhost/2");
 RedisClient client = RedisClient.create(redisUri);
 ----
+====
 
-*Connecting to Redis Cluster using RedisURI*
-
+.Connecting to Redis Cluster with SSL using `RedisURI`
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.redis("localhost")
@@ -55,14 +57,6 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                  .withPassword("authentication")
                                  .build();
 
-RedisClusterClient client = RedisClusterClient.create(redisUri);
-----
-
-*Connecting to Redis using String RedisURI*
-
-[source,java]
-----
-RedisURI redisUri = RedisURI.create("rediss://authentication@localhost");
 RedisClusterClient client = RedisClusterClient.create(redisUri);
 ----
 
