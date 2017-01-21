@@ -12,6 +12,8 @@ There are 4 StreamingChannels accepting different data types:
 
 The result of the steaming methods is the count of keys/values/key-value pairs as `long` value.
 
+.Streaming results for `HGETALL`
+====
 [source,java]
 ----
 Long count = redis.hgetall(new KeyValueStreamingChannel<String, String>()
@@ -23,14 +25,15 @@ Long count = redis.hgetall(new KeyValueStreamingChannel<String, String>()
         }
     }, key);
 ----
+====
 
 Streaming happens real-time to the redis responses. The method call (future) completes after the last call to the StreamingChannel.
 
 [[streaming.examples]]
 === Examples
 
-*ValueStreamingChannel using a list*
-
+.ValueStreamingChannel using a Redis List
+====
 [source,java]
 ----
 
@@ -49,6 +52,7 @@ Long count = redis.lrange(new ValueStreamingChannel<String, String>()
 
 System.out.println("Count: " + count);
 ----
+====
 
 will produce following output:
 
