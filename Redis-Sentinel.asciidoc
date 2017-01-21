@@ -12,7 +12,7 @@ In both cases, you need to supply a `RedisURI` since the Redis Sentinel integrat
 
 Please note: Redis Sentinel (lettuce 3.x) integration provides only asynchronous connections and no connection pooling.
 
-[[sentinel.direct-connection-redis-sentinel-nodes]]
+[[direct-connection-redis-sentinel-nodes]]
 == Direct connection Redis Sentinel nodes
 
 Lettuce exposes an API to interact with Redis Sentinel nodes directly. This is useful for performing administrative tasks using lettuce. You can monitor new masters, query master addresses, slaves and much more. A connection to a Redis Sentinel node is established by `RedisClient.connectSentinel()`. Use a link:Pub-Sub-(4.0)[Publish/Subscribe connection] to subscribe to Sentinel events.
@@ -30,8 +30,8 @@ Read more at http://redis.io/topics/sentinel
 [[sentinel.examples]]
 == Examples
 
-*Redis Sentinel node connection*
-
+.Redis Sentinel node connection
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.create("redis://sentinelhost1:26379");
@@ -41,9 +41,10 @@ RedisSentinelAsyncConnection<String, String>  connection = client.connectSentine
 
 Map<String, String> map = connection.master("mymaster").get();
 ----
+====
 
-*Redis master discovery*
-
+.Redis master discovery
+====
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.sentinel("sentinelhost1", "mymaster").withSentinel("sentinelhost2").build();
@@ -51,5 +52,6 @@ RedisClient client = new RedisClient(redisUri);
 
 RedisConnection<String, String> connection = client.connect();
 ----
+====
 
 NOTE: Every time you connect to a Redis instance using Redis Sentinel, the Redis master is looked up using a new connection to a Redis Sentinel. This can be time-consuming, especially when multiple Redis Sentinels are used and one or more of them are not reachable.
