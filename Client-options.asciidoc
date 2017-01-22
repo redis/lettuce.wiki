@@ -10,7 +10,7 @@ client.setOptions(ClientOptions.builder()
                        .build());
 ----
 
-[cols="d,m,m"]]
+[cols="d,m,m"]
 |===
 |Name|Method|Default
 
