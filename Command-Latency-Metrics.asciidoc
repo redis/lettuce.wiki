@@ -25,6 +25,22 @@ Subscription subscription = eventBus.get()
 
 The `EventBus` uses rx-java to publish events. This example prints the received latencies to `stdout`. The interval and the collection of command latency metrics can be configured in the `ClientResources`.
 
+=== Prerequisites
+
+Lettuce requires the LatencyUtils dependency (at least 2.0) to provide latency metrics. Make sure to include that dependency on your classpath. Otherwise, you won’t be able using latency metrics.
+
+If using Maven, add the following dependency to your pom.xml:
+
+[source,xml]
+----
+<dependency>
+    <groupId>org.latencyutils</groupId>
+    <artifactId>LatencyUtils</artifactId>
+    <version>2.0.3</version>
+</dependency>
+----
+
+
 [[latency-metrics.disabling-command-latency-metrics]]
 === Disabling command latency metrics
 
