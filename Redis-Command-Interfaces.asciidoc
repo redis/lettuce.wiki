@@ -446,3 +446,59 @@ interface KeyCommands extends Commands {
     Flowable<String> lrange(String key, long start, long stop);
 }
 ----
+
+[[command-interfaces.batch]]
+=== Batch Execution
+
+Command interfaces support command batching to collect multiple commands in a batch queue and flush the batch in a single write to the transport. Command batching executes commands in a deferred nature. This means that at the time of invocation no result is available. Batching can be only used with synchronous methods without a return value (`void`) or asynchronous methods returning a `RedisFuture`. Reactive command batching is not supported because reactive executed commands maintain an own subscription lifecycle that is decoupled from command method batching. 
+
+Command batching can be enabled on two levels:
+
+* On class level by annotating the command interface with `@BatchSize`. All methods participate in command batching.
+* On method level by adding `CommandBatching` to the arguments. Method participates selectively in command batching.
+
+[source, java]
+----
+@BatchSize(50)
+interface StringCommands extends Commands {
+  
+    void set(String key, String value);
+
+    RedisFuture<String> get(String key);
+
+    RedisFuture<String> get(String key, CommandBatching batching);
+}
+
+StringCommands commands = …
+
+commands.set("key", "value"); // queued until 50 command invocations reached. 
+                              // The 50th invocation flushes the queue.
+
+commands.get("key", CommandBatching.queue()); // invocation-level queueing control
+commands.get("key", CommandBatching.flush()); // invocation-level queueing control, 
+                                              // flushes all queued commands
+----
+
+
+Batching can be controlled on per invocation by passing a `CommandBatching` argument. `CommandBatching` has precedence over `@BatchSize`.
+
+To flush queued commands at any time (without further command invocation), add `BatchExecutor` to your interface definition.
+
+[source, java]
+----
+@BatchSize(50)
+interface StringCommands extends Commands, BatchExecutor {
+  
+    RedisFuture<String> get(String key);
+}
+
+StringCommands commands = …
+
+commands.set("key");
+
+commands.flush() // force-flush
+----
+
+==== Batch execution synchronization
+
+Queued command batches are flushed either on reaching the batch size or force flush (via `BatchExecutor.flush()` or `CommandBatching.flush()`). Errors are transported through `RedisFuture`. Synchronous commands don't receive any result/exception signal except if the batch is flushed through a synchronous method call. Synchronous flushing throws `BatchException` containing the failed commands.
