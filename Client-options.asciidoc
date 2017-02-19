@@ -82,6 +82,14 @@ A connection can behave in a disconnected state in various ways. The auto-connec
 
 Configure SSL options regarding SSL providers (JDK/OpenSSL), a trust-store and a trust-store password.
 
+|Socket Options
+|socketOptions
+|10 seconds Connection-Timeout, no keep-alive, no TCP noDelay
+
+3+|Since: 4.3
+
+Options to configure low-level socket options for the connections kept to Redis servers.
+
 |===
 
 [[clientoptions.cluster-specific-options]]
