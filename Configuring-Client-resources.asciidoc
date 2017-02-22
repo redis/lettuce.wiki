@@ -26,7 +26,7 @@ You can build instances of `DefaultClientResources` by using the embedded builde
 
 [source,java]
 ----
-ClientResources res = DefaultClientResources.builder().
+ClientResources res = DefaultClientResources.builder()
                         .ioThreadPoolSize(4)
                         .computationThreadPoolSize(4)
                         .build()
