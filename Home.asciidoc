@@ -1,6 +1,5 @@
 :img: wiki
 
-[.text-center]
 image::{img}/assets/lettuce-green-transparent.png[align="center", width="20%",height="20%"]
 
 
