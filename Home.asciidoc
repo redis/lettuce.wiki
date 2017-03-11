@@ -1,4 +1,7 @@
 :img: wiki
+
+image::{img}/assets/lettuce-green-transparent.png[align="center", width=300]
+
 Welcome to the lettuce wiki! You can find topics in the sidebar on the right.
 
 [[quick-navigation]]
