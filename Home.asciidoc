@@ -1,6 +1,6 @@
 :img: wiki
 
-image::{img}/assets/lettuce-green-text@2x.png[align="center", width="150", float=right]
+image::{img}/assets/lettuce-green-text@2x.png[align="center", height="150", float=right]
 
 
 Welcome to the lettuce wiki! You can find topics in the sidebar on the right.
