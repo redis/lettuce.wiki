@@ -75,6 +75,35 @@ pool.close();
 clusterClient.shutdown();
 ----
 
+[[connection-pooling.reactive-usage]]
+== Reactive usage
+
+Reactive execution consists of two part: Construction and subscription. Connection pooling affects how you release the borrowed connection back to the pool. Like in a synchronous programming model, you obtain a connection upon construction time to get a handle for `Publisher` creation. I
+
+n a synchronous programming model, you would release the connection immediately once you're done with the call. That's different for reactive programming: You need to retain the connection until the actual execution is terminated and then release the connection back to the pool. Eager release keeps reference to the connection in the reactive sequence and release the connection back to the pool. Any other thread then can borrow the same connection and run into false sharing issues.
+
+*Reactive usage example*
+
+[source,java]
+----
+RedisClient client = RedisClient.create(RedisURI.create(host, port));
+GenericObjectPool<StatefulRedisConnection<String, String>> pool = ConnectionPoolSupport
+               .createGenericObjectPool(() -> client.connect(), new GenericObjectPoolConfig());
+
+// executing work
+StatefulRedisConnection<String, String> connection = pool.borrowObject();
+
+Mono<String> result = connection.reactive().set("key", "value")
+                     .then(connection.reactive().get("key"))
+                     .doOnTerminate((s, throwable) -> connection.close());
+                     
+// execute & synchronize result
+
+// terminating
+pool.close();
+client.shutdown();
+----
+
 [[connection-pooling.pooling-for-standalone-sentinel]]
 == Pooling for Redis Standalone and Redis Sentinel-managed connections (deprecated)
 
