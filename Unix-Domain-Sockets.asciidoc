@@ -36,4 +36,8 @@ Unix Domain Socket support does not work with the shaded version of lettuce beca
 1.  `netty-transport-native-epoll` is not packaged into the shaded jar. So adding the jar to the class path will resolve in different netty base classes (such as `io.netty.channel.EventLoopGroup` instead of `com.lambdaworks.io.netty.channel.EventLoopGroup`)
 2.  Support for using epoll with shaded netty requires netty 4.1 and all parts of netty to be shaded.
 
-Unix Domain Socket connections are currently limited to Linux x86_64 systems with a minimum netty version of 4.0.26.Final. You can, however, port the native library to your system. The netty guys would appreciate. You can check http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22io.netty%22%20AND%20a%3A%22netty-transport-native-epoll%22[here] whether there is a new platform binary available.
+
+Unix Domain Socket connections are currently available on:
+
+* Linux x86_64 systems with a minimum netty version of `4.0.26.Final`, requiring `netty-transport-native-epoll`, classifier `linux-x86_64`
+* MacOS x86_64 systems with a minimum netty version of `4.1.11.Final`, requiring `netty-transport-native-kqueue`, classifier `osx-x86_64`
