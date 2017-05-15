@@ -25,6 +25,29 @@ redis.set(key2, value) == null
 redis.exec() == list("OK", "OK")
 ----
 
+[[transactions-using-the-asynchronous-api]]
+=== Transactions using the asynchronous API
+
+Asynchronous use of Redis transactions is very similar to non-transactional use. The asynchronous API returns `RedisFuture` instances that eventually complete and they are handles to a future result. Regular commands complete as soon as Redis sends a response. Transactional commands complete as soon as the `EXEC` result is received. 
+
+Each command is completed individually with its own result so users of `RedisFuture` will see no difference between transactional and non-transactional `RedisFuture` completion. That said, transactional command results are available twice: Once via `RedisFuture` of the command and once through `List<Object>` (`TransactionResult` since Lettuce 5) of the `EXEC` command future.
+
+[source,java]
+----
+RedisAsyncCommands<String, String> async = client.connect().async();
+
+RedisFuture<String> multi = async.multi();
+
+RedisFuture<String> set = async.set("key", "value");
+
+RedisFuture<List<Object>> exec = async.exec();
+
+List<Object> objects = exec.get();
+String setResult = set.get();
+
+objects.get(0) == setResult
+----
+
 [[transactions-using-the-reactive-api]]
 === Transactions using the reactive API
 
@@ -60,6 +83,27 @@ redis.mget("one", "two");
 redis.llen(key);
 
 redis.exec(); // result: list("OK", "OK", list("1", "2"), 0L)
+----
+
+*Mult executing multiple asynchronous commands*
+
+[source,java]
+----
+redis.multi();
+
+RedisFuture<String> set1 = redis.set("one", "1");
+RedisFuture<String> set2 = redis.set("two", "2");
+RedisFuture<String> mget = redis.mget("one", "two");
+RedisFuture<Long> llen = mgetredis.llen(key);
+
+
+set1.thenAccept(value -> …); // OK
+set2.thenAccept(value -> …); // OK
+
+RedisFuture<List<Object>> exec = redis.exec(); // result: list("OK", "OK", list("1", "2"), 0L)
+
+mget.get(); // list("1", "2")
+llen.thenAccept(value -> …); // 0L
 ----
 
 *Using WATCH*
