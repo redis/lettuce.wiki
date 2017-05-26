@@ -86,7 +86,7 @@ A node selection can be either dynamic or static. A dynamic node selection updat
 
 A custom selection of nodes is available by implementing http://redis.paluch.biz/docs/api/current/com/lambdaworks/redis/cluster/api/async/RedisAdvancedClusterAsyncCommands.html#nodes-java.util.function.Predicate-[custom predicates] or lambdas.
 
-The particular results map to a cluster node (`RedisClusterNode`) that was involved in the node selection. You can obtain the set of involved `RedisClusterNode`s and all results as `CompletableFuture` from `AsyncExecutions`.
+The particular results map to a cluster node (`RedisClusterNode`) that was involved in the node selection. You can obtain the set of involved ``RedisClusterNode``s and all results as `CompletableFuture` from `AsyncExecutions`.
 
 The node selection API is a technical preview and can change at any time. That approach allows powerful operations but it requires further feedback from the users. So feel free to contribute.
 
