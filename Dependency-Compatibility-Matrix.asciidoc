@@ -32,3 +32,4 @@ the reactive API. So even if not using the reactive API it’s required.
 * Project Reactor is required for the internal `EventBus` and in 5.x
 version for the reactive API. So even if not using the reactive API it’s
 required.
+* Compatible with Java 9 as automatic class-path module. Requires netty 4.1.11.Final or newer.
