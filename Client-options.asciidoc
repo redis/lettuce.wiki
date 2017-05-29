@@ -80,7 +80,7 @@ A connection can behave in a disconnected state in various ways. The auto-connec
 
 3+|Since: 4.3
 
-Configure SSL options regarding SSL providers (JDK/OpenSSL), a trust-store and a trust-store password.
+Configure SSL options regarding SSL providers (JDK/OpenSSL) and key store/trust store.
 
 |Socket Options
 |socketOptions
