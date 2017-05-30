@@ -145,11 +145,13 @@ Values for the advanced options are listed in the table below and should not be 
 
 |*DNS Resolver*
 |dnsResolver
-|DnsResolvers.JVM_DEFAULT
+|DnsResolvers.JVM_DEFAULT (or netty if present)
 
 3+|Since: 3.5, 4.2 
 
 Configures a DNS resolver to resolve hostnames to a `java.net.InetAddress`. Defaults to the JVM DNS resolution that uses blocking hostname resolution and caching of lookup results. Users of DNS-based Redis-HA setups (e.g. AWS ElastiCache) might want to configure a different DNS resolver. Lettuce comes with `DirContextDnsResolver` that uses Java's `DnsContextFactory` to resolve hostnames. `DirContextDnsResolver` allows using either the system DNS or custom DNS servers without caching of results so each hostname lookup yields in a DNS lookup.
+
+Since 4.4: Defaults to `DnsResolvers.UNRESOLVED` to use netty's `AddressResolver` that resolves DNS names on `Bootstrap.connect()` (requires netty 4.1)
 
 |*Reconnect Delay*
 |reconnectDelay
@@ -159,5 +161,14 @@ Configures a DNS resolver to resolve hostnames to a `java.net.InetAddress`. Defa
 3+|Since: 4.2
 
 Configures a reconnect delay used to delay reconnect attempts. Defaults to binary exponential delay with an upper boundary of `30 SECONDS`. See `Delay` for more delay implementations.
+
+|*Netty Customizer*
+|NettyCustomizer
+|none
+
+
+3+|Since: 4.4
+
+Configures a netty customizer to enhance netty components. Allows customization of `Bootstrap` after `Bootstrap` configuration by Lettuce and `Channel` customization after all Lettuce handlers are added to `Channel`. The customizer allows custom SSL configuration (requires RedisURI in plain-text mode, otherwise Lettuce's configures SSL), adding custom handlers or setting customized `Bootstrap` options. Misconfiguring `Bootstrap` or `Channel` can cause connection failures or undesired behavior.
 
 |===
