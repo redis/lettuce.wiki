@@ -1,5 +1,5 @@
 ifndef::version[]
-:version: 4.3.2.Final
+:version: 4.3.3.Final
 endif::[]
 Releases of lettuce are available in the Maven Central repository.
 
@@ -29,7 +29,8 @@ _5.x branch_
 
 You can download the versions alternatively direct using following links:
 
-* http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.3.2.Final/lettuce-4.3.2.Final.jar[Version 4.3.1.Final]
+* http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.3.3.Final/lettuce-4.3.3.Final.jar[Version 4.3.3.Final]
+* http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.3.2.Final/lettuce-4.3.2.Final.jar[Version 4.3.2.Final]
 * http://search.maven.org/remotecontent?filepath=io/lettuce/lettuce-core/5.0.0.M2/lettuce-5.0.0.M2.jar[Version 5.0.0.M2]
 * http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.3.1.Final/lettuce-4.3.1.Final.jar[Version 4.3.1.Final]
 * http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/5.0.0.Beta1/lettuce-5.0.0.Beta1.jar[Version 5.0.0.Beta1]
