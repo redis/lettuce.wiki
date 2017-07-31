@@ -23,7 +23,7 @@ _5.x branch_
 <dependency>
   <groupId>io.lettuce</groupId>
   <artifactId>lettuce-core</artifactId>
-  <version>5.0.0.M2</version>
+  <version>5.0.0.RC1</version>
 </dependency>
 ----
 
