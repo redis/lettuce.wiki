@@ -73,7 +73,7 @@ eventBus.get().subscribe(new Action1<Event>() {
 client.shutdown();
 ----
 
-Calls to the `subscribe()` method will return a `Subscription`. If you plan to unsubscribe from the event stream, you can do so by calling the `Subscription.unsubscribe()` method. The event bus utilizes [[RxJava|http://reactivex.io]] and the {reactive-api} to transport events from the publisher to its subscribers.
+Calls to the `subscribe()` method will return a `Subscription`. If you plan to unsubscribe from the event stream, you can do so by calling the `Subscription.unsubscribe()` method. The event bus utilizes http://reactivex.io[RxJava] and the {reactive-api} to transport events from the publisher to its subscribers.
 
 A thread of the computation thread pool (can be configured using {client-resources-link}) transports the events.
 
