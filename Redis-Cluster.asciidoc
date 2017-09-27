@@ -31,25 +31,33 @@ The http://redis.io/topics/cluster-tutorial[concept of Redis Cluster] bases on s
 
 Every request, which incorporates at least one key is routed based on its hash slot to the corresponding node. Commands without a key are executed on the _default_ connection that points most likely to the first provided `RedisURI`. The same rule applies to commands operating on multiple keys but with the limitation that all keys have to be in the same slot. Commands operating on multiple slots will be terminated with a `CROSSSLOT` error.
 
-[[redis-cluster.cross-slot-command-executionhigh-level-abstraction-for-some-cluster-commands]]
-== Cross-slot command execution/High-level abstraction for some cluster commands
+[[redis-cluster.cross-slot-command-routing]]
+== Cross-slot command execution and cluster-wide execution for selected commands
 
-Regular Redis Cluster commands are limited to single-slot keys, basically either single key commands or multi-key commands that share the same hash slot of their keys.
+Regular Redis Cluster commands are limited to single-slot keys operation – either single key commands or multi-key commands that share the same hash slot.
 
-The cross slot limitation can be mitigated by using the advanced cluster API for _some_ multi-key commands. Commands that operate on keys with different slots are decomposed into multiple commands. The single commands are fired in a fork/join fashion. The commands are issued concurrently to avoid synchronous chaining. Results are synchronized before the command is completed (from a user perspective).
+The cross slot limitation can be mitigated by using the advanced cluster API for _a set of selected_ multi-key commands. Commands that operate on keys with different slots are decomposed into multiple commands. The single commands are fired in a fork/join fashion. The commands are issued concurrently to avoid synchronous chaining. Results are synchronized before the command is completed.
 
 Following commands are supported for cross-slot command execution:
 
-* `DEL`: Delete the ``KEY``s from the affected cluster. Returns the number of keys that were removed
+* `DEL`: Delete the ``KEY``s. Returns the number of keys that were removed.
+* `EXISTS`: Count the number of ``KEY``s that exist across the master nodes being responsible for the particular key.
 * `MGET`: Get the values of all given ``KEY``s. Returns the values in the order of the keys.
 * `MSET`: Set multiple key/value pairs for all given ``KEY``s. Returns always `OK`.
+* `TOUCH`: Alters the last access time of all given ``KEY``s. Returns the number of keys that were touched.
+* `UNLINK`: Delete the ``KEY``s  and reclaiming memory in a different thread. Returns the number of keys that were removed.
+
+Following commands are executed on multiple cluster nodes operations:
+
 * `CLIENT SETNAME`: Set the client name on all known cluster node connections. Returns always `OK`.
+* `KEYS`: Return/Stream all keys that are stored on all masters.
+* `DBSIZE`: Return the number of keys that are stored on all masters.
 * `FLUSHALL`: Flush all data on the cluster masters. Returns always `OK`.
 * `FLUSHDB`: Flush all data on the cluster masters. Returns always `OK`.
-* `DBSIZE`: Return the number of keys that are stored on all masters.
-* `KEYS`: Return/Stream all keys that are stored on all masters.
 * `RANDOMKEY`: Return a random key from a random master.
+* `SCAN`: Scan the keyspace across the whole cluster according to `ReadFrom` settings.
 * `SCRIPT FLUSH`: Remove all the scripts from the script cache on all cluster nodes.
+* `SCRIPT LOAD`: Load the script into the Lua script cache on all nodes.
 * `SCRIPT KILL`: Kill the script currently in execution on all cluster nodes. This call does not fail even if no scripts are running.
 * `SHUTDOWN`: Synchronously save the dataset to disk and then shut down all nodes of the cluster.
 
