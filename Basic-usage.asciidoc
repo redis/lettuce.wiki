@@ -9,23 +9,26 @@ endif::[]
 ----
 RedisClient client = RedisClient.create("redis://localhost");          <1>
 
-RedisStringsConnection<String, String> connection = client.connect();  <2>
+StatefulRedisConnection<String, String> connection = client.connect(); <2>
 
-String value = connection.get("foo");                                  <3>
+RedisCommands<String, String> commands = client.sync();                <3>
+
+String value = commands.get("foo");                                    <4>
 
 ...
 
-connection.close();                                                    <4>
+connection.close();                                                    <5>
 
-client.shutdown();                                                     <5>
+client.shutdown();                                                     <6>
 ----
 <1> Create the `RedisClient` instance and provide a Redis URI pointing to
-localhost, Port 6379 (default port)
+localhost, Port 6379 (default port).
 <2> Open a Redis Standalone connection. The endpoint is used from the initialized `RedisClient`
-<3> Issue a `GET` command to get the key `foo`
-<4> Close the connection when you're done. This happens usually at the very end of your application. 
+<3> Obtain the command API for synchronous execution. Lettuce supports asynchronous and reactive execution models, too.
+<4> Issue a `GET` command to get the key `foo`.
+<5> Close the connection when you're done. This happens usually at the very end of your application. 
 Connections are designed to be long-lived.
-<5> Shut down the client instance to free threads and resources. This happens usually at the very end of your application.
+<6> Shut down the client instance to free threads and resources. This happens usually at the very end of your application.
 ====
 
 Each Redis command is implemented by one or more methods with names
@@ -97,7 +100,7 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .withPassword("authentication")
                                 .withDatabase(2)
                                 .build();
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = RedisClient.create(rediUri);
 
 // …
 
@@ -114,7 +117,7 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .withPassword("authentication")
                                 .withDatabase(2)
                                 .build();
-RedisClient client = new RedisClient(redisUri);
+RedisClient client = RedisClient.create(redisUri);
 
 // …
 
@@ -127,7 +130,7 @@ client.shutdown();
 [source,java]
 ----
 RedisURI redisUri = RedisURI.create("redis://authentication@localhost/2");
-RedisClient client = new RedisClient(rediUri);
+RedisClient client = RedisClient.create(rediUri);
 
 // …
 
