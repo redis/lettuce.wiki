@@ -11,6 +11,7 @@ Depending on the chosen consistency level:
 * *at-least-once execution*, i. e. guaranteed execution (with link:#exceptions-to-at-least-once[some exceptions])
 
 Always:
+
 * command ordering in the order of invocations
 
 [[command-execution-reliability.what-does-at-most-once-mean]]
