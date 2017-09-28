@@ -1,5 +1,5 @@
 ifdef::env-github[]
-:uds-link: link:Unix%sDomain%sSockets[Unix Domain Sockets]
+:uds-link: link:Unix%20Domain%20Sockets[Unix Domain Sockets]
 endif::[]
 
 Netty provides two platform-specific JNI transports:
