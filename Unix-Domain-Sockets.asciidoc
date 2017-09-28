@@ -1,5 +1,5 @@
 ifdef::env-github[]
-:native-transport-link: link:Native%20transports[Native transports]
+:native-transport-link: link:Native%20Transports[native transports]
 endif::[]
 
 Lettuce supports since version 3.2 Unix Domain Sockets for local Redis connections.
