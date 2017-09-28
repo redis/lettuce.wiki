@@ -23,12 +23,15 @@ _5.x branch_
 <dependency>
   <groupId>io.lettuce</groupId>
   <artifactId>lettuce-core</artifactId>
-  <version>5.0.0.RC1</version>
+  <version>5.0.0.RELEASE</version>
 </dependency>
 ----
 
 You can download the versions alternatively direct using following links:
 
+* http://search.maven.org/remotecontent?filepath=io/lettuce/lettuce-core/5.0.0.RELEASE/lettuce-5.0.0.RELEASE.jar[Version 5.0.0.RELEASE]
+* http://search.maven.org/remotecontent?filepath=io/lettuce/lettuce-core/5.0.0.RC2/lettuce-5.0.0.RC2.jar[Version 5.0.0.RC2]
+* http://search.maven.org/remotecontent?filepath=io/lettuce/lettuce-core/5.0.0.RC1/lettuce-5.0.0.RC1.jar[Version 5.0.0.RC1]
 * http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.4.0.Final/lettuce-4.4.0.Final.jar[Version 4.4.0.Final]
 * http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.3.3.Final/lettuce-4.3.3.Final.jar[Version 4.3.3.Final]
 * http://search.maven.org/remotecontent?filepath=biz/paluch/redis/lettuce/4.3.2.Final/lettuce-4.3.2.Final.jar[Version 4.3.2.Final]
