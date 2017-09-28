@@ -35,7 +35,7 @@ public interface KeyCommands extends Commands {
 
     String set(String key, String value);    <2>
 
-    String set(String key, String byte[]);   <3>
+    String set(String key, byte[] value);    <3>
 }
 ----
 <1> Retrieves a key by its name.
