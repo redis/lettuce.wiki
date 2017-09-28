@@ -27,8 +27,8 @@ _Notes_
 support that is used in lettuce. Required netty modules are
 `netty-common`, `netty-transport`, `netty-handler`.
 * Adding
-`netty-transport-native-epoll` enables Unix Domain Sockets on `linux-x86_64`
-* Adding `netty-transport-native-kqueue` enables Unix Domain Sockets on `osx-x86_64`.
+`netty-transport-native-epoll` enables link:Unix%20Domain%20Sockets[Unix Domain Sockets] on `linux-x86_64`
+* Adding `netty-transport-native-kqueue` enables link:Unix%20Domain%20Sockets[Unix Domain Sockets] on `osx-x86_64`.
 * rxjava is required for the internal `EventBus` and in 4.x version for
 the reactive API. So even if not using the reactive API it’s required.
 * Project Reactor is required for the internal `EventBus` and in 5.x
