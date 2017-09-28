@@ -22,7 +22,7 @@
 
 **Advanced usage**
 * [[Configuring Client resources]]
-* [[Client options]]
+* [[Client Options]]
 * [[Dynamic Command Interfaces|Redis-Command-Interfaces]]
 * [[SSL Connections|SSL-Connections]]
 * [[Native Transports|Native Transports]]
