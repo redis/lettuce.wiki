@@ -25,6 +25,7 @@
 * [[Client options]]
 * [[Dynamic Command Interfaces|Redis-Command-Interfaces]]
 * [[SSL Connections|SSL-Connections]]
+* [[Native Transports|Native Transports]]
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
 * [[Streaming API|Streaming-API]]
 * [[Events|Connection-Events]]
