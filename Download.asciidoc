@@ -5,6 +5,7 @@ Releases of lettuce are available in the Maven Central repository.
 
 *Stable*
 
+_4.x branch_
 [source,xml,subs="verbatim,quotes,attributes"]
 ----
 <dependency>
@@ -13,8 +14,6 @@ Releases of lettuce are available in the Maven Central repository.
   <version>{version}</version>
 </dependency>
 ----
-
-*Pre-release*
 
 _5.x branch_
 
