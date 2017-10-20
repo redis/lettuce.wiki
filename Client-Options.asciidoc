@@ -90,6 +90,14 @@ Configure SSL options regarding SSL providers (JDK/OpenSSL) and key store/trust 
 
 Options to configure low-level socket options for the connections kept to Redis servers.
 
+|Timeout Options
+|timeoutOptions
+|Do not timeout commands.
+
+3+|Since: 5.1
+
+Options to configure command timeouts applied to timeout commands after dispatching these (active connections, queued while disconnected, batch buffer). By default, use synchronization timeouts only on the synchronous API.
+
 |===
 
 [[clientoptions.cluster-specific-options]]
