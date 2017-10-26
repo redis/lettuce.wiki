@@ -15,6 +15,27 @@ _4.x branch_
 </dependency>
 ----
 
+_Snapshots_
+
+[source,xml,subs="verbatim,quotes,attributes"]
+----
+<dependency>
+  <groupId>biz.paluch.redis</groupId>
+  <artifactId>lettuce</artifactId>
+  <version>x.y.z-SNAPSHOT</version>
+</dependency>
+
+<repositories>
+  <repository>
+    <id>sonatype-nexus-snapshots</id>
+    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+  </repository>
+</repositories>
+----
+
 _5.x branch_
 
 [source,xml]
@@ -24,6 +45,27 @@ _5.x branch_
   <artifactId>lettuce-core</artifactId>
   <version>5.0.0.RELEASE</version>
 </dependency>
+----
+
+_Snapshots_
+
+[source,xml,subs="verbatim,quotes,attributes"]
+----
+<dependency>
+  <groupId>io.lettuce</groupId>
+  <artifactId>lettuce-core</artifactId>
+  <version>x.y.z.BUILD-SNAPSHOT</version>
+</dependency>
+
+<repositories>
+  <repository>
+    <id>sonatype-nexus-snapshots</id>
+    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+  </repository>
+</repositories>
 ----
 
 You can download the versions alternatively direct using following links:
