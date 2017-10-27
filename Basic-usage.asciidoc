@@ -11,7 +11,7 @@ RedisClient client = RedisClient.create("redis://localhost");          <1>
 
 StatefulRedisConnection<String, String> connection = client.connect(); <2>
 
-RedisCommands<String, String> commands = client.sync();                <3>
+RedisCommands<String, String> commands = connection.sync();            <3>
 
 String value = commands.get("foo");                                    <4>
 
