@@ -3,12 +3,12 @@ lot of information, please take your time and read these instructions carefully.
 
 If you run into any trouble, you may start with [getting started](https://github.com/lettuce-io/lettuce-core/wiki/Getting-Started).
 
-We provide [detailed changes for each lettuce release](https://github.com/lettuce-io/lettuce-core/releases).
+We provide [detailed changes for each Lettuce release](https://github.com/lettuce-io/lettuce-core/releases).
 
 Be sure to read the [CONTRIBUTING](https://github.com/lettuce-io/lettuce-core/blob/master/CONTRIBUTING.md)
-guidelines before reporting a new lettuce issue or open a pull request.
+guidelines before reporting a new Lettuce issue or open a pull request.
 
-If you have any questions about the lettuce usage or want to share some information with the
+If you have any questions about the Lettuce usage or want to share some information with the
 community, please go to one of the following places:
 
 * [Google group](http://groups.google.com/group/lettuce-redis-client-users)
@@ -16,7 +16,7 @@ community, please go to one of the following places:
 
 More resources:
 
-* [Javadoc](http://redis.paluch.biz/apidocs/index.html)
+* [Javadoc](https://lettuce.io/core/release/api/)
 * Build status: [Travis CI](https://travis-ci.org/lettuce-io/lettuce-core)
-* All versions: [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22biz.paluch.redis%22%20AND%20a%3A%22lettuce%22)
-* Snapshots: [Sonatype OSS Repository](https://oss.sonatype.org/#nexus-search;gav~biz.paluch.redis~lettuce~~~) 
+* All versions: [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22io.lettuce%22%20AND%20a%3A%22lettuce-core%22)
+* Snapshots: [Sonatype OSS Repository](https://oss.sonatype.org/#nexus-search;gav~io.lettuce~lettuce-core~~~) 
