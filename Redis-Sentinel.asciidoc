@@ -48,7 +48,7 @@ Map<String, String> map = connection.master("mymaster").get();
 [source,java]
 ----
 RedisURI redisUri = RedisURI.Builder.sentinel("sentinelhost1", "mymaster").withSentinel("sentinelhost2").build();
-RedisClient client = new RedisClient(redisUri);
+RedisClient client = RedisClient.create(redisUri);
 
 RedisConnection<String, String> connection = client.connect();
 ----
