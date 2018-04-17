@@ -3,7 +3,7 @@
 image::{img}/assets/lettuce-green-text@3x.png[align="center", height="150", float=right]
 
 
-Welcome to the lettuce wiki! You can find topics in the sidebar on the right.
+Welcome to the Lettuce wiki! You can find topics in the sidebar on the right.
 
 [[quick-navigation]]
 == Quick navigation
