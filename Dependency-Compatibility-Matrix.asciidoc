@@ -4,21 +4,23 @@ Dependency matrix for various lettuce versions:
 |=======================================================================
 | |netty |rxjava |Project Reactor |Google `guava` |LatencyUtils|Apache `commons-pool2`
 
-|lettuce 3.3 |`4.0.20 - 4.1` |not required |not required |`15.0 -` |-|`2.0 - 2.*`
+|Lettuce 3.3 |`4.0.20 - 4.1` |not required |not required |`15.0 -` |-|`2.0 - 2.*`
 
-|lettuce 3.4 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` |`2.0 - 2.*` _optional_
+|Lettuce 3.4 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` |`2.0 - 2.*` _optional_
 
-|lettuce 3.5 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+|Lettuce 3.5 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 
-|lettuce 4.1 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` |`2.0 - 2.*` _optional_
+|Lettuce 4.1 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` |`2.0 - 2.*` _optional_
 
-|lettuce 4.2 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+|Lettuce 4.2 |`4.0.20 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 
-|lettuce 4.3 |`4.0.35 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+|Lettuce 4.3 |`4.0.35 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 
-|lettuce 4.4 |`4.0.35 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+|Lettuce 4.4 |`4.0.35 - 4.1` |`1.0.8 - 1.*` |not required |`15.0 -`|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 
-|lettuce 5.0 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+|Lettuce 5.0 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+
+|Lettuce 5.1 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 |=======================================================================
 
 _Notes_
@@ -29,9 +31,9 @@ support that is used in lettuce. Required netty modules are
 * Adding
 `netty-transport-native-epoll` enables link:Unix%20Domain%20Sockets[Unix Domain Sockets] on `linux-x86_64`
 * Adding `netty-transport-native-kqueue` enables link:Unix%20Domain%20Sockets[Unix Domain Sockets] on `osx-x86_64`.
-* rxjava is required for the internal `EventBus` and in 4.x version for
+* RxJava is required for the internal `EventBus` and in 4.x version for
 the reactive API. So even if not using the reactive API it’s required.
 * Project Reactor is required for the internal `EventBus` and in 5.x
 version for the reactive API. So even if not using the reactive API it’s
 required.
-* Compatible with Java 9 as automatic class-path module. Requires netty 4.1.11.Final or newer.
+* Compatible with Java 9 as an automatic module. Requires netty 4.1.11.Final or newer.
