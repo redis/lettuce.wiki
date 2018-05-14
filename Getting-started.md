@@ -1,0 +1,1 @@
+Page moved to [[Getting Started (5.0)]].
