@@ -17,7 +17,7 @@ Welcome to the Lettuce wiki! You can find topics in the sidebar on the right.
 |image:{img}/assets/cloud-download_969696_64.png[link="https://lettuce.io/docs/",align="center"] 
 |image:{img}/assets/book_969696_64.png[link="Technical-Documentation",align="center"]
 
-|link:About-Lettuce[About lettuce]
+|link:About-Lettuce[About Lettuce]
 |link:Getting-started-(5.0)[Getting-started]
 |link:https://lettuce.io/docs/[Download]
 |link:Technical-Documentation[Technical Documentation]
