@@ -22,7 +22,7 @@ Welcome to the Lettuce wiki! You can find topics in the sidebar on the right.
 |link:https://lettuce.io/docs/[Download]
 |link:Technical-Documentation[Technical Documentation]
 
-|Introducing lettuce - why it's built and what it does 
+|Introducing Lettuce - why it's built and what it does 
 |How to contribute 
 |A step-by-step guide to use lettuce 
 |Detailed technical documentation on lettuce
