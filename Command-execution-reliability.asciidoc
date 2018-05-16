@@ -67,7 +67,7 @@ This means that:
 
 lettuce's _at-least-once_ execution is scoped to the lifecycle of a logical connection. Redis commands are not persisted to be executed after a JVM or client restart. All Redis command state is held in memory. A retry mechanism re-executes commands that are not successfully completed if a network failure occurs. In more casual terms, when Redis is available again, the retry mechanism fires all queued commands. Commands that are issued as long as the failure persists are buffered.
 
-_at-least-once_ execution ensures a higher consistency level than _at-least-once_ but comes with some caveats:
+_at-least-once_ execution ensures a higher consistency level than _at-most-once_ but comes with some caveats:
 
 * Commands can be executed more than once
 * Higher usage of resources since commands are buffered and sent again after reconnect
