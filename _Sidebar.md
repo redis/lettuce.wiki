@@ -12,7 +12,6 @@
 * [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
-* [[Migration from 3.x to 4.x]]
 
 **HA and Sharding**
 * [[Master/Slave|Master Slave]]
@@ -44,6 +43,7 @@
 * [[Redis Cluster (3.x)]]
 * [[Publish/Subscribe (3.x)|Pub-Sub-(3.x)]]
 * [[Codecs|Codecs-(3.x)]]
+* [[Migration from 3.x to 4.x]]
 
 **Internals**
 * [[Command execution reliability|Command-execution-reliability]]
