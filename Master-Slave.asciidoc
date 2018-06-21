@@ -38,6 +38,11 @@ Master-Slave topologies are either static or semi-static. Redis Standalone insta
 * Standalone Master/Slave: Performs a one-time topology lookup which remains static afterward
 * Redis Sentinel: Subscribes to all Sentinels and listens for Pub/Sub messages to trigger topology refreshing
 
+[[masterslave.transactions]]
+=== Transactions
+
+Since version 5.1, transactions and commands during a transaction are routed to the master node to ensure atomic transaction execution on a single node. Transactions can contain read- and write-operations so the driver cannot decide upfront which node can be used to run the actual transaction.
+
 [[masterslave.examples]]
 === Examples
 
