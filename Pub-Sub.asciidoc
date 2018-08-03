@@ -4,7 +4,7 @@ ifdef::env-github[]
 :reactive-link: link:Reactive-API-%284.0%29[reactive]
 endif::[]
 
-lettuce provides support for Publish/Subscribe on Redis Standalone and
+Lettuce provides support for Publish/Subscribe on Redis Standalone and
 Redis Cluster connections. The connection is notified on
 message/subscribed/unsubscribed events after subscribing to channels or
 patterns. {basic-synchronous-link}, {asynchronous-link} and {reactive-link} API's are provided to interact with Redis Publish/Subscribe features.
@@ -13,7 +13,7 @@ patterns. {basic-synchronous-link}, {asynchronous-link} and {reactive-link} API'
 === Subscribing
 
 A connection can notify multiple listeners that implement
-`RedisPubSubListener` (lettuce provides a `RedisPubSubAdapter` for
+`RedisPubSubListener` (Lettuce provides a `RedisPubSubAdapter` for
 convenience). All listener registrations are kept within the
 `StatefulRedisPubSubConnection`/`StatefulRedisClusterConnection`.
 
@@ -69,14 +69,43 @@ reactive.observeChannels().doOnNext(patternMessage -> {...}).subscribe()
 ----
 ====
 
+[[pubsub.cluster]]
+=== Redis Cluster
+
+Redis Cluster support Publish/Subscribe but requires some attention in general. User-space Pub/Sub messages (Calling `PUBLISH`) are broadcasted across the whole cluster regardless of subscriptions to particular channels/patterns. This behavior allows connecting to an arbitrary cluster node and registering a subscription. The client isn't required to connect to the node where messages were published.
+
+A cluster-aware Pub/Sub connection is provided by `RedisClusterClient.connectPubSub()` allowing to listen for cluster reconfiguration and reconnect if the topology changes.
+
 .Redis Cluster Publish/Subscribe
 ====
 [source,java]
 ----
-StatefulRedisClusterConnection<String, String> connection = clusterClient.connectPubSub()
+StatefulRedisClusterPubSubConnection<String, String> connection = clusterClient.connectPubSub()
 connection.addListener(new RedisPubSubListener<String, String>() { ... })
 
 RedisPubSubCommands<String, String> sync = connection.sync();
 sync.subscribe("channel");
 ----
 ====
+
+Redis Cluster also makes a distinction between user-space and key-space messages. Key-space notifications (Pub/Sub messages for key-activity) stay node-local and are not broadcasted across the Redis Cluster. A notification about, e.g. an expiring key, stays local to the node on which the key expired. 
+
+Clients that are interested in keyspace notifications must subscribe to the appropriate node (or nodes) to receive these notifications. You can either use `RedisClient.connectPubSub()` to establish Pub/Sub connections to the individual nodes or use ``RedisClusterClient``'s message propagation and NodeSelection API to get a managed set of connections. 
+
+.Redis Cluster Publish/Subscribe with node message propagation
+====
+[source,java]
+----
+StatefulRedisClusterPubSubConnection<String, String> connection = clusterClient.connectPubSub()
+connection.addListener(new RedisClusterPubSubListener<String, String>() { ... })
+connection..setNodeMessagePropagation(true);
+
+RedisPubSubCommands<String, String> sync = connection.sync();
+sync.masters().commands().subscribe("__keyspace@0__:*");
+----
+====
+
+There are two things to pay special attention to:
+
+. Replication: Keys replicated to slave nodes, especially considering expiry, generate keyspace events on all nodes holding the key. If a key expires and it is replicated, it will expire on the master and all replicas. Each Redis server will emit keyspace events. Subscribing to non-master nodes, therefore, will let your application see multiple events of the same type for the same key because of Redis distributed nature.
+. Topology Changes: Subscriptions are issued either by using the NodeSelection API or by calling `subscribe(…)` on the individual cluster node connections. Subscription registrations are not propagated to new nodes that are added on a topology change.
