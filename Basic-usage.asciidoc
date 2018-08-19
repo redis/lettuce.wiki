@@ -100,7 +100,7 @@ RedisURI redisUri = RedisURI.Builder.redis("localhost")
                                 .withPassword("authentication")
                                 .withDatabase(2)
                                 .build();
-RedisClient client = RedisClient.create(rediUri);
+RedisClient client = RedisClient.create(redisUri);
 
 // …
 
