@@ -130,7 +130,7 @@ client.shutdown();
 [source,java]
 ----
 RedisURI redisUri = RedisURI.create("redis://authentication@localhost/2");
-RedisClient client = RedisClient.create(rediUri);
+RedisClient client = RedisClient.create(redisUri);
 
 // …
 
