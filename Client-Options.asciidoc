@@ -173,7 +173,9 @@ Set the threshold for the `PERSISTENT_RECONNECTS` refresh trigger. Topology upda
 
 3+|Since: 4.2
 
-Discover cluster nodes from topology and use the discovered nodes as the source for the cluster topology. Using dynamic refresh will query all discovered nodes for the cluster topology and calculate the number of clients for each node. If set to `false`, only the initial seed nodes will be used as sources for topology discovery and the number of clients will be obtained only for the initial seed nodes. This can be useful when using Redis Cluster with many nodes.
+Discover cluster nodes from the topology and use only the discovered nodes as the source for the cluster topology. Using dynamic refresh will query all discovered nodes for the cluster topology details. If set to `false`, only the initial seed nodes will be used as sources for topology discovery and the number of clients will be obtained only for the initial seed nodes. This can be useful when using Redis Cluster with many nodes.
+
+Note that enabling dynamic topology refresh sources uses node addresses reported by Redis `CLUSTER NODES` output which typically contains IP addresses.
 
 |Close stale connections
 |closeStaleConnections
