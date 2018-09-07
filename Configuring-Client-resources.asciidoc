@@ -1,5 +1,5 @@
 ifdef::env-github[]
-:reactive-api-link: link:Reactive API (5.0)[Reactive API]
+:reactive-api-link: link:Reactive%20API%20(5.0)[Reactive API]
 endif::[]
 
 Client resources are configuration settings for the client related to performance, concurrency, and events. A vast part of Client resources consists of thread pools (``EventLoopGroup``s and a `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
