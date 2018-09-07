@@ -3,7 +3,7 @@
 * [[Who uses lettuce]]
 
 **Getting started**
-* [[Getting started|Getting started]]
+* [[Getting started|Getting started (5.0)]]
 * [[Redis URI and connection details]]
 * [[Basic usage]]
 * [[Asynchronous API|Asynchronous-API]]
