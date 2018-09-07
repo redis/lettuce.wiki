@@ -1,7 +1,5 @@
 Client resources are configuration settings for the client related to performance, concurrency, and events. A vast part of Client resources consists of thread pools (``EventLoopGroup``s and a `EventExecutorGroup`) which build the infrastructure for the connection workers. In general, it is a good idea to reuse instances of `ClientResources` across multiple clients.
 
-Client resources are available since 3.4 and 4.1.
-
 Client resources are stateful and need to be shut down if they are supplied from outside the client.
 
 [[clientresources.creating-client-resources]]
@@ -123,13 +121,13 @@ Values for the advanced options are listed in the table below and should not be 
 |eventBus
 |DefaultEventBus
 
-3+|The event bus system is used to transport events from the client to subscribers. Events are about connection state changes, metrics, and more. Events are published using a RxJava subject and the default implementation drops events on backpressure. Learn more about the link:Reactive API (4.0)[Reactive API]. You can also publish  your own events. If you wish to do so, make sure that your events implement the `Event` marker interface.
+3+|The event bus system is used to transport events from the client to subscribers. Events are about connection state changes, metrics, and more. Events are published using a RxJava subject and the default implementation drops events on backpressure. Learn more about the link:Reactive API (5.0)[Reactive API]. You can also publish your own events. If you wish to do so, make sure that your events implement the `Event` marker interface.
 
 |*Command latency collector options*
 |commandLatencyCollectorOptions
 |DefaultCommandLatencyCollectorOptions
 
-3+|The client can collect latency metrics during while dispatching commands. The options allow to configure the percentiles, level of metrics (per connection or server) and whether the metrics are cumulative or reset after obtaining these. Command latency collection is enabled by default and can be disabled by setting `commandLatencyPublisherOptions(…)` to `DefaultEventPublisherOptions.disabled()`. Latency collector requires `LatencyUtils` to be on your class path.
+3+|The client can collect latency metrics during while dispatching commands. The options allow configuring the percentiles, level of metrics (per connection or server) and whether the metrics are cumulative or reset after obtaining these. Command latency collection is enabled by default and can be disabled by setting `commandLatencyPublisherOptions(…)` to `DefaultEventPublisherOptions.disabled()`. Latency collector requires `LatencyUtils` to be on your class path.
 
 |*Command latency collector*
 |commandLatencyCollector
