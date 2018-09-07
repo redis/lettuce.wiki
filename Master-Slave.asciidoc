@@ -21,7 +21,7 @@ Running a Standalone Master/Slave setup required one seed address to establish a
 [[masterslave.static-masterslave-with-predefined-node-addresses]]
 == Static Master/Slave with predefined node addresses
 
-In some cases, topology discovery shouldn't be enabled, or the discovered Redis addresses are not suited for connections. AWS ElastiCache falls into this category. lettuce allows to specify one or more Redis addresses as `List` and predefine the node topology. Master/Slave URIs will be treated in this case as static topology, and no additional hosts are discovered in such case. Redis Standalone Master/Slave will discover the roles of the supplied `RedisURI`s and issue commands to the appropriate node.
+In some cases, topology discovery shouldn't be enabled, or the discovered Redis addresses are not suited for connections. AWS ElastiCache falls into this category. lettuce allows to specify one or more Redis addresses as `List` and predefine the node topology. Master/Slave URIs will be treated in this case as static topology, and no additional hosts are discovered in such case. Redis Standalone Master/Slave will discover the roles of the supplied ``RedisURI``s and issue commands to the appropriate node.
 
 [[masterslave.topology-discovery]]
 == Topology discovery
