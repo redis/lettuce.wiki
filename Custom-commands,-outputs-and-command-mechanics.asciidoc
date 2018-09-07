@@ -3,7 +3,7 @@ ifdef::env-github[]
 :reactive-api-link: link:Reactive%20API%20(4.0)[Reactive API]
 endif::[]
 
-Lettuce covers nearly all Redis commands. Redis development is an ongoing process and the Redis Module system is intended to introduce new commands which are not part of the Redis Core. This requirement introduces the need to invoke custom commands or use custom outputs. Custom commands can be dispatched on the one hand using Lua and the `eval()` command, on the other side lettuce 4.x allows you to trigger own commands. That API is used by lettuce itself to dispatch commands and requires some knowledge of how commands are constructed and dispatched within lettuce.
+Lettuce covers nearly all Redis commands. Redis development is an ongoing process and the Redis Module system is intended to introduce new commands which are not part of the Redis Core. This requirement introduces the need to invoke custom commands or use custom outputs. Custom commands can be dispatched on the one hand using Lua and the `eval()` command, on the other side Lettuce 4.x allows you to trigger own commands. That API is used by Lettuce itself to dispatch commands and requires some knowledge of how commands are constructed and dispatched within Lettuce.
 
 Lettuce provides two levels of command dispatching:
 
@@ -65,14 +65,14 @@ connection.dispatch(async);
 ----
 
 [[custom-commands.mechanics-of-lettuce-commands]]
-== Mechanics of lettuce commands
+== Mechanics of Lettuce commands
 
 Lettuce uses the command pattern to implement to execute commands. Every time a command is invoked, lettuce creates a command object (`Command` or types implementing `RedisCommand`). Commands can carry arguments (`CommandArgs`) and an output (subclasses of `CommandOutput`). Both are optional. The two mandatory properties are the command type (see `CommandType` or a type implementing `ProtocolKeyword`) and a `RedisCodec`. If you dispatch commands by yourself, do not reuse command instances to dispatch commands more than once. Commands that were executed once have the completed flag set and cannot be reused.
 
 [[custom-commands.arguments]]
 === Arguments
 
-`CommandArgs` is a container command arguments that follow the command keyword (`CommandType`). A `PING` or `QUIT` command do not require commands whereas the `GET` or `SET` commands require arguments in the form of keys and values.
+`CommandArgs` is a container for command arguments that follow the command keyword (`CommandType`). A `PING` or `QUIT` command do not require commands whereas the `GET` or `SET` commands require arguments in the form of keys and values.
 
 *The `PING` command*
 
@@ -163,7 +163,7 @@ You are free to implement your command type or use one of the provided commands:
 * Command (default implementation)
 * AsyncCommand (the `CompleteableFuture` wrapper for `RedisCommand`)
 * CommandWrapper (generic wrapper)
-* TransactionalCommand (wraps `RedisCommand`s when `MULTI` is active)
+* TransactionalCommand (wraps ``RedisCommand``s when `MULTI` is active)
 
 [[custom-commands.fire-forget]]
 === Fire & Forget
@@ -206,7 +206,7 @@ The synchronous API of lettuce uses future synchronization to provide a synchron
 [[custom-commands.reactive]]
 === Reactive
 
-Reactive commands are dispatched at the moment of subscription (see {reactive-api-link} for more details on reactive APIs). In the context of lettuce this means, you need to start before calling the `dispatch()` method. The reactive API uses internally an `ObservableCommand`, but that is internal stuff. If you want to dispatch commands the ractive way, you'll need to wrap commands (or better: command supplier to be able to retry commands) with the `ReactiveCommandDispatcher`. The dispatcher implements the `OnSubscribe` API to create an `Observable<T>`, handles command dispatching at the time of subscription and can dissolve collection types to particular elements. An instance of `ReactiveCommandDispatcher` allows to create multiple ``Observable``s as long as you use a `Supplier<RedisCommand>`. Commands that were executed once have the completed flag set and cannot be reused.
+Reactive commands are dispatched at the moment of subscription (see {reactive-api-link} for more details on reactive APIs). In the context of Lettuce this means, you need to start before calling the `dispatch()` method. The reactive API uses internally an `ObservableCommand`, but that is internal stuff. If you want to dispatch commands the reactive way, you'll need to wrap commands (or better: command supplier to be able to retry commands) with the `ReactiveCommandDispatcher`. The dispatcher implements the `OnSubscribe` API to create an `Observable<T>`, handles command dispatching at the time of subscription and can dissolve collection types to particular elements. An instance of `ReactiveCommandDispatcher` allows creating multiple ``Observable``s as long as you use a `Supplier<RedisCommand>`. Commands that were executed once have the completed flag set and cannot be reused.
 
 [source,java]
 ----
