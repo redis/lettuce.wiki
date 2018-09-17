@@ -19,7 +19,7 @@ lettuce supports Redis Cluster with:
 * Publish/Subscribe
 
 Connecting to a Redis Cluster requires one or more initial seed nodes. The full cluster topology view (partitions) is obtained on the first connection so you're not required to specify all cluster nodes. Specifying multiple seed nodes helps to improve resiliency as lettuce is able to connect the cluster even if a seed node is not available.
-Lettuce holds multiple connections, which are opened on demand. You are free to operate on these connections. 
+Lettuce holds multiple connections, which are opened on demand. You are free to operate on these connections.
 
 Connections can be bound to specific hosts or nodeIds. Connections bound to a nodeId will always stick to the nodeId, even if the nodeId is handled by a different host. Requests to unknown nodeId's or host/ports that are not part of the cluster are rejected. Do not close the connections. Otherwise, unpredictable behavior will occur.
 Keep also in mind that the node connections are used by the cluster connection itself to perform cluster operations: If you block one connection all other users of the cluster connection might be affected.
@@ -70,16 +70,16 @@ Cross-slot command execution is available on the following APIs:
 [[redis-cluster.execution-of-commands-on-one-or-multiple-cluster-nodes]]
 == Execution of commands on one or multiple cluster nodes
 
-Sometimes commands have to be executed on multiple cluster nodes. The advanced cluster API allows to select a set of nodes (e.g. all masters, all slaves) and trigger a command on this set.
+Sometimes commands have to be executed on multiple cluster nodes. The advanced cluster API allows to select a set of nodes (e.g. all masters, all replicas) and trigger a command on this set.
 
-.Using `NodeSelection` API to read all keys from all slaves
+.Using `NodeSelection` API to read all keys from all replicas
 ====
 [source,java]
 ----
 RedisAdvancedClusterAsyncCommands<String, String> async = clusterClient.connect().async();
-AsyncNodeSelection<String, String> slaves = connection.slaves();
+AsyncNodeSelection<String, String> replicas = connection.slaves();
 
-AsyncExecutions<List<String>> executions = slaves.commands().keys("*");
+AsyncExecutions<List<String>> executions = replicas.commands().keys("*");
 executions.forEach(result -> result.thenAccept(keys -> System.out.println(keys)));
 ----
 ====

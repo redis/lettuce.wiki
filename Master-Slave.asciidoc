@@ -1,8 +1,9 @@
 ifdef::env-github[]
 :redis-sentinel-link: link:Redis-Sentinel[Redis Sentinel]
+:master-replica-link: link:Master-Replica[Master-Replica]
 endif::[]
 
-Redis can increase availability and read throughput by using replication. lettuce provides dedicated Master/Slave support since 4.2 for topologies and ReadFrom-Settings.
+NOTE: Master/Slave will be renamed with Lettuce 5.2 to {master-replica-link}.
 
 Redis Master/Slave can be run standalone or together with Redis Sentinel, which provides automated failover and master promotion. Failover and master promotion is supported in lettuce already since version 3.1 for master connections.
 

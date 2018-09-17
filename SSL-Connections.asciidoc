@@ -64,7 +64,7 @@ RedisClusterClient client = RedisClusterClient.create(redisUri);
 [[ssl.limitations]]
 == Limitations
 
-lettuce supports SSL only on Redis Standalone and Redis Cluster connections. Master resolution using Redis Sentinel or Redis Master/Slave are not supported since both strategies provide Redis addresses to the native port. Redis Sentinel and Redis Master/Slave cannot provide the SSL ports.
+lettuce supports SSL only on Redis Standalone and Redis Cluster connections. Master resolution using Redis Sentinel or Redis Master/Replica are not supported since both strategies provide Redis addresses to the native port. Redis Sentinel and Redis Master/Replica cannot provide the SSL ports.
 
 [[ssl.connection-procedure-and-reconnect]]
 == Connection Procedure and Reconnect

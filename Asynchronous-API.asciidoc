@@ -499,18 +499,18 @@ A couple of `...Either()` methods are available on a
 https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.html[Java
 8 API docs] for the full reference. The either-or pattern consumes the
 value from the first future that is completed. A good example might be
-two services returning the same data, for instance, a Master-Slave
+two services returning the same data, for instance, a Master-Replica
 scenario, but you want to return the data as fast as possible:
 
-.Read from Master and Slave and continue with the first response
+.Read from Master and Replica and continue with the first response
 ====
 [source,java]
 ----
 RedisStringAsyncCommands<String, String> master = masterClient.connect().async();
-RedisStringAsyncCommands<String, String> slave = slaveClient.connect().async();
+RedisStringAsyncCommands<String, String> replica = replicaClient.connect().async();
 
 RedisFuture<String> future = master.get("key");
-future.acceptEither(slave.get("key"), new Consumer<String>() {
+future.acceptEither(replica.get("key"), new Consumer<String>() {
     @Override
     public void accept(String value) {
       System.out.println("Got value: " + value);

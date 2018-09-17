@@ -88,7 +88,7 @@ Do you want to see working examples?
 * https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/ConnectToRedisUsingRedisSentinel.java[Redis Sentinel]
 * https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/ConnectToRedisCluster.java[Redis Cluster]
 * https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/ConnectToElastiCacheMaster.java[Connecting to a ElastiCache Master]
-* https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/ConnectToMasterSlaveUsingElastiCacheCluster.java[Connecting to ElastiCache with Master/Slave]
+* https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/ConnectToMasterReplicaUsingElastiCacheCluster.java[Connecting to ElastiCache with Master/Replica]
 * https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/ConnectToRedisClusterSSL.java[Connecting to Azure Redis Cluster]
 * https://github.com/lettuce-io/lettuce-core/blob/{version}/src/test/java/io/lettuce/examples/SpringExample.java[Lettuce
 with Spring]

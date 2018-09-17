@@ -14,7 +14,7 @@
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
 
 **HA and Sharding**
-* [[Master/Slave|Master Slave]]
+* [[Master/Replica|Master Replica]]
 * [[Redis Sentinel|Redis Sentinel]]
 * [[Redis Cluster|Redis Cluster]]
 * [[ReadFrom Settings]]

@@ -43,7 +43,7 @@ If using Maven, add the following dependency to your `pom.xml`:
 [[connection-pooling.blocking.connection-pool-support]]
 === Connection pool support
 
-Lettuce provides generic connection pool support. It requires a connection `Supplier` that is used to create connections of any supported type (Redis Standalone, Pub/Sub, Sentinel, Master/Slave, Redis Cluster). `ConnectionPoolSupport` will create a `GenericObjectPool` or `SoftReferenceObjectPool`, depending on your needs. The pool can allocate either wrapped or direct connections.
+Lettuce provides generic connection pool support. It requires a connection `Supplier` that is used to create connections of any supported type (Redis Standalone, Pub/Sub, Sentinel, Master/Replica, Redis Cluster). `ConnectionPoolSupport` will create a `GenericObjectPool` or `SoftReferenceObjectPool`, depending on your needs. The pool can allocate either wrapped or direct connections.
 
 * Wrapped instances will return the connection back to the pool when called `StatefulConnection.close()`.
 * Regular connections need to be returned to the pool with `GenericObjectPool.returnObject(…)`.
@@ -103,7 +103,7 @@ Lettuce comes with an asynchronous, non-blocking pool implementation to be used 
 [[connection-pooling.asynchronous.connection-pool-support]]
 === Asynchronous Connection pool support
 
-Lettuce provides asynchronous connection pool support. It requires a connection `Supplier` that is used to asynchronously connect to any supported type (Redis Standalone, Pub/Sub, Sentinel, Master/Slave, Redis Cluster). `AsyncConnectionPoolSupport` will create a `BoundedAsyncPool`. The pool can allocate either wrapped or direct connections.
+Lettuce provides asynchronous connection pool support. It requires a connection `Supplier` that is used to asynchronously connect to any supported type (Redis Standalone, Pub/Sub, Sentinel, Master/Replica, Redis Cluster). `AsyncConnectionPoolSupport` will create a `BoundedAsyncPool`. The pool can allocate either wrapped or direct connections.
 
 * Wrapped instances will return the connection back to the pool when called `StatefulConnection.closeAsync()`.
 * Regular connections need to be returned to the pool with `AsyncPool.release(…)`.

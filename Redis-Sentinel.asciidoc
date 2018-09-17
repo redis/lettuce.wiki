@@ -1,12 +1,12 @@
 ifdef::env-github[]
-:master-slave-api-link: link:Master-Slave[Master-Slave API]
+:master-replica-api-link: link:Master-Replica[Master-Replica API]
 endif::[]
 
 When using lettuce, you can interact with Redis Sentinel and Redis Sentinel-managed nodes in multiple ways:
 
 1.  link:#direct-connection-redis-sentinel-nodes[Direct connection to Redis Sentinel], for issuing Redis Sentinel commands
 2.  Using Redis Sentinel to <<sentinel.redis-discovery-using-redis-sentinel,connect to a master>>
-3.  Using Redis Sentinel to connect to masters and slaves through the {master-slave-api-link}.
+3.  Using Redis Sentinel to connect to masters and replicas through the {master-replica-api-link}.
 
 In both cases, you need to supply a `RedisURI` since the Redis Sentinel integration supports multiple Sentinel hosts to provide high availability.
 
@@ -15,15 +15,15 @@ Please note: Redis Sentinel (lettuce 3.x) integration provides only asynchronous
 [[direct-connection-redis-sentinel-nodes]]
 == Direct connection Redis Sentinel nodes
 
-Lettuce exposes an API to interact with Redis Sentinel nodes directly. This is useful for performing administrative tasks using lettuce. You can monitor new masters, query master addresses, slaves and much more. A connection to a Redis Sentinel node is established by `RedisClient.connectSentinel()`. Use a link:Pub-Sub-(4.0)[Publish/Subscribe connection] to subscribe to Sentinel events.
+Lettuce exposes an API to interact with Redis Sentinel nodes directly. This is useful for performing administrative tasks using lettuce. You can monitor new masters, query master addresses, replicas and much more. A connection to a Redis Sentinel node is established by `RedisClient.connectSentinel()`. Use a link:Pub-Sub-(4.0)[Publish/Subscribe connection] to subscribe to Sentinel events.
 
 [[sentinel.redis-discovery-using-redis-sentinel]]
 == Redis discovery using Redis Sentinel
 
-One or more Redis Sentinels can monitor Redis instances . These Redis instances are usually operated together with a slave of the Redis instance. Once the master goes down, the slave is promoted to a master. Once a master instance is not reachable anymore, the failover process is started by the Redis Sentinels. Usually, the client connection is terminated. The disconnect can result in any of the following options:
+One or more Redis Sentinels can monitor Redis instances . These Redis instances are usually operated together with a replica of the Redis instance. Once the master goes down, the replica is promoted to a master. Once a master instance is not reachable anymore, the failover process is started by the Redis Sentinels. Usually, the client connection is terminated. The disconnect can result in any of the following options:
 
 1.  The master comes back: The connection is restored to the Redis instance
-2.  A slave is promoted to a master: lettuce performs an address lookup using the `masterId`. As soon as the Redis Sentinel provides an address the connection is restored to the new Redis instance
+2.  A replica is promoted to a master: lettuce performs an address lookup using the `masterId`. As soon as the Redis Sentinel provides an address the connection is restored to the new Redis instance
 
 Read more at http://redis.io/topics/sentinel
 
