@@ -6,7 +6,7 @@ Redis can increase availability and read throughput by using replication. Lettuc
 
 Redis Master/Replica can be run standalone or together with Redis Sentinel, which provides automated failover and master promotion. Failover and master promotion is supported in Lettuce already since version 3.1 for master connections.
 
-Connections can be obtained from the `MasterReplica` connection provider by supplying the client, Codec, and one or multiple RedisURIs.
+Connections can be obtained from the `MasterSlave` connection provider by supplying the client, Codec, and one or multiple RedisURIs.
 
 [[masterreplica.redis-sentinel]]
 == Redis Sentinel
@@ -26,10 +26,10 @@ In some cases, topology discovery shouldn't be enabled, or the discovered Redis 
 [[masterreplica.topology-discovery]]
 == Topology discovery
 
-Master-Replica topologies are either static or semi-static. Redis Standalone instances with attached replicas provide no failover/HA mechanism. Redis Sentinel managed instances are controlled by Redis Sentinel and allow failover (which include master promotion). The `MasterReplica` API supports both mechanisms. The topology is provided by a `TopologyProvider`:
+Master-Replica topologies are either static or semi-static. Redis Standalone instances with attached replicas provide no failover/HA mechanism. Redis Sentinel managed instances are controlled by Redis Sentinel and allow failover (which include master promotion). The `MasterSlave` API supports both mechanisms. The topology is provided by a `TopologyProvider`:
 
-* `MasterReplicaTopologyProvider`: Dynamic topology lookup using the `INFO REPLICATION` output. Replicas are listed as replicaN=... entries. The initial connection can either point to a master or a replica, and the topology provider will discover nodes. The connection needs to be re-established outside of Lettuce in a case of a Master/Replica failover or topology changes.
-* `StaticMasterReplicaTopologyProvider`: Topology is defined by the list of URIs and the ROLE output. MasterReplica uses only the supplied nodes and won't discover additional nodes in the setup. The connection needs to be re-established outside of Lettuce in case of a Master/Replica failover or topology changes.
+* `MasterSlaveTopologyProvider`: Dynamic topology lookup using the `INFO REPLICATION` output. Replicas are listed as replicaN=... entries. The initial connection can either point to a master or a replica, and the topology provider will discover nodes. The connection needs to be re-established outside of Lettuce in a case of a Master/Replica failover or topology changes.
+* `StaticMasterSlaveTopologyProvider`: Topology is defined by the list of URIs and the ROLE output. MasterSlave uses only the supplied nodes and won't discover additional nodes in the setup. The connection needs to be re-established outside of Lettuce in case of a Master/Replica failover or topology changes.
 * `SentinelTopologyProvider`: Dynamic topology lookup using the Redis Sentinel API. In particular, `SENTINEL MASTER` and `SENTINEL REPLICAS` output. Master/Replica failover is handled by Lettuce.
 
 [[masterreplica.topology-updates]]
@@ -52,7 +52,7 @@ Since version 5.1, transactions and commands during a transaction are routed to 
 ----
 RedisClient redisClient = RedisClient.create();
 
-StatefulRedisMasterReplicaConnection<String, String> connection = MasterReplica.connect(redisClient, new Utf8StringCodec(),
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(redisClient, new Utf8StringCodec(),
         RedisURI.create("redis://localhost"));
 connection.setReadFrom(ReadFrom.MASTER_PREFERRED);
 
@@ -69,7 +69,7 @@ redisClient.shutdown();
 ----
 RedisClient redisClient = RedisClient.create();
 
-StatefulRedisMasterReplicaConnection<String, String> connection = MasterReplica.connect(redisClient, new Utf8StringCodec(),
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(redisClient, new Utf8StringCodec(),
         RedisURI.create("redis-sentinel://localhost:26379,localhost:26380/0#mymaster"));
 connection.setReadFrom(ReadFrom.MASTER_PREFERRED);
 
@@ -90,7 +90,7 @@ List<RedisURI> nodes = Arrays.asList(RedisURI.create("redis://host1"),
         RedisURI.create("redis://host2"),
         RedisURI.create("redis://host3"));
 
-StatefulRedisMasterReplicaConnection<String, String> connection = MasterReplica
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave
         .connect(redisClient, new Utf8StringCodec(), nodes);
 connection.setReadFrom(ReadFrom.MASTER_PREFERRED);
 
