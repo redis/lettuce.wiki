@@ -2,7 +2,7 @@ ifndef::version[]
 :version: 5.1.0.RELEASE
 endif::[]
 
-You can get started with lettuce in various ways.
+You can get started with Lettuce in various ways.
 
 [[getting-started.get-it]]
 == 1. Get it
