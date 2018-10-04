@@ -5,7 +5,7 @@ If you run into any trouble, you may start with [getting started](https://github
 
 We provide [detailed changes for each Lettuce release](https://github.com/lettuce-io/lettuce-core/releases).
 
-Be sure to read the [CONTRIBUTING](https://github.com/lettuce-io/lettuce-core/blob/master/CONTRIBUTING.md)
+Be sure to read the [CONTRIBUTING](https://github.com/lettuce-io/lettuce-core/blob/master/.github/CONTRIBUTING.md)
 guidelines before reporting a new Lettuce issue or open a pull request.
 
 If you have any questions about the Lettuce usage or want to share some information with the
