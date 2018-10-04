@@ -258,9 +258,9 @@ Built-in parameter types:
 * `String` - encoded to bytes using `ASCII`.
 * `byte[]`
 * `double`/`Double`
-* `ProtocolKeyword` - using its byte-representation. `ProtocolKeyword` is useful to declare/reuse commonly used Redis keywords, see `com.lambdaworks.redis.protocol.CommandType` and `com.lambdaworks.redis.protocol.CommandKeyword`.
+* `ProtocolKeyword` - using its byte-representation. `ProtocolKeyword` is useful to declare/reuse commonly used Redis keywords, see `io.lettuce.core.protocol.CommandType` and `io.lettuce.core.protocol.CommandKeyword`.
 * `Map` - key and value encoding of key-value pairs using `RedisCodec`.
-* types implementing `com.lambdaworks.redis.CompositeParameter` - Lettuce comes with a set of command argument types such as `BitFieldArgs`, `SetArgs`, `SortArgs`, … that can be used as parameter. Providing `CompositeParameter` will ontribute multiple command arguments by invoking the `CompositeParameter.build(CommandArgs)` method.
+* types implementing `io.lettuce.core.CompositeParameter` - Lettuce comes with a set of command argument types such as `BitFieldArgs`, `SetArgs`, `SortArgs`, … that can be used as parameter. Providing `CompositeParameter` will ontribute multiple command arguments by invoking the `CompositeParameter.build(CommandArgs)` method.
 * `Value`, `KeyValue`, and `ScoredValue` that are encoded to their value, key and value and score and value representation using `RedisCodec`.
 * `GeoCoordinates` - contribute longitude and latitude command arguments
 * `Limit` - used together with `ZRANGEBYLEX`/`ZRANGEBYSCORE` commands. Will add `LIMIT (offset) (count)` segments to the command.
@@ -273,7 +273,7 @@ Command methods accept other, special parameter types such as `Timeout` or `Flus
 
 Redis command interfaces use ``RedisCodec``s for key/value encoding and decoding. Each command method performs `RedisCodec` resolution so each command method can use a different `RedisCodec`. Codec resolution is based on key and value types declared in the command method signature. Key and value parameters can be annotated with `@Key`/`@Value` annotations to hint codec resolution to the appropriate types. Codec resolution checks all annotated parameters for compatibility. If types are assignable to codec types, the codec is selected for a particular command method.
 
-Codec resolution without annotation is based on compatible type majority. A command method resolves to the codec accepting the most compatible types. See also <<commandinterfaces.parameters.keyvalue>> for details on key/value encoding. Depending on provided codecs and the command method signature it's possible that no codec can be resolved. You need to provide either a compatible `RedisCodec` or adjust parameter types in the method signature to provide a compatible method signature. `RedisCommandFactory` uses `StringCodec` (UTF-8) and `ByteArrayCodec` by default.
+Codec resolution without annotation is based on a compatible type majority. A command method resolves to the codec accepting the most compatible types. See also <<commandinterfaces.parameters.keyvalue>> for details on key/value encoding. Depending on provided codecs and the command method signature it's possible that no codec can be resolved. You need to provide either a compatible `RedisCodec` or adjust parameter types in the method signature to provide a compatible method signature. `RedisCommandFactory` uses `StringCodec` (UTF-8) and `ByteArrayCodec` by default.
 
 .Initialize `RedisCommandFactory` with multiple ``RedisCodec``s
 ====
