@@ -1,6 +1,6 @@
-The ReadFrom setting describes how lettuce routes read operations to replica nodes.
+The ReadFrom setting describes how Lettuce routes read operations to replica nodes.
 
-By default, lettuce routes its read operations in multi-node connections to the master node. Reading from the master returns the most recent version of the data because write operations are issued to the single master node. Reading from masters guarantees strong consistency.
+By default, Lettuce routes its read operations in multi-node connections to the master node. Reading from the master returns the most recent version of the data because write operations are issued to the single master node. Reading from masters guarantees strong consistency.
 
 You can reduce latency or improve read throughput by distributing reads to replica members for applications that do not require fully up-to-date data.
 
@@ -136,4 +136,4 @@ All `ReadFrom` settings except `MASTER` may return stale data because replicas r
 
 TIP: The latency of the nodes is determined upon cluster topology refresh. If the topology view is never refreshed, values from the initial cluster nodes read are used.
 
-Custom read settings can be implemented by extending the `com.lambdaworks.redis.ReadFrom` class.
+Custom read settings can be implemented by extending the `io.lettuce.core.ReadFrom` class.
