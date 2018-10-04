@@ -48,7 +48,7 @@ Use `RedisClientFactoryBean` to create a managed instance of `RedisClient` using
 
 [source,xml]
 ----
-<bean id="redisClient" class="com.lambdaworks.redis.support.RedisClientFactoryBean">
+<bean id="redisClient" class="io.lettuce.core.support.RedisClientFactoryBean">
     <property name="password" value="mypassword"/>
     <!-- Redis URI Format: redis://host[:port]/database -->
     <!-- Redis URI: Specify Database as Path -->
@@ -102,7 +102,7 @@ Use `RedisClusterClientFactoryBean` to create a managed instance of `RedisCluste
 
 [source,xml]
 ----
-<bean id="redisClient" class="com.lambdaworks.redis.support.RedisClusterClientFactoryBean">
+<bean id="redisClient" class="io.lettuce.core.support.RedisClusterClientFactoryBean">
     <property name="password" value="mypassword"/>
     <!-- Redis URI Format: redis://host[:port]/database -->
     <!-- Redis URI: Specify Database as Path -->
