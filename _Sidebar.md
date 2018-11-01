@@ -30,7 +30,7 @@
 * [[Events|Connection-Events]]
 * [[Stateful Connections|Stateful-Connections]]
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
-* [[Connection Pooling]]
+* [[Connection Pooling|Connection-Pooling-5.1]]
 * [[Custom commands|Custom-commands,-outputs-and-command-mechanics]]
 
 **Integration and Extension**
