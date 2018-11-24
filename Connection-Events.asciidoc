@@ -62,12 +62,7 @@ The simple-most approach to subscribing to the client events is obtaining the ev
 RedisClient client = RedisClient.create()
 EventBus eventBus = client.getresources().eventBus();
 
-eventBus.get().subscribe(new Action1<Event>() {
-    @Override
-    public void call(Event event) {
-        System.out.println(event);
-    }
-});
+eventBus.get().subscribe(e -> System.out.println(event));
 
 ...
 client.shutdown();
@@ -86,11 +81,12 @@ When working with events, multiple events occur. These can be used to monitor co
 2.  Connection activated: The logical connection is activated and can be used to dispatch Redis commands (SSL handshake complete, PING before activating response received). Event type: `ConnectionActivatedEvent`
 3.  Disconnected: The transport-layer connection is closed/reset. That event occurs on regular connection shutdowns and connection interruptions (outage). Event type: `DisconnectedEvent`
 4.  Connection deactivated: The logical connection is deactivated. The internal processing state is reset and the `isOpen()` flag is set to `false` That event occurs on regular connection shutdowns and connection interruptions (outage). Event type: `ConnectionDeactivatedEvent`
+5.  Since 5.3: Reconnect failed: A reconnect attempt failed. Contains the reconnect failure and and the retry counter. Event type: `ReconnectFailedEvent`
 
 [[events.metrics-events]]
 === Metrics events
 
-Client command metrics is published using the event bus. The current event carries command latency metrics. Latency metrics is segregated by connection or server and command which means you can get detailed statistics on every command. Connection distinction allows to see how particular connections perform. Server distinction how particular servers perform. You can configure metrics collection using {client-resources-link}.
+Client command metrics is published using the event bus. The current event carries command latency metrics. Latency metrics is segregated by connection or server and command which means you can get detailed statistics on every command. Connection distinction allows seeing how particular connections perform. Server distinction how particular servers perform. You can configure metrics collection using {client-resources-link}.
 
 In detail, two command latencies are recorded:
 
@@ -103,8 +99,6 @@ The latency metrics provide following statistics:
 * min latency
 * max latency
 * latency percentiles
-
-*Caution, the smarty-pants details begin here*
 
 *First Response Latency*
 
