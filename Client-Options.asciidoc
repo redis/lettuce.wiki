@@ -98,6 +98,14 @@ Options to configure low-level socket options for the connections kept to Redis 
 
 Options to configure command timeouts applied to timeout commands after dispatching these (active connections, queued while disconnected, batch buffer). By default, use synchronization timeouts only on the synchronous API.
 
+|Publish Reactive Signals on Scheduler
+|publishOnScheduler
+|Use I/O thread.
+
+3+|Since: 5.1.4
+
+Use a dedicated `Scheduler` to emit reactive data signals. Enabling this option can be useful for reactive sequences that require a significant amount of processing with a single/a few Redis connections performance suffers from a single-thread-like behavior. Enabling this option uses `EventExecutorGroup` configured through `ClientResources` for data/completion signals. The used `Thread` is sticky across all signals for a single `Publisher` instance.
+
 |===
 
 [[clientoptions.cluster-specific-options]]
