@@ -58,7 +58,7 @@ clusterClient.shutdown();
 RedisClusterClient clusterClient = new RedisClusterClient(RedisURI.Builder.redis("localhost").build());
 clusterClient.setOptions(new ClusterClientOptions.Builder()
                                            .refreshClusterView(true)
-                                           .refreshPeriod(1, TimeUnit.MINUTE)
+                                           .refreshPeriod(1, TimeUnit.MINUTES)
                                            .build());
 
 RedisClusterConnection<String, String> connection = clusterClient.connectCluster();
