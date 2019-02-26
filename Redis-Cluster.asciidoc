@@ -123,7 +123,7 @@ See {cco-link}.
 ----
 RedisURI redisUri = RedisURI.Builder.redis("localhost").withPassword("authentication").build();
 
-RedisClusterClient clusterClient = RedisClusterClient.create(rediUri);
+RedisClusterClient clusterClient = RedisClusterClient.create(redisUri);
 StatefulRedisClusterConnection<String, String> connection = clusterClient.connect();
 RedisAdvancedClusterCommands<String, String> syncCommands = connection.sync();
 
