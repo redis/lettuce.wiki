@@ -173,4 +173,15 @@ Configures a reconnect delay used to delay reconnect attempts. Defaults to binar
 
 Configures a netty customizer to enhance netty components. Allows customization of `Bootstrap` after `Bootstrap` configuration by Lettuce and `Channel` customization after all Lettuce handlers are added to `Channel`. The customizer allows custom SSL configuration (requires RedisURI in plain-text mode, otherwise Lettuce's configures SSL), adding custom handlers or setting customized `Bootstrap` options. Misconfiguring `Bootstrap` or `Channel` can cause connection failures or undesired behavior.
 
+|*Tracing*
+|tracing
+|disabled
+
+
+3+|
+Since: 5.1
+
+Configures a `tracing` instance to trace Redis calls.
+Lettuce wraps Brave data models to support tracing in a vendor-agnostic way if Brave is on the class path. A Brave `tracing` instance can be created using `BraveTracing.create(clientTracing);`, where `clientTracing` is a created or existent Brave tracing instance .
+
 |===
