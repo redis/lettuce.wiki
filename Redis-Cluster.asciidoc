@@ -6,7 +6,7 @@ ifdef::env-github[]
 :cco-adaptive-link: link:Client-options#periodic-cluster-topology-refresh[Adaptive updates]
 endif::[]
 
-lettuce supports Redis Cluster with:
+Lettuce supports Redis Cluster with:
 
 * Support of all `CLUSTER` commands
 * Command routing based on the hash slot of the commands' key
@@ -108,6 +108,27 @@ The Redis Cluster configuration may change at runtime. New nodes can be added, t
 3.  {cco-adaptive-link} in the background based on persistent disconnects and `MOVED`/`ASK` redirections
 
 By default, commands follow `-ASK` and `-MOVED` redirects {cco-up-to-5-times} until the command execution is considered to be failed. Background topology updating starts with the first connection obtained through `RedisClusterClient`.
+
+[[redis-cluster.connection-count]]
+== Connection Count for a Redis Cluster Connection Object
+
+With Standalone Redis, a single connection object correlates with a single transport connection. Redis Cluster works differently: A connection object with Redis Cluster consists of multiple transport connections. These are:
+
+* Default connection object (Used for key-less commands and for Pub/Sub message publication)
+* Connection per node (read/write connection to communicate with individual Cluster nodes)
+* When using `ReadFrom`: Read-only connection per read replica node (read-only connection to read data from read replicas)
+
+Connections are allocated on demand and not up-front to start with a minimal set of connections. Formula to calculate the maximum number of transport connections for a single connection object:
+
+```
+1 + (N * 2)
+```
+
+Where `N` is the number of cluster nodes.
+
+Apart of connection objects, `RedisClusterClient` uses additional connections for topology refresh. These are created on topology refresh and closed after obtaining the topology:
+
+* Set of connections for cluster topology refresh (a connection to each cluster node)
 
 [[redis-cluster.client-options]]
 == Client-options
