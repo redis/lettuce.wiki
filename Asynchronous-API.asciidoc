@@ -383,7 +383,7 @@ certain point within processing.
 List<RedisFuture<String>> futures = new ArrayList<RedisFuture<String>>();
 
 for (int i = 0; i < 10; i++) {
-    futures.add(commands.get("key-" + i, "value-" + i));
+    futures.add(commands.set("key-" + i, "value-" + i));
 }
 
 LettuceFutures.awaitAll(1, TimeUnit.MINUTES, futures.toArray(new RedisFuture[futures.size()]));
