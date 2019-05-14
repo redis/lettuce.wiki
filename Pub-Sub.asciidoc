@@ -98,7 +98,7 @@ Clients that are interested in keyspace notifications must subscribe to the appr
 ----
 StatefulRedisClusterPubSubConnection<String, String> connection = clusterClient.connectPubSub()
 connection.addListener(new RedisClusterPubSubListener<String, String>() { ... })
-connection..setNodeMessagePropagation(true);
+connection.setNodeMessagePropagation(true);
 
 RedisPubSubCommands<String, String> sync = connection.sync();
 sync.masters().commands().subscribe("__keyspace@0__:*");
