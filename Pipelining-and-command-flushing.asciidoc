@@ -11,7 +11,7 @@ Using the synchronous API, in general, the program flow is blocked until the res
 To understand why using a synchronous API does not block on a global level we need to understand what this means.
 Lettuce is a non-blocking and asynchronous client. It provides a synchronous API to achieve a blocking behavior on a per-Thread basis to create await (synchronize) a command response. Blocking does not affect other Threads per se. Lettuce is designed to operate in a pipelining way. Multiple threads can share one connection. While one Thread may process one command, the other Thread can send a new command. As soon as the first request returns, the first Thread's program flow continues, while the second request is processed by Redis and comes back at a certain point in time.
 
-Lettuce is built on top of netty decouple reading from writing and to provide thread-safe connections. The result is, that reading and writing can be handled by different threads and commands are written and read independent of each other but in sequence. You can find more details about link:Command-execution-reliability#message-ordering[message ordering] in the link:Command-execution-reliability#message-ordering[Wiki].
+Lettuce is built on top of netty decouple reading from writing and to provide thread-safe connections. The result is, that reading and writing can be handled by different threads and commands are written and read independent of each other but in sequence. You can find more details about link:Command-execution-reliability#message-ordering[message ordering] in the link:Command-execution-reliability#message-ordering[Wiki] to learn about command ordering rules in single- and multi-threaded arrangements.
 The transport and command execution layer does not block the processing until a command is written, processed and while its response is read. lettuce sends commands at the moment they are invoked.
 
 A good example is the link:Asynchronous-Connections[async API]. Every invocation on the link:Asynchronous-Connections[async API] returns a `Future` (response handle) after the command is written to the netty pipeline. A write to the pipeline does not mean, the command is written to the underlying transport. Multiple commands can be written without awaiting the response. Invocations to the API (sync, async and starting with `4.0` also reactive API) can be performed by multiple threads.
@@ -51,7 +51,8 @@ commands.setAutoFlushCommands(false);
 // perform a series of independent calls
 List<RedisFuture<?>> futures = Lists.newArrayList();
 for (int i = 0; i < iterations; i++) {
-    futures.add(commands.set("key-" + i, "value-" + i);
+    futures.add(commands.set("key-" + i, "value-" + i));
+    futures.add(commands.expire("key-" + i, 3600));
 }
 
 // write all commands to the transport layer
