@@ -25,6 +25,8 @@ You should not use transactional commands (`MULTI`) on shared connection. If you
 [[pipelining.command-flushing]]
 == Command flushing
 
+NOTE: Command flushing is an advanced topic and in most cases (i.e. unless your use-case is a single-threaded mass import application) you won't need it as Lettuce uses pipelining by default.
+
 The normal operation mode of lettuce is to flush every command which means, that every command is written to the transport after it was issued. Any regular user desires this behavior. You can control command flushing since Version `3.3`.
 
 Why would you want to do this? A flush is an https://github.com/netty/netty/issues/1759[expensive system call] and impacts performance. Batching, disabling auto-flushing, can be used under certain conditions and is recommended if:
