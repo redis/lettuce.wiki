@@ -2,7 +2,7 @@ ifdef::env-github[]
 :client-options-link: link:Client-options[Client options]
 endif::[]
 
-lettuce supports SSL connections since version 3.1 on Redis Standalone connections and since version 4.2 on Redis Cluster. Redis has no native SSL support, SSL is implemented usually by using https://www.stunnel.org/index.html[stunnel].
+Lettuce supports SSL connections since version 3.1 on Redis Standalone connections and since version 4.2 on Redis Cluster. Redis has no native SSL support, SSL is implemented usually by using https://www.stunnel.org/index.html[stunnel].
 
 An example stunnel configuration can look like:
 
@@ -64,7 +64,7 @@ RedisClusterClient client = RedisClusterClient.create(redisUri);
 [[ssl.limitations]]
 == Limitations
 
-lettuce supports SSL only on Redis Standalone and Redis Cluster connections. Master resolution using Redis Sentinel or Redis Master/Replica are not supported since both strategies provide Redis addresses to the native port. Redis Sentinel and Redis Master/Replica cannot provide the SSL ports.
+Lettuce supports SSL only on Redis Standalone and Redis Cluster connections and since 5.2, also for Master resolution using Redis Sentinel or Redis Master/Replicas.
 
 [[ssl.connection-procedure-and-reconnect]]
 == Connection Procedure and Reconnect
