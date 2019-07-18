@@ -48,9 +48,9 @@ To disable metrics collection, use own `ClientResources` with a disabled `Defaul
 
 [source,java]
 ----
-ClientResources res = new DefaultClientResources
-        .Builder()
-        .commandLatencyCollectorOptions(DefaultCommandLatencyCollectorOptions.disabled())
+ClientResources res = DefaultClientResources
+        .builder()
+        .commandLatencyCollectorOptions( DefaultCommandLatencyCollectorOptions.disabled())
         .build();
 
 RedisClient client = RedisClient.create(res);
