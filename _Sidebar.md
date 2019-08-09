@@ -1,6 +1,6 @@
 **Intro**
 * [[About lettuce]]
-* [[Who uses lettuce]]
+* [[Who uses Lettuce]]
 * [[Supported versions|Lettuce-Versions]]
 
 **Getting started**
