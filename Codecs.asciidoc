@@ -55,7 +55,7 @@ StatefulRedisConnection<String, Object> connection = client.connect(
                 CompressionCodec.valueCompressor(new SerializedObjectCodec(), CompressionCodec.CompressionType.GZIP)).sync();
 
 StatefulRedisConnection<String, String> connection = client.connect(
-                CompressionCodec.valueCompressor(new Utf8StringCodec(), CompressionCodec.CompressionType.DEFLATE)).sync();
+                CompressionCodec.valueCompressor(StringCodec.UTF8, CompressionCodec.CompressionType.DEFLATE)).sync();
 ----
 ====
 
@@ -68,7 +68,7 @@ Compression can be used with any codec, the compressor just wraps the inner `Red
 ====
 [source,java]
 ----
-public class BitStringCodec implements Utf8StringCodec {
+public class BitStringCodec extends StringCodec {
     @Override
     public String decodeValue(ByteBuffer bytes) {
         StringBuilder bits = new StringBuilder(bytes.remaining() * 8);
