@@ -14,7 +14,7 @@ lettuce ships with predefined codecs:
 * `io.lettuce.core.codec.ByteArrayCodec` - use `byte[]` for keys and values
 * `io.lettuce.core.codec.StringCodec` - use Strings for keys and values. Using the default charset or a specified `Charset` with improved support for `US_ASCII` and `UTF-8`.
 * `io.lettuce.core.codec.CipherCodec` - used for transparent encryption of values.
-* `io.lettuce.core.codec.CompressionCodec` - apply GZIP or DEFLATE compression to values.
+* `io.lettuce.core.codec.CompressionCodec` - apply `GZIP` or `DEFLATE` compression to values.
 
 Publish/Subscribe connections use channel names and patterns for keys; messages are treated as values.
 
