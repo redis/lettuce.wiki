@@ -11,9 +11,10 @@ StatefulRedisPubSubConnection<K, V> connectPubSub(RedisCodec<K, V> codec)
 
 lettuce ships with predefined codecs:
 
-* `com.lambdaworks.redis.codec.ByteArrayCodec` - use `byte[]` for keys and values
-* `com.lambdaworks.redis.codec.StringCodec` - use Strings for keys and values. Using the default charset or a specified `Charset` with improved support for `US_ASCII` and `UTF-8`.
-* `com.lambdaworks.redis.codec.Utf8StringCodec` - use Strings for keys and values and convert Strings using UTF-8 to store them within Redis
+* `io.lettuce.core.codec.ByteArrayCodec` - use `byte[]` for keys and values
+* `io.lettuce.core.codec.StringCodec` - use Strings for keys and values. Using the default charset or a specified `Charset` with improved support for `US_ASCII` and `UTF-8`.
+* `io.lettuce.core.codec.CipherCodec` - used for transparent encryption of values.
+* `io.lettuce.core.codec.CompressionCodec` - apply GZIP or DEFLATE compression to values.
 
 Publish/Subscribe connections use channel names and patterns for keys; messages are treated as values.
 
