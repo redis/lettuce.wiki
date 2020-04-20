@@ -16,7 +16,7 @@ Master/Replica using {redis-sentinel-link} uses Redis Sentinel as registry and n
 [[masterreplica.standalone-masterreplica]]
 == Standalone Master/Replica
 
-Running a Standalone Master/Replica setup required one seed address to establish a Redis connection. Providing one `RedisURI` will discover other nodes which belong to the Master/Replica setup and use the discovered addresses for connections. The initial URI can point either to a master or a replica node.
+Running a Standalone Master/Replica setup requires one seed address to establish a Redis connection. Providing one `RedisURI` will discover other nodes which belong to the Master/Replica setup and use the discovered addresses for connections. The initial URI can point either to a master or a replica node.
 
 [[masterreplica.static-masterreplica-with-predefined-node-addresses]]
 == Static Master/Replica with predefined node addresses
