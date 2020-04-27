@@ -74,13 +74,21 @@ A connection can behave in a disconnected state in various ways. The auto-connec
 
 `REJECT_COMMANDS`: Reject commands in disconnected state.
 
-|SSL Options
-|sslOptions
-|(none), use JDK defaults
+|Protocol Version
+|protocolVersion
+|Latest/Auto-discovery
 
-3+|Since: 4.3
+3+|Since: 6.0
 
-Configure SSL options regarding SSL providers (JDK/OpenSSL) and key store/trust store.
+Configuration of which protocol version (RESP2/RESP3) to use. Leaving this option unconfigured performs a protocol discovery to use the lastest available protocol. 
+
+|Script Charset
+|scriptCharset
+|UTF-8
+
+3+|Since: 6.0
+
+Charset to use for Luascripts.
 
 |Socket Options
 |socketOptions
@@ -89,6 +97,14 @@ Configure SSL options regarding SSL providers (JDK/OpenSSL) and key store/trust 
 3+|Since: 4.3
 
 Options to configure low-level socket options for the connections kept to Redis servers.
+
+|SSL Options
+|sslOptions
+|(none), use JDK defaults
+
+3+|Since: 4.3
+
+Configure SSL options regarding SSL providers (JDK/OpenSSL) and key store/trust store.
 
 |Timeout Options
 |timeoutOptions
