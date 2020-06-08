@@ -13,6 +13,7 @@
 * [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
+* [[FAQ|Frequently-Asked-Questions]]
 
 **HA and Sharding**
 * [[Master/Replica|Master Replica]]
