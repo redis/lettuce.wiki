@@ -7,8 +7,7 @@ You can get started with Lettuce in various ways.
 [[getting-started.get-it]]
 == 1. Get it
 
-=== For Maven users:
-
+=== For Maven users
 
 Add these lines to file pom.xml:
 
@@ -21,8 +20,7 @@ Add these lines to file pom.xml:
 </dependency>
 ----
 
-=== For Ivy users:
-
+=== For Ivy users
 
 Add these lines to file ivy.xml:
 
@@ -35,7 +33,7 @@ Add these lines to file ivy.xml:
 </ivy-module>
 ----
 
-=== For Gradle users:
+=== For Gradle users
 
 Add these lines to file build.gradle:
 
@@ -54,7 +52,6 @@ https://github.com/lettuce-io/lettuce-core/releases and extract the archive.
 
 [[getting-started.start-coding]]
 == 2. Start coding
-
 
 So easy! No more boring routines, we can start.
 
