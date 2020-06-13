@@ -1,4 +1,4 @@
-Dependency matrix for various lettuce versions:
+Dependency matrix for various Lettuce versions:
 
 [options="header",]
 |=======================================================================
@@ -26,7 +26,7 @@ Dependency matrix for various lettuce versions:
 _Notes_
 
 * netty versions before `4.0.20` might work but do not contain SSL
-support that is used in lettuce. Required netty modules are
+support that is used in Lettuce. Required netty modules are
 `netty-common`, `netty-transport`, `netty-handler`.
 * Adding
 `netty-transport-native-epoll` enables link:Unix%20Domain%20Sockets[Unix Domain Sockets] on `linux-x86_64`

@@ -3,14 +3,14 @@ ifdef::env-github[]
 endif::[]
 
 This guide will give you an impression how and when to use the
-asynchronous API provided by lettuce 4.x.
+asynchronous API provided by Lettuce 4.x.
 
 [[asynchronous-api.motivation]]
 == Motivation
 
 Asynchronous methodologies allow you to utilize better system resources,
 instead of wasting threads waiting for network or disk I/O. Threads can
-be fully utilized to perform other work instead. lettuce facilitates
+be fully utilized to perform other work instead. Lettuce facilitates
 asynchronicity from building the client on top of http://netty.io[netty]
 that is a multithreaded, event-driven I/O framework. All communication
 is handled asynchronously. Once the foundation is able to processes
@@ -23,7 +23,7 @@ working software into a concurrently processing system.
 
 Asynchronicity permits other processing to continue before the
 transmission has finished and the response of the transmission is
-processed. This means, in the context of lettuce and especially Redis,
+processed. This means, in the context of Lettuce and especially Redis,
 that multiple commands can be issued serially without the need of
 waiting to finish the preceding command. This mode of operation is also
 known as http://redis.io/topics/pipelining[Pipelining]. The following
@@ -228,15 +228,15 @@ https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.h
 8 API documentation].
 
 [[asynchronous-api.creating-futures-using-lettuce]]
-== Creating futures using lettuce
+== Creating futures using Lettuce
 
-lettuce futures can be used for initial and chaining operations. When
-using lettuce futures, you will notice the non-blocking behavior. This
+Lettuce futures can be used for initial and chaining operations. When
+using Lettuce futures, you will notice the non-blocking behavior. This
 is because all I/O and command processing are handled asynchronously
-using the netty EventLoop. The lettuce `RedisFuture<T>` extends a
+using the netty EventLoop. The Lettuce `RedisFuture<T>` extends a
 `CompletionStage<T>` so all methods of the base type are available.
 
-lettuce exposes its futures on the Standalone, Sentinel,
+Lettuce exposes its futures on the Standalone, Sentinel,
 Publish/Subscribe and Cluster APIs.
 
 Connecting to Redis is insanely simple:
@@ -324,7 +324,7 @@ future.thenAccept(System.out::println);
 ----
 ====
 
-lettuce futures are completed on the netty EventLoop. Consuming and
+Lettuce futures are completed on the netty EventLoop. Consuming and
 chaining futures on the default thread is always a good idea except for
 one case: Blocking/long-running operations. As a rule of thumb, never
 block the event loop. If you need to chain futures using blocking calls,
@@ -534,7 +534,7 @@ In general, you want to react in the following ways:
 
 ``RedisFuture<T>``s transport exceptions if any occurred. Calls to the
 `get()` method throw the occurred exception wrapped within an
-`ExecutionException` (this is different to lettuce 3.x). You can find
+`ExecutionException` (this is different to Lettuce 3.x). You can find
 more details within the Javadoc on
 https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.html[CompletionStage].
 

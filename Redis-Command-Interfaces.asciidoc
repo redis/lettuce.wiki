@@ -23,7 +23,7 @@ endif::[]
 Redis is a data store supporting over 190 documented commands and over 450 command permutations. The community supports actively Redis development; each major Redis release comes with new commands. Command growth and keeping track with upcoming modules are challenging for client developers and Redis user as there is no full command coverage for each module in a single Redis client.
 
 
-The central interface in lettuce Command Interface abstraction is ``Commands``. This interface acts primarily as a marker interface to help you to discover interfaces that extend this one. The ``KeyCommands`` interface below declares some command methods.
+The central interface in Lettuce Command Interface abstraction is ``Commands``. This interface acts primarily as a marker interface to help you to discover interfaces that extend this one. The ``KeyCommands`` interface below declares some command methods.
 
 .Command interface
 ====
@@ -64,7 +64,7 @@ SET key value
 
 == Command methods
 
-With lettuce, declaring command methods becomes a four-step process:
+With Lettuce, declaring command methods becomes a four-step process:
 
 1. Declare an interface extending ``Commands``.
 +
@@ -85,7 +85,7 @@ interface KeyCommands extends Commands {
 ----
 
 
-3. Set up lettuce to create proxy instances for those interfaces.
+3. Set up Lettuce to create proxy instances for those interfaces.
 +
 
 [source, java]

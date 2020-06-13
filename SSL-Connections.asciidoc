@@ -69,14 +69,14 @@ Lettuce supports SSL only on Redis Standalone and Redis Cluster connections and 
 [[ssl.connection-procedure-and-reconnect]]
 == Connection Procedure and Reconnect
 
-When connecting using SSL, lettuce performs an SSL handshake before you can use the connection. Plain text connections do not perform a handshake. Errors during the handshake throw ``RedisConnectionException``s.
+When connecting using SSL, Lettuce performs an SSL handshake before you can use the connection. Plain text connections do not perform a handshake. Errors during the handshake throw ``RedisConnectionException``s.
 
 Reconnection behavior is also different to plain text connections. If an SSL handshake fails on reconnect (because of peer/certification verification or peer does not talk SSL) reconnection will be disabled for the connection. You will also find an error log entry within your logs.
 
 [[ssl.certificate-chainsroot-certificateself-signed-certificates]]
 == Certificate Chains/Root Certificate/Self-Signed Certificates
 
-lettuce uses Java defaults for the trust store that is usually `cacerts` in your `jre/lib/security` directory and comes with customizable SSL options via {client-options-link}. If you need to add you own root certificate, so you can configure `SslOptions`, import it either to `cacerts` or you provide an own trust store and set the necessary system properties:
+Lettuce uses Java defaults for the trust store that is usually `cacerts` in your `jre/lib/security` directory and comes with customizable SSL options via {client-options-link}. If you need to add you own root certificate, so you can configure `SslOptions`, import it either to `cacerts` or you provide an own trust store and set the necessary system properties:
 
 .Configuring `SslOptions` via Client options
 ====
@@ -103,7 +103,7 @@ System.setProperty("javax.net.ssl.trustStorePassword", "changeit");
 [[ssl.hostpeer-verification]]
 == Host/Peer Verification
 
-By default, lettuce verifies the certificate against the validity and the common name (Name validation not supported on Java 1.6, only available on Java 1.7 and higher) of the Redis host you are connecting to. This behavior can be turned off:
+By default, Lettuce verifies the certificate against the validity and the common name (Name validation not supported on Java 1.6, only available on Java 1.7 and higher) of the Redis host you are connecting to. This behavior can be turned off:
 
 [source,java]
 ----

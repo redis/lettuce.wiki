@@ -3,7 +3,7 @@ Lettuce is a thread-safe and scalable Redis client that allows multiple independ
 [[command-execution-reliability.general]]
 == General
 
-lettuce provides two levels of consistency; these are the rules for Redis command sends:
+Lettuce provides two levels of consistency; these are the rules for Redis command sends:
 
 Depending on the chosen consistency level:
 
@@ -39,9 +39,9 @@ At the core of the problem lies the question what exactly this guarantee shall m
 
 Each one of these have different challenges and costs, and it is obvious that there are conditions under which any command sending library would be unable to comply. Think for example about how a network partition would affect point three, or even what it would mean to decide upon the “successfully” part of point six.
 
-The only meaningful way for a client to know whether an interaction was successful is by receiving a business-level acknowledgment command, which is not something lettuce could make up on its own.
+The only meaningful way for a client to know whether an interaction was successful is by receiving a business-level acknowledgment command, which is not something Lettuce could make up on its own.
 
-lettuce allows two levels of consistency; each one has its costs and benefits, and therefore it does not try to lie and emulate a leaky abstraction.
+Lettuce allows two levels of consistency; each one has its costs and benefits, and therefore it does not try to lie and emulate a leaky abstraction.
 
 [[command-execution-reliability.message-ordering]]
 == Message Ordering
@@ -65,7 +65,7 @@ This means that:
 [[command-execution-reliability.failures-and-at-least-once-execution]]
 == Failures and _at-least-once_ execution
 
-lettuce's _at-least-once_ execution is scoped to the lifecycle of a logical connection. Redis commands are not persisted to be executed after a JVM or client restart. All Redis command state is held in memory. A retry mechanism re-executes commands that are not successfully completed if a network failure occurs. In more casual terms, when Redis is available again, the retry mechanism fires all queued commands. Commands that are issued as long as the failure persists are buffered.
+Lettuce's _at-least-once_ execution is scoped to the lifecycle of a logical connection. Redis commands are not persisted to be executed after a JVM or client restart. All Redis command state is held in memory. A retry mechanism re-executes commands that are not successfully completed if a network failure occurs. In more casual terms, when Redis is available again, the retry mechanism fires all queued commands. Commands that are issued as long as the failure persists are buffered.
 
 _at-least-once_ execution ensures a higher consistency level than _at-most-once_ but comes with some caveats:
 
@@ -75,7 +75,7 @@ _at-least-once_ execution ensures a higher consistency level than _at-most-once_
 [[command-execution-reliability.exceptions-to-at-least-once]]
 === Exceptions to _at-least-once_
 
-lettuce does not loose commands while sending them. A command execution can, however, fail for the same reasons as a normal method call can on the JVM:
+Lettuce does not loose commands while sending them. A command execution can, however, fail for the same reasons as a normal method call can on the JVM:
 
 * `StackOverflowError`
 * `OutOfMemoryError`
@@ -107,19 +107,19 @@ Idempotent commands are commands that lead to the same state if they are execute
 
 Non-idempotent commands change the state with every execution. This means, if you execute a command twice, each resulting state is different in comparison to the previous. Examples for non-idempotent Redis commands are such as `LPUSH`, `PUBLISH` or `INCR`.
 
-Note: When using upstream-replica replication, different rules apply to _at-least-once_ consistency. Replication between Redis nodes works asynchronously. A command can be processed successfully from lettuce's client perspective, but the result is not necessarily replicated to the replica yet. If a failover occurs at that moment, a replica takes over, and the not yet replicated data is lost. Replication behavior is Redis-specific. Further documentation about failover and consistency from Redis perspective is available within the Redis docs: http://redis.io/topics/replication
+Note: When using upstream-replica replication, different rules apply to _at-least-once_ consistency. Replication between Redis nodes works asynchronously. A command can be processed successfully from Lettuce's client perspective, but the result is not necessarily replicated to the replica yet. If a failover occurs at that moment, a replica takes over, and the not yet replicated data is lost. Replication behavior is Redis-specific. Further documentation about failover and consistency from Redis perspective is available within the Redis docs: http://redis.io/topics/replication
 
 [[command-execution-reliability.switching-between-at-least-once-and-at-most-once-operations]]
 == Switching between _at-least-once_ and _at-most-once_ operations
 
-lettuce's consistency levels are bound to retries on reconnects and the connection state. By default, lettuce operates in the _at-least-once_ mode. Auto-reconnect is enabled and as soon as the connection is re-established, queued commands are re-sent for execution. While a connection failure persists, issued commands are buffered.
+Lettuce's consistency levels are bound to retries on reconnects and the connection state. By default, Lettuce operates in the _at-least-once_ mode. Auto-reconnect is enabled and as soon as the connection is re-established, queued commands are re-sent for execution. While a connection failure persists, issued commands are buffered.
 
 To change into _at-most-once_ consistency level, disable auto-reconnect mode. Connections cannot be longer reconnected and thus no retries are issued. Not successfully commands are canceled. New commands are rejected.
 
 [[command-execution-reliability.clustered-operations]]
 == Clustered operations
 
-lettuce sticks in clustered operations to the same rules as for standalone operations but with one exception:
+Lettuce sticks in clustered operations to the same rules as for standalone operations but with one exception:
 
 Command execution on upstream nodes, which is rejected by a `MOVED` response are tried to re-execute with the appropriate connection. `MOVED` errors occur on master nodes when a slot's responsibility is moved from one cluster node to another node. Afterwards _at-least-once_ and _at-most-once_ rules apply.
 

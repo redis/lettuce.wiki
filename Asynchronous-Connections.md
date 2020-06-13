@@ -1,16 +1,16 @@
-❗️**Documentation page for lettuce 3.x**. Find the recent documentation for lettuce 4.x here: [[Asynchronous-API]]
+❗️**Documentation page for Lettuce 3.x**. Find the recent documentation for Lettuce 4.x here: [[Asynchronous-API]]
 
 ----
 
-This guide will give you an impression how and when to use the asynchronous API provided by lettuce 3.x.
+This guide will give you an impression how and when to use the asynchronous API provided by Lettuce 3.x.
 
 ## Motivation
-Asynchronous methodologies allow you to utilize better system resources, instead of wasting threads waiting for network or disk I/O. Threads can be fully utilized to perform other work instead. lettuce facilitates asynchronicity from building the client on top of [netty](http://netty.io) that is a multithreaded, event-driven I/O framework. All communication is handled asynchronously. Once the foundation can process commands concurrently, it is convenient to take advantage from the asynchronicity. It is way harder to turn a blocking and synchronous working software into a concurrently processing system.
+Asynchronous methodologies allow you to utilize better system resources, instead of wasting threads waiting for network or disk I/O. Threads can be fully utilized to perform other work instead. Lettuce facilitates asynchronicity from building the client on top of [netty](http://netty.io) that is a multithreaded, event-driven I/O framework. All communication is handled asynchronously. Once the foundation can process commands concurrently, it is convenient to take advantage from the asynchronicity. It is way harder to turn a blocking and synchronous working software into a concurrently processing system.
 
 ## Understanding asynchronicity
 
 Asynchronicity permits other processing to continue before the transmission has finished and the response of the transmission is processed.
-This means, in the context of lettuce and especially Redis, that multiple commands can be issued serially without the need of waiting to finish the preceding command. This mode of operation is also known as [Pipelining](http://redis.io/topics/pipelining). The following example should give you an impression of the mode of operation:
+This means, in the context of Lettuce and especially Redis, that multiple commands can be issued serially without the need of waiting to finish the preceding command. This mode of operation is also known as [Pipelining](http://redis.io/topics/pipelining). The following example should give you an impression of the mode of operation:
 
 * Given client *A* and client *B*
 * Client *A* triggers command `SET A=B`
@@ -119,11 +119,11 @@ The code from above requires exception handling since calls to the `get()` metho
 
 You can find the full reference for the `Future<T>` type in the [Java 7 API documentation](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/Future.html).
 
-## Creating futures using lettuce
+## Creating futures using Lettuce
 
-lettuce futures can be used for initial and chaining operations. When using lettuce futures, you will notice the non-blocking behavior. This is because all I/O and command processing are handled asynchronously using the netty EventLoop. The lettuce `RedisFuture<T>` extends a `ListenableFuture<T>` so all methods of the base type are available.
+Lettuce futures can be used for initial and chaining operations. When using Lettuce futures, you will notice the non-blocking behavior. This is because all I/O and command processing are handled asynchronously using the netty EventLoop. The Lettuce `RedisFuture<T>` extends a `ListenableFuture<T>` so all methods of the base type are available.
 
-lettuce exposes its futures on the Standalone, Sentinel, Publish/Subscribe and Cluster APIs.
+Lettuce exposes its futures on the Standalone, Sentinel, Publish/Subscribe and Cluster APIs.
 
 Connecting to Redis is insanely simple:
 
@@ -180,7 +180,7 @@ future.addListener(new Runnable() {
 ```
 
 
-lettuce futures are completed on the netty EventLoop. Consuming and chaining futures on the default thread is always a good idea except for one case: Blocking/long-running operations. As a rule of thumb, never block the event loop. If you need to chain futures using blocking calls, pass in a custom executor that does not execute the `Runnable` on the same thread.
+Lettuce futures are completed on the netty EventLoop. Consuming and chaining futures on the default thread is always a good idea except for one case: Blocking/long-running operations. As a rule of thumb, never block the event loop. If you need to chain futures using blocking calls, pass in a custom executor that does not execute the `Runnable` on the same thread.
 
 ```java
 Executor sharedExecutor = ...
@@ -249,7 +249,7 @@ While the `isDone()` method does not aim primarily for synchronization use, it m
 
 ### Chaining synchronization
 
-Futures can be synchronized/chained in a non-blocking style to improve thread utilization. Chaining works very well in systems relying on event-driven characteristics. Future chaining builds up a chain of one or more futures that are executed serially, and every chain member handles a part in the computation. Java 6's and 7's `java.util.concurrent.Future` is nearly unusable for chaining. Therefore the lettuce 3.x API is based on Guava's `ListenableFuture` that allows very basic chaining:
+Futures can be synchronized/chained in a non-blocking style to improve thread utilization. Chaining works very well in systems relying on event-driven characteristics. Future chaining builds up a chain of one or more futures that are executed serially, and every chain member handles a part in the computation. Java 6's and 7's `java.util.concurrent.Future` is nearly unusable for chaining. Therefore the Lettuce 3.x API is based on Guava's `ListenableFuture` that allows very basic chaining:
 
 
 ```java
@@ -272,7 +272,7 @@ In general, you want to react in the following ways:
 
 Any Redis errors will cause to return `null` on calling `get()`. If you are interested in the error, so you can access the message using `getError()` on your future. `RedisException` won't be thrown (in contrast to synchronous execution).
 
-Retrying futures and recovery using futures is not part of the Java `Future<T>`. See [lettuce 4.0 Reactive API](Reactive-API-(4.0)) for comfortable ways handling with exceptions.
+Retrying futures and recovery using futures is not part of the Java `Future<T>`. See [Lettuce 4.0 Reactive API](Reactive-API-(4.0)) for comfortable ways handling with exceptions.
 
 
 ### Examples

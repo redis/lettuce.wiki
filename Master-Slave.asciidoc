@@ -5,14 +5,14 @@ endif::[]
 
 NOTE: Master/Slave will be renamed with Lettuce 5.2 to {master-replica-link}.
 
-Redis Master/Slave can be run standalone or together with Redis Sentinel, which provides automated failover and master promotion. Failover and master promotion is supported in lettuce already since version 3.1 for master connections.
+Redis Master/Slave can be run standalone or together with Redis Sentinel, which provides automated failover and master promotion. Failover and master promotion is supported in Lettuce already since version 3.1 for master connections.
 
 Connections can be obtained from the `MasterSlave` connection provider by supplying the client, Codec, and one or multiple RedisURIs.
 
 [[masterslave.redis-sentinel]]
 == Redis Sentinel
 
-Master/Slave using {redis-sentinel-link} uses Redis Sentinel as registry and notification source for topology events. Details about the master and its slaves are obtained from {redis-sentinel-link}. lettuce subscribes to {redis-sentinel-link} events for notifications to all supplied Sentinels.
+Master/Slave using {redis-sentinel-link} uses Redis Sentinel as registry and notification source for topology events. Details about the master and its slaves are obtained from {redis-sentinel-link}. Lettuce subscribes to {redis-sentinel-link} events for notifications to all supplied Sentinels.
 
 [[masterslave.standalone-masterslave]]
 == Standalone Master/Slave
@@ -22,16 +22,16 @@ Running a Standalone Master/Slave setup required one seed address to establish a
 [[masterslave.static-masterslave-with-predefined-node-addresses]]
 == Static Master/Slave with predefined node addresses
 
-In some cases, topology discovery shouldn't be enabled, or the discovered Redis addresses are not suited for connections. AWS ElastiCache falls into this category. lettuce allows to specify one or more Redis addresses as `List` and predefine the node topology. Master/Slave URIs will be treated in this case as static topology, and no additional hosts are discovered in such case. Redis Standalone Master/Slave will discover the roles of the supplied ``RedisURI``s and issue commands to the appropriate node.
+In some cases, topology discovery shouldn't be enabled, or the discovered Redis addresses are not suited for connections. AWS ElastiCache falls into this category. Lettuce allows to specify one or more Redis addresses as `List` and predefine the node topology. Master/Slave URIs will be treated in this case as static topology, and no additional hosts are discovered in such case. Redis Standalone Master/Slave will discover the roles of the supplied ``RedisURI``s and issue commands to the appropriate node.
 
 [[masterslave.topology-discovery]]
 == Topology discovery
 
 Master-Slave topologies are either static or semi-static. Redis Standalone instances with attached slaves provide no failover/HA mechanism. Redis Sentinel managed instances are controlled by Redis Sentinel and allow failover (which include master promotion). The `MasterSlave` API supports both mechanisms. The topology is provided by a `TopologyProvider`:
 
-* `MasterSlaveTopologyProvider`: Dynamic topology lookup using the `INFO REPLICATION` output. Slaves are listed as slaveN=... entries. The initial connection can either point to a master or a slave, and the topology provider will discover nodes. The connection needs to be re-established outside of lettuce in a case of a Master/Slave failover or topology changes.
-* `StaticMasterSlaveTopologyProvider`: Topology is defined by the list of URIs and the ROLE output. MasterSlave uses only the supplied nodes and won't discover additional nodes in the setup. The connection needs to be re-established outside of lettuce in case of a Master/Slave failover or topology changes.
-* `SentinelTopologyProvider`: Dynamic topology lookup using the Redis Sentinel API. In particular, `SENTINEL MASTER` and `SENTINEL SLAVES` output. Master/Slave failover is handled by lettuce.
+* `MasterSlaveTopologyProvider`: Dynamic topology lookup using the `INFO REPLICATION` output. Slaves are listed as slaveN=... entries. The initial connection can either point to a master or a slave, and the topology provider will discover nodes. The connection needs to be re-established outside of Lettuce in a case of a Master/Slave failover or topology changes.
+* `StaticMasterSlaveTopologyProvider`: Topology is defined by the list of URIs and the ROLE output. MasterSlave uses only the supplied nodes and won't discover additional nodes in the setup. The connection needs to be re-established outside of Lettuce in case of a Master/Slave failover or topology changes.
+* `SentinelTopologyProvider`: Dynamic topology lookup using the Redis Sentinel API. In particular, `SENTINEL MASTER` and `SENTINEL SLAVES` output. Master/Slave failover is handled by Lettuce.
 
 [[masterslave.topology-updates]]
 == Topology Updates

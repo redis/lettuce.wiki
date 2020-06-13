@@ -1,4 +1,4 @@
-❗️**Documentation page for lettuce 3.x**. Find the recent documentation for lettuce 4.x here: [[Codecs]]
+❗️**Documentation page for Lettuce 3.x**. Find the recent documentation for Lettuce 4.x here: [[Codecs]]
 
 ----
 
@@ -13,7 +13,7 @@ RedisAsyncConnection<K, V> connectAsync(RedisCodec<K, V> codec)
 RedisPubSubConnection<K, V> connectPubSub(RedisCodec<K, V> codec)
 ```
 
-lettuce ships with two predefined codecs:
+Lettuce ships with two predefined codecs:
 * `com.lambdaworks.redis.codec.ByteArrayCodec` - use `byte[]` for keys and values
 * `com.lambdaworks.redis.codec.Utf8StringCodec` - use Strings for keys and values and convert Strings using UTF-8 to store them within Redis
 
@@ -35,7 +35,7 @@ The key and value limitation of codecs is intentionally and a balance amongst co
 
 ## Multi-Threading
 A key point in Codecs is that Codecs are shared resources and can be used by multiple threads. Your
-Codec needs to be thread-safe (by shared-nothing, pooling or synchronization). Every logical lettuce connection uses its codec instance. Codec instances are shared as soon as multiple threads are issuing commands or if you use Redis Cluster.
+Codec needs to be thread-safe (by shared-nothing, pooling or synchronization). Every logical Lettuce connection uses its codec instance. Codec instances are shared as soon as multiple threads are issuing commands or if you use Redis Cluster.
 
 ### Examples
 

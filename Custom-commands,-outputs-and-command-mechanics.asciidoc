@@ -67,7 +67,7 @@ connection.dispatch(async);
 [[custom-commands.mechanics-of-lettuce-commands]]
 == Mechanics of Lettuce commands
 
-Lettuce uses the command pattern to implement to execute commands. Every time a command is invoked, lettuce creates a command object (`Command` or types implementing `RedisCommand`). Commands can carry arguments (`CommandArgs`) and an output (subclasses of `CommandOutput`). Both are optional. The two mandatory properties are the command type (see `CommandType` or a type implementing `ProtocolKeyword`) and a `RedisCodec`. If you dispatch commands by yourself, do not reuse command instances to dispatch commands more than once. Commands that were executed once have the completed flag set and cannot be reused.
+Lettuce uses the command pattern to implement to execute commands. Every time a command is invoked, Lettuce creates a command object (`Command` or types implementing `RedisCommand`). Commands can carry arguments (`CommandArgs`) and an output (subclasses of `CommandOutput`). Both are optional. The two mandatory properties are the command type (see `CommandType` or a type implementing `ProtocolKeyword`) and a `RedisCodec`. If you dispatch commands by yourself, do not reuse command instances to dispatch commands more than once. Commands that were executed once have the completed flag set and cannot be reused.
 
 [[custom-commands.arguments]]
 === Arguments
@@ -101,12 +101,12 @@ RedisCommand<String, String, String> command = new Command<>(CommandType.SET,
 * byte array
 * `CommandType`, `CommandKeyword` and generic `ProtocolKeyword`
 
-The sequence of args and keywords is not validated by lettuce beyond the supported data types, meaning Redis will report errors if the command syntax is not correct.
+The sequence of args and keywords is not validated by Lettuce beyond the supported data types, meaning Redis will report errors if the command syntax is not correct.
 
 [[custom-commands.outputs]]
 === Outputs
 
-Commands producing an output are required to consume the output. lettuce supports type-safe conversion of the response into the appropriate result types. The output handlers derive from the `CommandOutput` base class. lettuce provides a wide range of output types (see the `com.lambdaworks.redis.output` package for details). Command outputs are mostly used to return the result as the whole object. The response is available as soon as the whole command output is processed. There are cases, where you might want to stream the response instead of allocating a significant amount of memory and return the whole response as one. These types are called streaming outputs. Following implementations ship with lettuce:
+Commands producing an output are required to consume the output. Lettuce supports type-safe conversion of the response into the appropriate result types. The output handlers derive from the `CommandOutput` base class. Lettuce provides a wide range of output types (see the `com.lambdaworks.redis.output` package for details). Command outputs are mostly used to return the result as the whole object. The response is available as soon as the whole command output is processed. There are cases, where you might want to stream the response instead of allocating a significant amount of memory and return the whole response as one. These types are called streaming outputs. Following implementations ship with Lettuce:
 
 * `KeyStreamingOutput`
 * `KeyValueScanStreamingOutput`
@@ -154,7 +154,7 @@ Command<String, String, List<String>> command = new Command<>(CommandType.HKEYS,
 
 Great, that you made it up to here. You might want to know now, how to synchronize the command completion, work with ``Future``s or how about the reactive API. The simple way is using the `dispatch(…)` method of the according wrapper. If this is not sufficient, then continue on reading.
 
-The `dispatch()` method on a stateful Redis connection is not opinionated at all how you are using lettuce, whether it is synchronous or reactive. The only thing this method does is dispatching the command. The response handler handles decoding the command and completing the command once it's done. The asynchronous command processing is the only operating mode of lettuce.
+The `dispatch()` method on a stateful Redis connection is not opinionated at all how you are using Lettuce, whether it is synchronous or reactive. The only thing this method does is dispatching the command. The response handler handles decoding the command and completing the command once it's done. The asynchronous command processing is the only operating mode of Lettuce.
 
 The `RedisCommand` interface provides methods to `complete()`, `cancel()` and `completeExceptionally()` the command. The `complete()` methods are called by the response handler as soon as the command is completed. Redis commands can be wrapped and augmented by that way. Wrapping is used when using transactions (`MULTI`) or Redis Cluster.
 
@@ -201,7 +201,7 @@ connection.dispatch(async);
 [[custom-commands.synchronous]]
 === Synchronous
 
-The synchronous API of lettuce uses future synchronization to provide a synchronous view.
+The synchronous API of Lettuce uses future synchronization to provide a synchronous view.
 
 [[custom-commands.reactive]]
 === Reactive

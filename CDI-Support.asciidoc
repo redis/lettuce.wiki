@@ -1,4 +1,4 @@
-CDI support for Lettuce is available for `RedisClient` and `RedisClusterClient`. You need to provide a `RedisURI` in order to get lettuce injected.
+CDI support for Lettuce is available for `RedisClient` and `RedisClusterClient`. You need to provide a `RedisURI` in order to get Lettuce injected.
 
 [[redisuri-producer]]
 === RedisURI producer
@@ -13,7 +13,7 @@ public RedisURI redisURI() {
 }
 ----
 
-lettuce also supports qualified ``RedisURI``'s:
+Lettuce also supports qualified ``RedisURI``'s:
 
 [source,java]
 ----
@@ -27,7 +27,7 @@ public RedisURI redisURI() {
 [[injection]]
 === Injection
 
-After declaring your ``RedisURI``'s you can start using lettuce in your classes:
+After declaring your ``RedisURI``'s you can start using Lettuce in your classes:
 
 [source,java]
 ----
@@ -66,10 +66,10 @@ public class InjectedClient {
 [[activating-lettuces-cdi-extension]]
 === Activating Lettuce's CDI extension
 
-By default, you just drop lettuce on your classpath and declare at least one `RedisURI` bean. That's all.
+By default, you just drop Lettuce on your classpath and declare at least one `RedisURI` bean. That's all.
 
 The CDI extension registers one bean pair (`RedisClient` and `RedisClusterClient`) per discovered `RedisURI`. This means,
 if you do not declare any `RedisURI` producers, the CDI extension won't be activated at all. This way you can use
-lettuce in CDI-capable containers without even activating the CDI extension.
+Lettuce in CDI-capable containers without even activating the CDI extension.
 
 All produced beans (`RedisClient` and `RedisClusterClient`) remain active as long as your application is running since the beans are `@ApplicationScoped`.

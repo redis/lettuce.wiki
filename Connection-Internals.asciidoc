@@ -1,5 +1,5 @@
 
-Connections and netty connection events in lettuce are handled by a chain of channel handlers.
+Connections and netty connection events in Lettuce are handled by a chain of channel handlers.
 
 * Channel Initializer
 * SSL Handler (for SSL connections)
@@ -7,9 +7,9 @@ Connections and netty connection events in lettuce are handled by a chain of cha
 * Connection Watchdog (Reconnect)
 * Channel Group Listener (register channels in a channel group)
 * Command Handler (buffering commands/reply state machine/encode commands to channel)
-* Connection (command trigger, external command control by lettuce users)
+* Connection (command trigger, external command control by Lettuce users)
 
-Connecting to lettuce has four phases:
+Connecting to Lettuce has four phases:
 
 1.  Not connected
 2.  Connected to channel (usually triggered by `connect()`, the TCP channel is open)

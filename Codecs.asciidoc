@@ -9,7 +9,7 @@ StatefulRedisConnection<K, V> connect(RedisCodec<K, V> codec)
 StatefulRedisPubSubConnection<K, V> connectPubSub(RedisCodec<K, V> codec)
 ----
 
-lettuce ships with predefined codecs:
+Lettuce ships with predefined codecs:
 
 * `io.lettuce.core.codec.ByteArrayCodec` - use `byte[]` for keys and values
 * `io.lettuce.core.codec.StringCodec` - use Strings for keys and values. Using the default charset or a specified `Charset` with improved support for `US_ASCII` and `UTF-8`.
@@ -28,7 +28,7 @@ Keys and values can be encoded independently from each other which means the key
 [[codecs.why-bytebuffer-instead-of-byte]]
 === Why `ByteBuffer` instead of `byte[]`
 
-The `RedisCodec` interface accepts and returns ``ByteBuffer``s for data interchange. A `ByteBuffer` is not opinionated about the source of the underlying bytes. The `byte[]` interface of lettuce 3.x required the user to provide an array with the exact data for interchange. So if you have an array where you want to use only a subset, you're required to create a new instance of a byte array and copy the data. The same applies if you have a different byte source (e.g. netty's `ByteBuf` or an NIO `ByteBuffer`). The ``ByteBuffer``s for decoding are pointers to the underlying data. ``ByteBuffer``s for encoding data can be either pure pointers or allocated memory. lettuce does not free any memory (such as pooled buffers).
+The `RedisCodec` interface accepts and returns ``ByteBuffer``s for data interchange. A `ByteBuffer` is not opinionated about the source of the underlying bytes. The `byte[]` interface of Lettuce 3.x required the user to provide an array with the exact data for interchange. So if you have an array where you want to use only a subset, you're required to create a new instance of a byte array and copy the data. The same applies if you have a different byte source (e.g. netty's `ByteBuf` or an NIO `ByteBuffer`). The ``ByteBuffer``s for decoding are pointers to the underlying data. ``ByteBuffer``s for encoding data can be either pure pointers or allocated memory. Lettuce does not free any memory (such as pooled buffers).
 
 [[codecs.diversity-in-codecs]]
 === Diversity in Codecs
@@ -40,7 +40,7 @@ The key and value limitation of codecs is intentionally and a balance amongst co
 === Multi-Threading
 
 A key point in Codecs is that Codecs are shared resources and can be used by multiple threads. Your
-Codec needs to be thread-safe (by shared-nothing, pooling or synchronization). Every logical lettuce connection uses its codec instance. Codec instances are shared as soon as multiple threads are issuing commands or if you use Redis Cluster.
+Codec needs to be thread-safe (by shared-nothing, pooling or synchronization). Every logical Lettuce connection uses its codec instance. Codec instances are shared as soon as multiple threads are issuing commands or if you use Redis Cluster.
 
 [[codecs.compression]]
 === Compression

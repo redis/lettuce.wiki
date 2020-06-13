@@ -209,11 +209,11 @@ The example prints the following line:
 ----
 
 [[reactive.5.creating-flux-and-mono-using-lettuce]]
-== Creating `Flux` and `Mono` using lettuce
+== Creating `Flux` and `Mono` using Lettuce
 
 There are many ways to establish publishers. You have already seen `just()`, `take()` and `collectList()`. Refer to the http://projectreactor.io/docs/[Project Reactor documentation] for many more methods that you can use to create `Flux` and `Mono`.
 
-lettuce publishers can be used for initial and chaining operations. When using lettuce publishers, you will notice the non-blocking behavior. This is because all I/O and command processing are handled asynchronously using the netty EventLoop.
+Lettuce publishers can be used for initial and chaining operations. When using Lettuce publishers, you will notice the non-blocking behavior. This is because all I/O and command processing are handled asynchronously using the netty EventLoop.
 
 Connecting to Redis is insanely simple:
 
@@ -246,7 +246,7 @@ commands
 
 The execution is handled asynchronously, and the invoking Thread can be used to processed in processing while the operation is completed on the Netty EventLoop threads. Due to its decoupled nature, the calling method can be left before the execution of the `Publisher<T>` is finished.
 
-lettuce publishers can be used within the context of chaining to load multiple keys asynchronously:
+Lettuce publishers can be used within the context of chaining to load multiple keys asynchronously:
 
 [source,java]
 ----
@@ -551,7 +551,7 @@ Map 1: Mark (parallel-1)
 Map 2: Mark (parallel-1)
 ----
 
-If you apply the same code to lettuce, you will notice a difference in the threads on which the second `flatMap()` is executed:
+If you apply the same code to Lettuce, you will notice a difference in the threads on which the second `flatMap()` is executed:
 
 [source,java]
 ----
@@ -580,7 +580,7 @@ Two things differ from the standalone examples:
 1.  The values are set rather concurrently than sequentially
 2.  The second `flatMap()` transformation prints the netty EventLoop thread name
 
-This is because lettuce publishers are executed and completed on the netty EventLoop threads by default.
+This is because Lettuce publishers are executed and completed on the netty EventLoop threads by default.
 
 `publishOn` instructs an Publisher to call its observer’s `onNext`, `onError`, and `onCompleted` methods on a particular Scheduler. Here, the order matters:
 
@@ -611,7 +611,7 @@ Schedulers allow direct scheduling of operations. Refer to the https://projectre
 [[reactive.5.redis-transactions]]
 == Redis Transactions
 
-lettuce provides a convenient way to use Redis Transactions in a reactive way. Commands that should be executed within a transaction can be executed after the `MULTI` command was executed. Functional chaining allows to execute commands within a closure, and each command receives its appropriate response. A cumulative response is also returned with `TransactionResult` in response to `EXEC`.
+Lettuce provides a convenient way to use Redis Transactions in a reactive way. Commands that should be executed within a transaction can be executed after the `MULTI` command was executed. Functional chaining allows to execute commands within a closure, and each command receives its appropriate response. A cumulative response is also returned with `TransactionResult` in response to `EXEC`.
 
 See link:Transactions#transactions-using-the-reactive-api[Transactions] for further details.
 

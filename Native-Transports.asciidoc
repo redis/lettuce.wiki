@@ -39,7 +39,7 @@ You can disable native transport use through system properties. Set `io.lettuce.
 [[unixdomainsockets.limitations]]
 == Limitations
 
-Native transport support does not work with the shaded version of lettuce because of two reasons:
+Native transport support does not work with the shaded version of Lettuce because of two reasons:
 
 1. `netty-transport-native-epoll` and `netty-transport-native-kqueue` are not packaged into the shaded jar. So adding the jar to the classpath will resolve in different netty base classes (such as `io.netty.channel.EventLoopGroup` instead of `com.lambdaworks.io.netty.channel.EventLoopGroup`)
 2.  Support for using epoll/kqueue with shaded netty requires netty 4.1 and all parts of netty to be shaded.
