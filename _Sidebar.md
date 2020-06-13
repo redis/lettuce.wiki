@@ -16,7 +16,7 @@
 * [[FAQ|Frequently-Asked-Questions]]
 
 **HA and Sharding**
-* [[Master/Replica|Master Replica]]
+* [[Upstream/Replica|Upstream Replica]]
 * [[Redis Sentinel|Redis Sentinel]]
 * [[Redis Cluster|Redis Cluster]]
 * [[ReadFrom Settings]]
