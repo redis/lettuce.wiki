@@ -146,7 +146,7 @@ public interface MixedCommands extends Commands {
 <3> Redis commands consist of one or multiple command parts or follow a different naming strategy. The recommended pattern for commands provided by modules is using dot notation. Command methods can derive from "camel humps" that style by placing a dot (`.`) between name parts.
 ====
 
-NOTE: Command names are attempted to be resolved against `CommandType` to participate in settings for known commands. These are primarily used to determine a command intent (whether a command is a read-only one). Commands are resolved case-sensitive. Use lower-case command names in `@Command` to resolve to an unknown command to e.g. enforce master-routing.
+NOTE: Command names are attempted to be resolved against `CommandType` to participate in settings for known commands. These are primarily used to determine a command intent (whether a command is a read-only one). Commands are resolved case-sensitive. Use lower-case command names in `@Command` to resolve to an unknown command to e.g. enforce upstream-routing.
 
 === CamelCase in method names
 

@@ -64,7 +64,7 @@ RedisClusterClient client = RedisClusterClient.create(redisUri);
 [[ssl.limitations]]
 == Limitations
 
-Lettuce supports SSL only on Redis Standalone and Redis Cluster connections and since 5.2, also for Master resolution using Redis Sentinel or Redis Master/Replicas.
+Lettuce supports SSL only on Redis Standalone and Redis Cluster connections and since 5.2, also for Upstream resolution using Redis Sentinel or Redis Upstream/Replicas.
 
 [[ssl.connection-procedure-and-reconnect]]
 == Connection Procedure and Reconnect
