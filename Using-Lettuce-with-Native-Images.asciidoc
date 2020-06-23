@@ -21,7 +21,7 @@ Starting as of Lettuce 5.3.2, the following configuration files are available:
 * `META-INF/native-image/io.lettuce/lettuce-core/proxy-config.json`
 * `META-INF/native-image/io.lettuce/lettuce-core/reflect-config.json`
 
-Those cover basic Lettuce operations for `RedisClient` and `RedisClusterClient`.
+Those cover Lettuce operations for `RedisClient` and `RedisClusterClient`.
 
 Depending on your configuration you might need additional configuration for Netty, HdrHistorgram (metrics collection), Reactive Libraries, and dynamic Redis Command interfaces.
 
