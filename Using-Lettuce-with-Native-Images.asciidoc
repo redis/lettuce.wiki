@@ -80,3 +80,118 @@ If you decide to use a specific reactive library with dynamic command interfaces
     "name": "io.reactivex.rxjava3.core.Flowable"
   }
 ----
+
+== Limitations
+
+=== Netty Config
+
+To properly start up the netty stack, the following reflection configuration is required for netty and the JDK in `reflect-config.json`:
+
+[source,json]
+----
+  {
+    "name":"io.netty.util.internal.shaded.org.jctools.queues.BaseMpscLinkedArrayQueueColdProducerFields",
+    "fields":[{"name":"producerLimit","allowUnsafeAccess" :  true}]
+  },
+  {
+    "name":"io.netty.util.internal.shaded.org.jctools.queues.BaseMpscLinkedArrayQueueConsumerFields",
+    "fields":[{"name":"consumerIndex","allowUnsafeAccess" :  true}]
+  },
+  {
+    "name":"io.netty.util.internal.shaded.org.jctools.queues.BaseMpscLinkedArrayQueueProducerFields",
+    "fields":[{"name":"producerIndex", "allowUnsafeAccess" :  true}]
+  },
+  {
+    "name":"io.netty.util.internal.shaded.org.jctools.queues.MpscArrayQueueConsumerIndexField",
+    "fields":[{"name":"consumerIndex", "allowUnsafeAccess" :  true}]
+  },
+  {
+    "name":"io.netty.util.internal.shaded.org.jctools.queues.MpscArrayQueueProducerIndexField",
+    "fields":[{"name":"producerIndex", "allowUnsafeAccess" :  true}]
+  },
+  {
+    "name":"io.netty.util.internal.shaded.org.jctools.queues.MpscArrayQueueProducerLimitField",
+    "fields":[{"name":"producerLimit","allowUnsafeAccess" :  true}]
+  },
+  {
+    "name":"java.nio.Buffer",
+    "fields":[{"name":"address", "allowUnsafeAccess":true}]
+  },
+  {
+    "name":"java.nio.DirectByteBuffer",
+    "fields":[{"name":"cleaner", "allowUnsafeAccess":true}],
+    "methods":[{"name":"<init>","parameterTypes":["long","int"] }]
+  },
+  {
+    "name":"io.netty.buffer.AbstractReferenceCountedByteBuf",
+    "fields":[{"name":"refCnt", "allowUnsafeAccess":true}]
+  },
+  {
+    "name":"io.netty.buffer.AbstractByteBufAllocator",
+    "allPublicMethods": true,
+    "allDeclaredFields":true,
+    "allDeclaredMethods":true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name":"io.netty.buffer.PooledByteBufAllocator",
+    "allPublicMethods": true,
+    "allDeclaredFields":true,
+    "allDeclaredMethods":true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name":"io.netty.channel.ChannelDuplexHandler",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name":"io.netty.channel.ChannelHandlerAdapter",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.channel.ChannelInboundHandlerAdapter",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.channel.ChannelInitializer",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.channel.ChannelOutboundHandlerAdapter",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.channel.DefaultChannelPipeline$HeadContext",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.channel.DefaultChannelPipeline$TailContext",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.channel.socket.nio.NioSocketChannel",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name": "io.netty.handler.codec.MessageToByteEncoder",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  },
+  {
+    "name":"io.netty.util.ReferenceCountUtil",
+    "allPublicMethods": true,
+    "allDeclaredConstructors":true
+  }
+----
+
+=== Functionality
+
+We don't have found a way yet to invoke default interface methods on proxies without `MethodHandle`. Hence the `NodeSelection` API (`masters()`, `all()` and others on `RedisAdvancedClusterCommands` and `RedisAdvancedClusterAsyncCommands`) do not work.
