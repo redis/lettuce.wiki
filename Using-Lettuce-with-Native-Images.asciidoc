@@ -83,6 +83,8 @@ If you decide to use a specific reactive library with dynamic command interfaces
 
 == Limitations
 
+For now, native images must be compiled with `--report-unsupported-elements-at-runtime` to ignore missing Method Handles and annotation synthetization failures.
+
 === Netty Config
 
 To properly start up the netty stack, the following reflection configuration is required for netty and the JDK in `reflect-config.json`:
