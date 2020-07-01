@@ -118,5 +118,5 @@ redis2.close();
 
 redis.multi();
 redis.append(key, "foo");
-redis.exec()); // result is a empty list because of the changed key
+redis.exec(); // result is an empty list because of the changed key
 ----
