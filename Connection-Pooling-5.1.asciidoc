@@ -125,7 +125,7 @@ CompletableFuture<TransactionResult> transactionResult = pool.acquire().thenComp
     async.multi();
     async.set("key", "value");
     async.set("key2", "value2");
-    return async.exec().whenComplete((s, throwable) -> pool.release(c));
+    return async.exec().whenComplete((s, throwable) -> pool.release(connection));
 });
 
 // terminating
@@ -147,15 +147,15 @@ AsyncPool<StatefulRedisClusterConnection<String, String>> pool = AsyncConnection
 // execute work
 CompletableFuture<String> setResult = pool.acquire().thenCompose(connection -> {
 
-    RedisAsyncCommands<String, String> async = connection.async();
+    RedisAdvancedClusterAsyncCommands<String, String> async = connection.async();
 
     async.set("key", "value");
-    return async.async.set("key2", "value2").whenComplete((s, throwable) -> pool.release(c));
+    return async.set("key2", "value2").whenComplete((s, throwable) -> pool.release(connection));
 });
 
 // terminating
 pool.closeAsync();
 
 // after pool completion
-client.shutdownAsync();
+clusterClient.shutdownAsync();
 ----
