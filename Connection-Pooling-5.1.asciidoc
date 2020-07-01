@@ -141,7 +141,7 @@ client.shutdownAsync();
 ----
 RedisClusterClient clusterClient = RedisClusterClient.create(RedisURI.create(host, port));
 
-AsyncPool<StatefulRedisConnection<String, String>> pool = AsyncConnectionPoolSupport.createBoundedObjectPool(
+AsyncPool<StatefulRedisClusterConnection<String, String>> pool = AsyncConnectionPoolSupport.createBoundedObjectPool(
         () -> clusterClient.connectAsync(StringCodec.UTF8), BoundedPoolConfig.create());
 
 // execute work
