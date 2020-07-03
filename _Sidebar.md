@@ -30,6 +30,8 @@
 * [[Unix Domain Sockets|Unix-Domain-Sockets]]
 * [[Streaming API|Streaming-API]]
 * [[Events|Connection-Events]]
+* [[Command Latency Metrics|Command-Latency-Metrics]]
+* [[Tracing|Tracing]]
 * [[Stateful Connections|Stateful-Connections]]
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
 * [[Connection Pooling|Connection-Pooling-5.1]]
