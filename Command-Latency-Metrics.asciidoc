@@ -105,7 +105,7 @@ host/connection point will be recorded separately which allows to inspect every 
 |===
 
 [[latency-metrics.eventpublisher-options]]
-== EventPublisher Options
+=== EventPublisher Options
 
 The following settings are available to configure from `DefaultEventPublisherOptions`:
 
