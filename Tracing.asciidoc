@@ -5,7 +5,7 @@ endif::[]
 Tracing gives insights about individual Redis commands sent to Redis to trace their frequency, duration and to trace of which commands a particular activity consists. Lettuce provides a tracing SPI to avoid mandatory tracing library dependencies. Lettuce ships a default implementation for Brave which can be configured through {client-resources-link}.
 
 [[observability.tracing.brave]]
-=== Brave
+== Brave
 
 With Brave tracing enabled, Lettuce creates a span for each Redis command. The following options can be configured:
 
@@ -14,7 +14,7 @@ With Brave tracing enabled, Lettuce creates a span for each Redis command. The f
 * `Span` customizer. Allows for customization of spans based on the actual Redis `Command` object.
 * Inclusion/Exclusion of all command arguments in a span. By default, all arguments are included.
 
-=== Prerequisites
+== Prerequisites
 
 Lettuce requires the Brave dependency (at least 5.1) to provide Tracing functionality. Make sure to include that dependency on your classpath. 
 
