@@ -1,3 +1,7 @@
+ifdef::env-github[]
+:client-resources-link: link:Configuring-Client-resources[client resources]
+endif::[]
+
 Command latency metrics give insight about command execution and latencies. Metrics are collected for every completed command and are enabled by default.
 
 Each command is tracked with:
@@ -9,7 +13,7 @@ Each command is tracked with:
 Command latencies are tracked on remote endpoint (distinction by host and port or socket path) and command type level (`GET`, `SET`, ...). It is possible to track command latencies on a per-connection level (see `DefaultCommandLatencyCollectorOptions`).
 
 Command latencies are transported using Events on the `EventBus`. The `EventBus` can be obtained from
-the link:Configuring-Client-resources[ClientResources] of the client instance. Please keep in mind that the `EventBus` is used for various
+the {client-resources-link} of the client instance. Please keep in mind that the `EventBus` is used for various
 event types. Filter on the event type if you're interested only in particular event types.
 
 [source,java]
