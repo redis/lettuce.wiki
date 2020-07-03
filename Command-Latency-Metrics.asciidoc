@@ -29,7 +29,7 @@ Subscription subscription = eventBus.get()
 
 The `EventBus` uses rx-java to publish events. This example prints the received latencies to `stdout`. The interval and the collection of command latency metrics can be configured in the `ClientResources`.
 
-=== Prerequisites
+== Prerequisites
 
 Lettuce requires the LatencyUtils dependency (at least 2.0) to provide latency metrics. Make sure to include that dependency on your classpath. Otherwise, you won’t be able using latency metrics.
 
