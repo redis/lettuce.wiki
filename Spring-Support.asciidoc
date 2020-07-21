@@ -1,9 +1,9 @@
+⚠️ *Lettuce's Spring support is deprecated as of version 5.3 and removed in Lettuce 6.*
+
 [[spring.spring-data-redis]]
 === Spring Data Redis
 
 Using Lettuce through http://docs.spring.io/spring-data/redis/docs/current/reference/html/[Spring Data Redis] provides familiar Spring abstractions for Redis usage. It integrates well with other Spring components such as Spring Session or Spring Boot. See Spring Data Redis http://docs.spring.io/spring-data/redis/docs/current/reference/html/#redis:connectors:lettuce[reference documentation] for lettuce usage.
-
-:warning: Lettuce's Spring support is deprecated as of version 5.3 and removed in Lettuce 6.
 
 [[spring.redis-client]]
 === Redis Client
