@@ -1,4 +1,4 @@
-⚠️ *Lettuce's Spring support is deprecated as of version 5.3 and removed in Lettuce 6.*
+:warning: *Lettuce's Spring support is deprecated as of version 5.3 and removed in Lettuce 6.*
 
 [[spring.spring-data-redis]]
 === Spring Data Redis
