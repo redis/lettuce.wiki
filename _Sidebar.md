@@ -41,7 +41,6 @@
 **Integration and Extension**
 * [[Codecs|Codecs]]
 * [[CDI Support|CDI-Support]]
-* [[Spring Support|Spring-Support]]
 
 **Archive**
 * [[Getting started (3.x)|Getting-started-(3.x)]]
