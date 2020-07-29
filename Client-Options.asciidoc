@@ -42,6 +42,14 @@ This flag also has the effect that disconnected connections will refuse commands
 
 If this flag is `true` any queued commands will be canceled when a reconnect fails within the activation sequence. The reconnect itself has two phases: Socket connection and protocol/connection activation. In case a connect timeout occurs, a connection reset, host lookup fails, this does not affect the cancelation of commands. In contrast, where the protocol/connection activation fails due to SSL errors or PING before activating connection failure, queued commands are canceled.
 
+|Policy how to reclaim decode buffer memory
+|decodeBufferPolicy
+|ratio-based at 75%
+
+3+|Since: 6.0
+
+Policy to discard read bytes from the decoding aggregation buffer to reclaim memory. See `DecodeBufferPolicies` for available strategies.
+
 |Suspend reconnect on protocol failure
 |suspendReconnectOnProtocolFailure
 |false (was introduced in 3.1 with default true) 
