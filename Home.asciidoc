@@ -34,4 +34,6 @@ link:Asynchronous-Connections[asynchronous] and link:Reactive-API-%285.0%29[reac
 Multiple connections are efficiently managed by the excellent https://github.com/netty/netty[netty] NIO
 framework. Support for advanced Redis features such as Sentinel, Cluster, and Redis data models is included.
 
-Lettuce supports the RESP2 protocol and with this, it supports Redis 2.x up to 5.x.
+Lettuce 5.x supports the RESP2 protocol and with this, it supports Redis 2.x up to 6.x.
+
+Lettuce 6.x supports both, RESP2 and RESP3 protocols and it supports Redis 2.x up to 6.x.
