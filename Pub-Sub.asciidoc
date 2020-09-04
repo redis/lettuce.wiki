@@ -31,6 +31,8 @@ sync.subscribe("channel");
 ----
 ====
 
+NOTE: Don't issue blocking calls (includes synchronous API calls to Lettuce) from inside of Pub/Sub callbacks as this would block the EventLoop. If you need to fetch data from Redis from inside a callback, please use the asynchronous API.
+
 .Asynchronous subscription
 ====
 [source,java]
