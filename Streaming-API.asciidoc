@@ -12,7 +12,7 @@ There are 4 StreamingChannels accepting different data types:
 
 The result of the steaming methods is the count of keys/values/key-value pairs as `long` value.
 
-NOTE: Don't make issue blocking calls (includes synchronous API calls to Lettuce) from inside of callbacks such as the streaming API. If you need to fetch data from Redis from inside a `StreamingChannel` callback, please use the asynchronous API or use the reactive API directly.
+NOTE: Don't issue blocking calls (includes synchronous API calls to Lettuce) from inside of callbacks such as the streaming API as this would block the EventLoop. If you need to fetch data from Redis from inside a `StreamingChannel` callback, please use the asynchronous API or use the reactive API directly.
 
 .Streaming results for `HGETALL`
 ====
