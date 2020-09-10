@@ -21,6 +21,12 @@ Dependency matrix for various Lettuce versions:
 |Lettuce 5.0 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 
 |Lettuce 5.1 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+
+|Lettuce 5.2 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+
+|Lettuce 5.3 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
+
+|Lettuce 6.0 |`4.1`          |not required  |`3.1 -`      |not required|`2.0 - 2.*` _optional_ |`2.0 - 2.*` _optional_
 |=======================================================================
 
 _Notes_
