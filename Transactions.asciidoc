@@ -1,6 +1,8 @@
-Transactions allow the execution of a group of commands in a single step. Transactions can be controlled using `WATCH`, `UNWATCH`, `EXEC`, `MULTI` and `DISCARD` commands. Synchronous, asynchronous, reactive and cluster API's allow the use of transactions.
+Transactions allow the execution of a group of commands in a single step. Transactions can be controlled using `WATCH`, `UNWATCH`, `EXEC`, `MULTI` and `DISCARD` commands. Synchronous, asynchronous, and reactive APIs allow the use of transactions.
 
-Redis responds to commands invoked during a transaction with a with `QUEUED` response. The response related to the execution of the command is received at the moment the `EXEC` command is processed, and the transaction is executed. The particular APIs behave in different ways:
+NOTE: Transactional use requires external synchronization when a single connection is used by multiple threads/processes. This can be achieved either by serializing transactions or by providing a dedicated connection to each concurrent process. Lettuce itself does not synchronize transactional/non-transactional invocations regardless of the used API facade.
+
+Redis responds to commands invoked during a transaction with a `QUEUED` response. The response related to the execution of the command is received at the moment the `EXEC` command is processed, and the transaction is executed. The particular APIs behave in different ways:
 
 * Synchronous: Invocations to the commands return `null` while they are invoked within a transaction. The `MULTI` command carries the response of the particular commands.
 * Asynchronous: The futures receive their response at the moment the `EXEC` command is processed. This happens while the `EXEC` response is received.
