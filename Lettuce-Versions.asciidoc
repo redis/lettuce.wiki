@@ -4,19 +4,15 @@ Lettuce is open source and will stay open source under the http://www.apache.org
 
 == Open Source Support
 
-Lettuce is developed and supported by individuals as open source project that is not part of their primary occupations. If you need support when planning to use or while using Lettuce, then the link:https://github.com/lettuce-io/lettuce-core#communication[open source eco-system] is your best primary option to get support. Get in touch with us if you require options beyond regular open source support.
+Lettuce is developed and supported by individuals as open-source project that is not part of their primary occupations. If you need support when planning to use or while using Lettuce, then the link:https://github.com/lettuce-io/lettuce-core#communication[open source eco-system] is your best primary option to get support. Get in touch with us if you require options beyond regular open-source support.
 
 == Supported Versions
 
 * 6.0.x is in development to support Redis 6 along with RESP 3.
-* 5.3.x is the latest and recommended line, supported until the end of 2021.
-* 5.2.x is the latest and recommended line, supported until the end of 2020 (to be superseded by 5.3 in mid 2020).
-* 5.1.x is EOL (end-of-life) as of September 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 5.2.x at your earliest convenience!
-* 4.5.x is EOL (end-of-life) as of August 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 5.2.x at your earliest convenience!
-
-== Planned Versions
-
-* 6.0 is planned with the availability of Redis 6.
+* 5.3.x is the latest and recommended line, supported until the end of 2021. 
+* 5.2.x is EOL (end-of-life) as of October 2020. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
+* 5.1.x is EOL (end-of-life) as of September 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
+* 4.5.x is EOL (end-of-life) as of August 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
 
 == Maintenance Phases
 
