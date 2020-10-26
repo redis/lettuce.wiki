@@ -132,8 +132,12 @@ All `ReadFrom` settings except `UPSTREAM` may return stale data because replicas
 |`REPLICA_PREFERRED` |Read from the replica nodes, but if none is unavailable, read from the upstream.
 
 |`NEAREST` |Read from any node of the cluster with the lowest latency.
+
+|`ANY` |Read from any node of the cluster.
+
+|`ANY_REPLICA` |Read from any replica of the cluster.
 |====
 
-TIP: The latency of the nodes is determined upon cluster topology refresh. If the topology view is never refreshed, values from the initial cluster nodes read are used.
+TIP: The latency of the nodes is determined upon the cluster topology refresh. If the topology view is never refreshed, values from the initial cluster nodes read are used.
 
 Custom read settings can be implemented by extending the `io.lettuce.core.ReadFrom` class.
