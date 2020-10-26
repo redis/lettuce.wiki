@@ -541,7 +541,7 @@ https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletionStage.h
 The following code falls back to a default value after it runs to an
 exception by using the `handle()` method:
 
-.Future listener receiving result and error objects 
+.Future listener receiving result and error objects
 ====
 [source,java]
 ----
