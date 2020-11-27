@@ -168,17 +168,16 @@ You are free to implement your command type or use one of the provided commands:
 [[custom-commands.fire-forget]]
 === Fire & Forget
 
-Fire&Forget is the simple-most way to dispatch commands. You just trigger it and then you do not care what happens with it, whether it completes or not, and you don't have access to the command output:
+Fire&Forget is the simple-most way to dispatch commands. You just trigger it and then you do not care what happens, whether the command completes or not, and you don't have access to the command output:
 
 [source,java]
 ----
 StatefulRedisConnection<String, String> connection = redis.getStatefulConnection();
 
-RedisCommand<String, String, String> command = new Command<>(CommandType.PING,
-                                        new StatusOutput<>(StringCodec.UTF8));
-
-connection.dispatch(command);
+connection.dispatch(CommandType.PING, VoidOutput.create());
 ----
+
+NOTE: `VoidOutput.create()` swallows also Redis error responses. If you want to just avoid response decoding, create a `VoidCodec` instance using its constructor to retain error response decoding.
 
 [[custom-commands.asynchronous]]
 === Asynchronous
