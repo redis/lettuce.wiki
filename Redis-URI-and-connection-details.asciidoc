@@ -25,7 +25,7 @@ _redis_ *://* [[_username_ *:*] _password_@] _host_ [*:* _port_] [*/* _database_
 
 *Redis Standalone (SSL)*
 
-_rediss_ *://* [[_username_ *:*] _password_@] _host_ [*:* _port_] [*/* _database_][*?* [_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&_database=database_]]
+_redis_ *://* [[_username_ *:*] _password_@] _host_ [*:* _port_] [*/* _database_][*?* [_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&_database=database_]]
 
 *Redis Standalone (Unix Domain Sockets)*
 
