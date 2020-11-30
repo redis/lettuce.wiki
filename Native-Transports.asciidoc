@@ -2,16 +2,18 @@ ifdef::env-github[]
 :uds-link: link:Unix%20Domain%20Sockets[Unix Domain Sockets]
 endif::[]
 
-Netty provides two platform-specific JNI transports:
+[[native.transport]]
+Netty provides three platform-specific JNI transports:
 
 * epoll on Linux
+* io_uring on Linux (Incubator)
 * kqueue on MacOS/BSD
 
 Lettuce defaults to native transports if the appropriate library is available within its runtime. Using a native transport adds features specific to a particular platform, generate less garbage and generally improve performance when compared to the NIO based transport. Native transports are required to connect to Redis via {uds-link} and are suitable for TCP connections as well.
 
 Native transports are available with:
 
-* Linux x86_64 systems with a minimum netty version of `4.0.26.Final`, requiring `netty-transport-native-epoll`, classifier `linux-x86_64`
+* Linux epoll x86_64 systems with a minimum netty version of `4.0.26.Final`, requiring `netty-transport-native-epoll`, classifier `linux-x86_64`
 +
 [source,xml]
 ----
@@ -19,6 +21,17 @@ Native transports are available with:
     <groupId>io.netty</groupId>
     <artifactId>netty-transport-native-epoll</artifactId>
     <version>${netty-version}</version>
+    <classifier>linux-x86_64</classifier>
+</dependency>
+----
+* Linux io_uring x86_64 systems with a minimum netty version of `4.1.53.Final`, requiring `netty-incubator-transport-native-io_uring`, classifier `linux-x86_64`. Note that this transport is still experimental.
++
+[source,xml]
+----
+<dependency>
+    <groupId>io.netty.incubator</groupId>
+    <artifactId>netty-incubator-transport-native-io_uring</artifactId>
+    <version>0.0.1.Final</version>
     <classifier>linux-x86_64</classifier>
 </dependency>
 ----
@@ -34,7 +47,7 @@ Native transports are available with:
 </dependency>
 ----
 
-You can disable native transport use through system properties. Set `io.lettuce.core.epoll` respective `io.lettuce.core.kqueue` to `false` (default is `true`, if unset).
+You can disable native transport use through system properties. Set `io.lettuce.core.epoll`, `io.lettuce.core.iouring` respective `io.lettuce.core.kqueue` to `false` (default is `true`, if unset).
 
 [[unixdomainsockets.limitations]]
 == Limitations
