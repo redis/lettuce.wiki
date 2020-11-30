@@ -2,7 +2,13 @@ ifdef::env-github[]
 :client-resources-link: link:Configuring-Client-resources[client resources]
 endif::[]
 
-Command latency metrics give insight about command execution and latencies. Metrics are collected for every completed command and are enabled by default.
+Command latency metrics give insight into command execution and latencies. Metrics are collected for every completed command. Lettuce has two mechanisms to collect latency metrics:
+
+* <<command.latency.metrics.builtin,Built-in>> (since version 3.4 using HdrHistogram and LatencyUtils. Enabled by default if both libraries are available on the classpath.)
+* <<command.latency.metrics.micrometer,Micrometer>> (since version 6.1)
+
+[[command.latency.metrics.builtin]]
+## Built-in latency tracking
 
 Each command is tracked with:
 
@@ -27,7 +33,7 @@ Subscription subscription = eventBus.get()
                 .subscribe(e -> System.out.println(e.getLatencies()));
 ----
 
-The `EventBus` uses rx-java to publish events. This example prints the received latencies to `stdout`. The interval and the collection of command latency metrics can be configured in the `ClientResources`.
+The `EventBus` uses Reactor Processors to publish events. This example prints the received latencies to `stdout`. The interval and the collection of command latency metrics can be configured in the `ClientResources`.
 
 === Prerequisites
 
@@ -46,6 +52,7 @@ If using Maven, add the following dependency to your pom.xml:
 
 
 [[latency-metrics.disabling-command-latency-metrics]]
+[[command.latency.metrics.builtin.disabling]]
 === Disabling command latency metrics
 
 To disable metrics collection, use own `ClientResources` with a disabled `DefaultCommandLatencyCollectorOptions`:
@@ -61,6 +68,7 @@ RedisClient client = RedisClient.create(res);
 ----
 
 [[clatency-metrics.ommandlatencycollector-options]]
+[[command.latency.metrics.builtin.options]]
 === CommandLatencyCollector Options
 
 The following settings are available to configure from `DefaultCommandLatencyCollectorOptions`:
@@ -92,19 +100,20 @@ The following settings are available to configure from `DefaultCommandLatencyCol
 |resetLatenciesAfterEvent
 |true
 
-3+|Allows to control whether the latency metrics are reset to zero one they were published. Setting `resetLatenciesAfterEvent` allows to accumulate metrics over a long period for long-term analytics.
+3+|Allows controlling whether the latency metrics are reset to zero one they were published. Setting `resetLatenciesAfterEvent` allows accumulating metrics over a long period for long-term analytics.
 
 |*Local socket distinction*
 |localDistinction
 |false
 
 3+|Enables per connection metrics tracking instead of per host/port. If `true`, multiple connections to the same
-host/connection point will be recorded separately which allows to inspect every connection individually. If
+host/connection point will be recorded separately which allows to inspection of every connection individually. If
 `false`, multiple connections to the same host/connection point will be recorded together. This allows a consolidated view on one particular service.
 
 |===
 
 [[latency-metrics.eventpublisher-options]]
+[[command.latency.metrics.builtin.eventpublisher-options]]
 === EventPublisher Options
 
 The following settings are available to configure from `DefaultEventPublisherOptions`:
@@ -131,4 +140,94 @@ The following settings are available to configure from `DefaultEventPublisherOpt
 
 3+|The interval for the event publishing.
 
+|===
+
+[[command.latency.metrics.micrometer]]
+## Micrometer
+
+Commands are tracked by using two Micrometer ``Time``s: `lettuce.command.firstresponse` and `lettuce.command.completion`. The following tags are attached to each timer:
+
+* `command`: Name of the command (`GET`, `SET`, ...)
+* `local`: Local socket (`localhost/127.0.0.1:45243` or `ANY` when local distinction is disabled, which is the default behavior)
+* `remote`: Remote socket (`localhost/127.0.0.1:6379`)
+
+Command latencies are reported using the provided `MeterRegistry`.
+
+[source,java]
+----
+MeterRegistry meterRegistry = …;
+MicrometerOptions options = MicrometerOptions.create();
+ClientResources resources = ClientResources.builder().commandLatencyRecorder(new MicrometerCommandLatencyRecorder(meterRegistry, options)).build();
+
+RedisClient client = RedisClient.create(resources);
+----
+
+
+=== Prerequisites
+
+Lettuce requires Micrometer (`micrometer-core`) to integrate with Micrometer. 
+
+If using Maven, add the following dependency to your pom.xml:
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-core</artifactId>
+    <version>${micrometer.version}</version> <!-- e.g. micrometer.version==1.6.0 -->
+</dependency>
+----
+
+[[command.latency.metrics.micrometer-options]]
+=== Micrometer Options
+
+The following settings are available to configure from `MicrometerOptions`:
+
+[options="header",cols="d,m,m"]]
+|===
+|Name|Method|Default
+
+|*Disable metrics tracking*
+|disable
+|false
+
+3+|Disables tracking of command latency metrics.
+
+|*Histogram*
+|histogram
+|false
+
+3+|Enable histogram buckets used to generate aggregable percentile approximations in monitoring systems that have query facilities to do so.
+
+|*Local socket distinction*
+|localDistinction
+|false
+
+3+|Enables per connection metrics tracking instead of per host/port. If `true`, multiple connections to the same
+host/connection point will be recorded separately which allows to inspection of every connection individually. If
+`false`, multiple connections to the same host/connection point will be recorded together. This allows a consolidated view on one particular service.
+
+|*Maximum Latency*
+|maxLatency
+|5 Minutes
+
+3+|Sets the maximum value that this timer is expected to observe. Applies only if Histogram publishing is enabled.
+
+|*Minimum Latency*
+|minLatency
+|1ms
+
+3+|Sets the minimum value that this timer is expected to observe. Applies only if Histogram publishing is enabled.
+
+|*Additional Tags*
+|tags
+|Tags.empty()
+
+3+|Extra tags to add to the generated metrics.
+
+|*Latency percentiles*
+|targetPercentiles
+|50.0, 90.0, 95.0, 99.0, 99.9
+
+3+|An `double`-array of percentiles for latency metrics. Applies only if Histogram publishing is enabled.
 |===
