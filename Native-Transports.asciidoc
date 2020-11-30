@@ -13,7 +13,7 @@ Lettuce defaults to native transports if the appropriate library is available wi
 
 Native transports are available with:
 
-* Linux epoll x86_64 systems with a minimum netty version of `4.0.26.Final`, requiring `netty-transport-native-epoll`, classifier `linux-x86_64`
+* Linux **epoll** x86_64 systems with a minimum netty version of `4.0.26.Final`, requiring `netty-transport-native-epoll`, classifier `linux-x86_64`
 +
 [source,xml]
 ----
@@ -24,7 +24,7 @@ Native transports are available with:
     <classifier>linux-x86_64</classifier>
 </dependency>
 ----
-* Linux io_uring x86_64 systems with a minimum netty version of `4.1.53.Final`, requiring `netty-incubator-transport-native-io_uring`, classifier `linux-x86_64`. Note that this transport is still experimental.
+* Linux **io_uring** x86_64 systems with a minimum netty version of `4.1.53.Final`, requiring `netty-incubator-transport-native-io_uring`, classifier `linux-x86_64`. Note that this transport is still experimental.
 +
 [source,xml]
 ----
@@ -35,7 +35,7 @@ Native transports are available with:
     <classifier>linux-x86_64</classifier>
 </dependency>
 ----
-* MacOS x86_64 systems with a minimum netty version of `4.1.11.Final`, requiring `netty-transport-native-kqueue`, classifier `osx-x86_64`
+* MacOS **kqueue** x86_64 systems with a minimum netty version of `4.1.11.Final`, requiring `netty-transport-native-kqueue`, classifier `osx-x86_64`
 +
 [source,xml]
 ----
