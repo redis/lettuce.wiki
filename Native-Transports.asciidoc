@@ -24,7 +24,7 @@ Native transports are available with:
     <classifier>linux-x86_64</classifier>
 </dependency>
 ----
-* Linux **io_uring** x86_64 systems with a minimum netty version of `4.1.53.Final`, requiring `netty-incubator-transport-native-io_uring`, classifier `linux-x86_64`. Note that this transport is still experimental.
+* Linux **io_uring** x86_64 systems with a minimum netty version of `4.1.54.Final`, requiring `netty-incubator-transport-native-io_uring`, classifier `linux-x86_64`. Note that this transport is still experimental.
 +
 [source,xml]
 ----
