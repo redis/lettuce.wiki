@@ -11,7 +11,7 @@ guidelines before reporting a new Lettuce issue or open a pull request.
 If you have any questions about the Lettuce usage or want to share some information with the
 community, please go to one of the following places:
 
-* [Google group](https://groups.google.com/g/lettuce-redis-client-users)
+* [GitHub Discussions](https://github.com/lettuce-io/lettuce-core/discussions)
 * [![Join the chat at https://gitter.im/lettuce-io/Lobby](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/lettuce-io/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) for chatting
 
 More resources:
