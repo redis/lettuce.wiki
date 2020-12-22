@@ -8,11 +8,11 @@ Lettuce is developed and supported by individuals as open-source project that is
 
 == Supported Versions
 
-* 6.0.x is in development to support Redis 6 along with RESP 3.
-* 5.3.x is the latest and recommended line, supported until the end of 2021. 
-* 5.2.x is EOL (end-of-life) as of October 2020. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
-* 5.1.x is EOL (end-of-life) as of September 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
-* 4.5.x is EOL (end-of-life) as of August 2019. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
+* `6.0.x` is in development to support Redis 6 along with RESP 3.
+* `5.3.x` is the latest and recommended line, supported until the end of 2021. 
+* `5.2.x` is EOL (end-of-life) as of **October 2020**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
+* `5.1.x` is EOL (end-of-life) as of **September 2019**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
+* `4.5.x` is EOL (end-of-life) as of **August 2019**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
 
 == Maintenance Phases
 
@@ -32,7 +32,7 @@ General Support also includes security vulnerability resolutions and critical bu
 General Support begins on the date a Major Release enters General Availability for at least 12 months after the initial release.
 
 | Technical Guidance
-| Technical Guidance is available when General Support ends, typically after reaching end of life of a release line. Users may continue to access self-service such as Stack Overflow or [GitHub Discussions](https://github.com/lettuce-io/lettuce-core/discussions).
+| Technical Guidance is available when General Support ends, typically after reaching end of life of a release line. Users may continue to access self-service such as Stack Overflow or https://github.com/lettuce-io/lettuce-core/discussions[GitHub Discussions].
 |===
 
 Maintenance phase transition between releases: 
