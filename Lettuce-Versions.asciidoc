@@ -32,7 +32,7 @@ General Support also includes security vulnerability resolutions and critical bu
 General Support begins on the date a Major Release enters General Availability for at least 12 months after the initial release.
 
 | Technical Guidance
-| Technical Guidance is available when General Support ends, typically after reaching end of life of a release line. Users may continue to access self-service such as Stack Overflow or the Mailing list.
+| Technical Guidance is available when General Support ends, typically after reaching end of life of a release line. Users may continue to access self-service such as Stack Overflow or [GitHub Discussions](https://github.com/lettuce-io/lettuce-core/discussions).
 |===
 
 Maintenance phase transition between releases: 
