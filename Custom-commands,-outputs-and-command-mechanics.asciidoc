@@ -56,7 +56,7 @@ Observable<String> response = redis.dispatch(CommandType.SET, new StatusOutput<>
 StatefulRedisConnection<String, String> connection = redis.getStatefulConnection();
 
 RedisCommand<String, String, String> command = new Command<>(CommandType.PING,
-                                        new StatusOutput<>(new Utf8StringCodec()));
+                                        new StatusOutput<>(StringCodec.UTF8));
 
 AsyncCommand<String, String, String> async = new AsyncCommand<>(command);
 connection.dispatch(async);

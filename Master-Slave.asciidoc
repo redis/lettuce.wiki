@@ -53,7 +53,7 @@ Since version 5.1, transactions and commands during a transaction are routed to 
 ----
 RedisClient redisClient = RedisClient.create();
 
-StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(redisClient, new Utf8StringCodec(),
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(redisClient, StringCodec.UTF8,
         RedisURI.create("redis://localhost"));
 connection.setReadFrom(ReadFrom.MASTER_PREFERRED);
 
@@ -70,7 +70,7 @@ redisClient.shutdown();
 ----
 RedisClient redisClient = RedisClient.create();
 
-StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(redisClient, new Utf8StringCodec(),
+StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave.connect(redisClient, StringCodec.UTF8,
         RedisURI.create("redis-sentinel://localhost:26379,localhost:26380/0#mymaster"));
 connection.setReadFrom(ReadFrom.MASTER_PREFERRED);
 
@@ -92,7 +92,7 @@ List<RedisURI> nodes = Arrays.asList(RedisURI.create("redis://host1"),
         RedisURI.create("redis://host3"));
 
 StatefulRedisMasterSlaveConnection<String, String> connection = MasterSlave
-        .connect(redisClient, new Utf8StringCodec(), nodes);
+        .connect(redisClient, StringCodec.UTF8, nodes);
 connection.setReadFrom(ReadFrom.MASTER_PREFERRED);
 
 System.out.println("Connected to Redis");

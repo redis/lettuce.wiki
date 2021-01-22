@@ -107,7 +107,7 @@ Idempotent commands are commands that lead to the same state if they are execute
 
 Non-idempotent commands change the state with every execution. This means, if you execute a command twice, each resulting state is different in comparison to the previous. Examples for non-idempotent Redis commands are such as `LPUSH`, `PUBLISH` or `INCR`.
 
-Note: When using upstream-replica replication, different rules apply to _at-least-once_ consistency. Replication between Redis nodes works asynchronously. A command can be processed successfully from Lettuce's client perspective, but the result is not necessarily replicated to the replica yet. If a failover occurs at that moment, a replica takes over, and the not yet replicated data is lost. Replication behavior is Redis-specific. Further documentation about failover and consistency from Redis perspective is available within the Redis docs: http://redis.io/topics/replication
+Note: When using master-replica replication, different rules apply to _at-least-once_ consistency. Replication between Redis nodes works asynchronously. A command can be processed successfully from Lettuce's client perspective, but the result is not necessarily replicated to the replica yet. If a failover occurs at that moment, a replica takes over, and the not yet replicated data is lost. Replication behavior is Redis-specific. Further documentation about failover and consistency from Redis perspective is available within the Redis docs: http://redis.io/topics/replication
 
 [[command-execution-reliability.switching-between-at-least-once-and-at-most-once-operations]]
 == Switching between _at-least-once_ and _at-most-once_ operations
@@ -121,9 +121,9 @@ To change into _at-most-once_ consistency level, disable auto-reconnect mode. Co
 
 Lettuce sticks in clustered operations to the same rules as for standalone operations but with one exception:
 
-Command execution on upstream nodes, which is rejected by a `MOVED` response are tried to re-execute with the appropriate connection. `MOVED` errors occur on master nodes when a slot's responsibility is moved from one cluster node to another node. Afterwards _at-least-once_ and _at-most-once_ rules apply.
+Command execution on master nodes, which is rejected by a `MOVED` response are tried to re-execute with the appropriate connection. `MOVED` errors occur on master nodes when a slot's responsibility is moved from one cluster node to another node. Afterwards _at-least-once_ and _at-most-once_ rules apply.
 
-When the cluster topology changes, generally spoken, the cluster slots or upstream/replica state is reconfigured, following rules apply:
+When the cluster topology changes, generally spoken, the cluster slots or master/replica state is reconfigured, following rules apply:
 
 * *at-most-once* If the connection is disconnected, queued commands are canceled and buffered commands, which were not sent, are executed by using the new cluster view
 * *at-least-once* If the connection is disconnected, queued and buffered commands, which were not sent, are executed by using the new cluster view

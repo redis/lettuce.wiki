@@ -27,7 +27,7 @@ Keep also in mind that the node connections are used by the cluster connection i
 [[redis-cluster.command-routing]]
 == Command routing
 
-The http://redis.io/topics/cluster-tutorial[concept of Redis Cluster] bases on sharding. Every upstream node within the cluster handles one or more slots. Slots are the http://redis.io/topics/cluster-tutorial#redis-cluster-data-sharding[unit of sharding] and calculated from the commands' key using `CRC16 MOD 16384`. Hash slots can also be specified using hash tags such as `{user:1000}.foo`.
+The http://redis.io/topics/cluster-tutorial[concept of Redis Cluster] bases on sharding. Every master node within the cluster handles one or more slots. Slots are the http://redis.io/topics/cluster-tutorial#redis-cluster-data-sharding[unit of sharding] and calculated from the commands' key using `CRC16 MOD 16384`. Hash slots can also be specified using hash tags such as `{user:1000}.foo`.
 
 Every request, which incorporates at least one key is routed based on its hash slot to the corresponding node. Commands without a key are executed on the _default_ connection that points most likely to the first provided `RedisURI`. The same rule applies to commands operating on multiple keys but with the limitation that all keys have to be in the same slot. Commands operating on multiple slots will be terminated with a `CROSSSLOT` error.
 
@@ -41,7 +41,7 @@ The cross slot limitation can be mitigated by using the advanced cluster API for
 Following commands are supported for cross-slot command execution:
 
 * `DEL`: Delete the ``KEY``s. Returns the number of keys that were removed.
-* `EXISTS`: Count the number of ``KEY``s that exist across the upstream nodes being responsible for the particular key.
+* `EXISTS`: Count the number of ``KEY``s that exist across the master nodes being responsible for the particular key.
 * `MGET`: Get the values of all given ``KEY``s. Returns the values in the order of the keys.
 * `MSET`: Set multiple key/value pairs for all given ``KEY``s. Returns always `OK`.
 * `TOUCH`: Alters the last access time of all given ``KEY``s. Returns the number of keys that were touched.
@@ -50,11 +50,11 @@ Following commands are supported for cross-slot command execution:
 Following commands are executed on multiple cluster nodes operations:
 
 * `CLIENT SETNAME`: Set the client name on all known cluster node connections. Returns always `OK`.
-* `KEYS`: Return/Stream all keys that are stored on all upstreams.
-* `DBSIZE`: Return the number of keys that are stored on all upstreams.
-* `FLUSHALL`: Flush all data on the cluster upstreams. Returns always `OK`.
-* `FLUSHDB`: Flush all data on the cluster upstreams. Returns always `OK`.
-* `RANDOMKEY`: Return a random key from a random upstream.
+* `KEYS`: Return/Stream all keys that are stored on all masters.
+* `DBSIZE`: Return the number of keys that are stored on all masters.
+* `FLUSHALL`: Flush all data on the cluster masters. Returns always `OK`.
+* `FLUSHDB`: Flush all data on the cluster masters. Returns always `OK`.
+* `RANDOMKEY`: Return a random key from a random master.
 * `SCAN`: Scan the keyspace across the whole cluster according to `ReadFrom` settings.
 * `SCRIPT FLUSH`: Remove all the scripts from the script cache on all cluster nodes.
 * `SCRIPT LOAD`: Load the script into the Lua script cache on all nodes.
@@ -70,7 +70,7 @@ Cross-slot command execution is available on the following APIs:
 [[redis-cluster.execution-of-commands-on-one-or-multiple-cluster-nodes]]
 == Execution of commands on one or multiple cluster nodes
 
-Sometimes commands have to be executed on multiple cluster nodes. The advanced cluster API allows to select a set of nodes (e.g. all upstreams, all replicas) and trigger a command on this set.
+Sometimes commands have to be executed on multiple cluster nodes. The advanced cluster API allows to select a set of nodes (e.g. all masters, all replicas) and trigger a command on this set.
 
 .Using `NodeSelection` API to read all keys from all replicas
 ====
@@ -88,7 +88,7 @@ The commands are triggered concurrently. This API is currently only available fo
 
 A node selection can be either dynamic or static. A dynamic node selection updates its node set upon a link:#user-content-refreshing-the-cluster-topology-view[cluster topology view refresh]. Node selections can be constructed by the following presets:
 
-* upstreams
+* masters
 * replicas (operate on connections with activated `READONLY` mode)
 * all nodes
 
@@ -101,7 +101,7 @@ The node selection API is a technical preview and can change at any time. That a
 [[redis-cluster.refreshing-the-cluster-topology-view]]
 == Refreshing the cluster topology view
 
-The Redis Cluster configuration may change at runtime. New nodes can be added, the upstream for a specific slot can change. Lettuce handles `MOVED` and `ASK` redirects transparently but in case too many commands run into redirects, you should refresh the cluster topology view. The topology is bound to a `RedisClusterClient` instance. All cluster connections that are created by one `RedisClusterClient` instance share the same cluster topology view. The view can be updated in three ways:
+The Redis Cluster configuration may change at runtime. New nodes can be added, the master for a specific slot can change. Lettuce handles `MOVED` and `ASK` redirects transparently but in case too many commands run into redirects, you should refresh the cluster topology view. The topology is bound to a `RedisClusterClient` instance. All cluster connections that are created by one `RedisClusterClient` instance share the same cluster topology view. The view can be updated in three ways:
 
 1.  Either by calling `RedisClusterClient.reloadPartitions`
 2.  {cco-periodic-link} in the background based on an interval

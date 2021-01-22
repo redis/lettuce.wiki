@@ -8,7 +8,7 @@ Using Lettuce through http://docs.spring.io/spring-data/redis/docs/current/refer
 [[spring.redis-client]]
 === Redis Client
 
-Lettuce Standalone/Sentinel/Pub/Sub and Upstream/Replica can be used through `RedisClient`. You can provide bean definitions to manage Lettuce resources inside a Spring context. Bean management can take care of resource allocation and clean up through Spring's bean lifecycle management. Using managed beans gives you the possibility to access lettuce's `RedisClient`/connections from various places inside your code. Your code can also benefit from dependency injection.
+Lettuce Standalone/Sentinel/Pub/Sub and Master/Replica can be used through `RedisClient`. You can provide bean definitions to manage Lettuce resources inside a Spring context. Bean management can take care of resource allocation and clean up through Spring's bean lifecycle management. Using managed beans gives you the possibility to access lettuce's `RedisClient`/connections from various places inside your code. Your code can also benefit from dependency injection.
 
 [[spring.redis-client.java-configuration]]
 ==== Java Configuration

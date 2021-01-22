@@ -1,12 +1,13 @@
 ifdef::env-github[]
-:upstream-replica-api-link: link:Upstream-Replica[Upstream-Replica API]
+:master-replica-api-link: link:Master-Replica[Master-Replica API]
+:master-replica-api-link: link:Master-Replica[Master-Replica API]
 endif::[]
 
 When using Lettuce, you can interact with Redis Sentinel and Redis Sentinel-managed nodes in multiple ways:
 
 1.  link:#direct-connection-redis-sentinel-nodes[Direct connection to Redis Sentinel], for issuing Redis Sentinel commands
-2.  Using Redis Sentinel to <<sentinel.redis-discovery-using-redis-sentinel,connect to a upstream>>
-3.  Using Redis Sentinel to connect to upstream nodes and replicas through the {upstream-replica-api-link}.
+2.  Using Redis Sentinel to <<sentinel.redis-discovery-using-redis-sentinel,connect to a master>>
+3.  Using Redis Sentinel to connect to master nodes and replicas through the {master-replica-api-link}.
 
 In both cases, you need to supply a `RedisURI` since the Redis Sentinel integration supports multiple Sentinel hosts to provide high availability.
 
@@ -15,15 +16,15 @@ Please note: Redis Sentinel (Lettuce 3.x) integration provides only asynchronous
 [[direct-connection-redis-sentinel-nodes]]
 == Direct connection Redis Sentinel nodes
 
-Lettuce exposes an API to interact with Redis Sentinel nodes directly. This is useful for performing administrative tasks using Lettuce. You can monitor new upstream nodes, query upstream addresses, replicas and much more. A connection to a Redis Sentinel node is established by `RedisClient.connectSentinel()`. Use a link:Pub-Sub-(4.0)[Publish/Subscribe connection] to subscribe to Sentinel events.
+Lettuce exposes an API to interact with Redis Sentinel nodes directly. This is useful for performing administrative tasks using Lettuce. You can monitor new master nodes, query master addresses, replicas and much more. A connection to a Redis Sentinel node is established by `RedisClient.connectSentinel()`. Use a link:Pub-Sub-(4.0)[Publish/Subscribe connection] to subscribe to Sentinel events.
 
 [[sentinel.redis-discovery-using-redis-sentinel]]
 == Redis discovery using Redis Sentinel
 
-One or more Redis Sentinels can monitor Redis instances . These Redis instances are usually operated together with a replica of the Redis instance. Once the upstream goes down, the replica is promoted to a upstream. Once a upstream instance is not reachable anymore, the failover process is started by the Redis Sentinels. Usually, the client connection is terminated. The disconnect can result in any of the following options:
+One or more Redis Sentinels can monitor Redis instances . These Redis instances are usually operated together with a replica of the Redis instance. Once the master goes down, the replica is promoted to a master. Once a master instance is not reachable anymore, the failover process is started by the Redis Sentinels. Usually, the client connection is terminated. The disconnect can result in any of the following options:
 
-1.  The upstream comes back: The connection is restored to the Redis instance
-2.  A replica is promoted to a upstream: Lettuce performs an address lookup using the `masterId`. As soon as the Redis Sentinel provides an address the connection is restored to the new Redis instance
+1.  The master comes back: The connection is restored to the Redis instance
+2.  A replica is promoted to a master: Lettuce performs an address lookup using the `masterId`. As soon as the Redis Sentinel provides an address the connection is restored to the new Redis instance
 
 Read more at http://redis.io/topics/sentinel
 
@@ -39,11 +40,11 @@ RedisClient client = new RedisClient(redisUri);
 
 RedisSentinelAsyncConnection<String, String>  connection = client.connectSentinelAsync();
 
-Map<String, String> map = connection.master("myupstream").get();
+Map<String, String> map = connection.master("mymaster").get();
 ----
 ====
 
-.Redis upstream discovery
+.Redis master discovery
 ====
 [source,java]
 ----
@@ -54,4 +55,4 @@ RedisConnection<String, String> connection = client.connect();
 ----
 ====
 
-NOTE: Every time you connect to a Redis instance using Redis Sentinel, the Redis upstream is looked up using a new connection to a Redis Sentinel. This can be time-consuming, especially when multiple Redis Sentinels are used and one or more of them are not reachable.
+NOTE: Every time you connect to a Redis instance using Redis Sentinel, the Redis master is looked up using a new connection to a Redis Sentinel. This can be time-consuming, especially when multiple Redis Sentinels are used and one or more of them are not reachable.

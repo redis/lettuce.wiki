@@ -11,7 +11,7 @@ Redis supports 400+ commands. These commands are grouped within multiple interfa
 |Redis Standalone |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
 |Redis Pub/Sub |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
 |Redis Sentinel |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
-|Redis Upstream/Replica |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
+|Redis Master/Replica |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
 |Redis Cluster |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
 |Redis Cluster Pub/Sub |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:
 |Redis Advanced Cluster |:white_check_mark: |:white_check_mark: |:white_check_mark: |:white_check_mark:

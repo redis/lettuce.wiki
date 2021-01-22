@@ -146,7 +146,7 @@ public interface MixedCommands extends Commands {
 <3> Redis commands consist of one or multiple command parts or follow a different naming strategy. The recommended pattern for commands provided by modules is using dot notation. Command methods can derive from "camel humps" that style by placing a dot (`.`) between name parts.
 ====
 
-NOTE: Command names are attempted to be resolved against `CommandType` to participate in settings for known commands. These are primarily used to determine a command intent (whether a command is a read-only one). Commands are resolved case-sensitive. Use lower-case command names in `@Command` to resolve to an unknown command to e.g. enforce upstream-routing.
+NOTE: Command names are attempted to be resolved against `CommandType` to participate in settings for known commands. These are primarily used to determine a command intent (whether a command is a read-only one). Commands are resolved case-sensitive. Use lower-case command names in `@Command` to resolve to an unknown command to e.g. enforce master-routing.
 
 === CamelCase in method names
 
@@ -292,7 +292,7 @@ Another aspect of command methods is their response type. Redis command response
 
 You can choose amongst various return types that map to a particular {custom-commands-command-output-link}. A command output can return either its return type directly (`List<String>` for `StringListOutput`) or stream individual elements (`String` for `StringListOutput` as it implements `StreamingOutput<String>`). Command output resolution depends on whether the declared return type supports streaming. The currently only supported streaming output are reactive wrappers such as `Flux`.
 
-`RedisCommandFactory` comes with built-in command outputs that are resolved from `OutputRegistry`. You can choose from built-in command output types or register your own `CommandOutput`. 
+`RedisCommandFactory` comes with built-in command outputs that are resolved from `OutputRegistry`. You can choose from built-in command output types or register your own `CommandOutput`.
 
 A command method can return its response directly or wrapped in a response wrapper. See <<command-interfaces.execution-models,Execution models>> for execution-specific wrapper types.
 
@@ -386,7 +386,7 @@ A command method can return its response directly or wrapped in a response wrapp
 [[command-interfaces.execution-models]]
 == Execution models
 
-Each declared command methods requires a synchronization mode, more specific an execution model. Lettuce uses an event-driven command execution model to send commands, process responses, and signal completion. Command methods can execute their commands in a synchronous, {asynchronous-link} or {reactive-link} way. 
+Each declared command methods requires a synchronization mode, more specific an execution model. Lettuce uses an event-driven command execution model to send commands, process responses, and signal completion. Command methods can execute their commands in a synchronous, {asynchronous-link} or {reactive-link} way.
 
 The choice of a particular execution model is made on return type level, more specific on the return type wrapper. Each command method may use a different execution model so command methods within a command interface may mix different execution models.
 
@@ -400,7 +400,7 @@ Blocking command execution applies by default timeouts set on connection level. 
 [source, java]
 ----
 interface KeyCommands extends Commands {
-  
+
     String get(String key, Timeout timeout);
 }
 
@@ -417,7 +417,7 @@ Command methods wrapping their response in `Future`, `CompletableFuture`, `Compl
 [source, java]
 ----
 interface KeyCommands extends Commands {
-  
+
     RedisFuture<String> get(String key, Timeout timeout);
 }
 ----
@@ -438,10 +438,10 @@ See {reactive-api-link} for more details.
 [source, java]
 ----
 interface KeyCommands extends Commands {
-  
+
     @Command("GET")
     Mono<String> get(String key);
-    
+
     @Command("GET")
     Maybe<String> getRxJava2Maybe(String key);
 
@@ -452,7 +452,7 @@ interface KeyCommands extends Commands {
 [[command-interfaces.batch]]
 === Batch Execution
 
-Command interfaces support command batching to collect multiple commands in a batch queue and flush the batch in a single write to the transport. Command batching executes commands in a deferred nature. This means that at the time of invocation no result is available. Batching can be only used with synchronous methods without a return value (`void`) or asynchronous methods returning a `RedisFuture`. Reactive command batching is not supported because reactive executed commands maintain an own subscription lifecycle that is decoupled from command method batching. 
+Command interfaces support command batching to collect multiple commands in a batch queue and flush the batch in a single write to the transport. Command batching executes commands in a deferred nature. This means that at the time of invocation no result is available. Batching can be only used with synchronous methods without a return value (`void`) or asynchronous methods returning a `RedisFuture`. Reactive command batching is not supported because reactive executed commands maintain an own subscription lifecycle that is decoupled from command method batching.
 
 Command batching can be enabled on two levels:
 
@@ -463,7 +463,7 @@ Command batching can be enabled on two levels:
 ----
 @BatchSize(50)
 interface StringCommands extends Commands {
-  
+
     void set(String key, String value);
 
     RedisFuture<String> get(String key);
@@ -473,11 +473,11 @@ interface StringCommands extends Commands {
 
 StringCommands commands = …
 
-commands.set("key", "value"); // queued until 50 command invocations reached. 
+commands.set("key", "value"); // queued until 50 command invocations reached.
                               // The 50th invocation flushes the queue.
 
 commands.get("key", CommandBatching.queue()); // invocation-level queueing control
-commands.get("key", CommandBatching.flush()); // invocation-level queueing control, 
+commands.get("key", CommandBatching.flush()); // invocation-level queueing control,
                                               // flushes all queued commands
 ----
 
@@ -490,7 +490,7 @@ To flush queued commands at any time (without further command invocation), add `
 ----
 @BatchSize(50)
 interface StringCommands extends Commands, BatchExecutor {
-  
+
     RedisFuture<String> get(String key);
 }
 
