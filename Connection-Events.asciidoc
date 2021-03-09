@@ -124,4 +124,4 @@ Since version 6.1, Lettuce emits Java Flight Recorder events from published `Eve
 
 * Connection events (creation, connected/disconnected, connection activated/deactivated)
 * Cluster events (Moved/Ask redirections, Topology updates)
-* Master/Replica events (Topology udates)
+* Master/Replica events (Topology updates)
