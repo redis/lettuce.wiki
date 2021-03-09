@@ -116,3 +116,12 @@ When using Redis Cluster, you might want to know when the cluster topology chang
 The cluster topology changed event carries the topology view before and after the change.
 
 Make sure, you enabled cluster topology refresh in the link:Client-options#cluster-topology-refresh[Client options].
+
+[[events.flight-recorder]]
+== Java Flight Recorder Events (since 6.1)
+
+Since version 6.1, Lettuce emits Java Flight Recorder events from published `EventBus` events and internal events. These are:
+
+* Connection events (creation, connected/disconnected, connection activated/deactivated)
+* Cluster events (Moved/Ask redirections, Topology updates)
+* Master/Replica events (Topology udates)
