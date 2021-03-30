@@ -120,8 +120,34 @@ Make sure, you enabled cluster topology refresh in the link:Client-options#clust
 [[events.flight-recorder]]
 == Java Flight Recorder Events (since 6.1)
 
-Since version 6.1, Lettuce emits Java Flight Recorder events from published `EventBus` events and internal events. These are:
+Lettuce emits Connection and Cluster events as Java Flight Recorder events. `EventBus` emits all events to `EventRecorder` and the actual event bus.
 
-* Connection events (creation, connected/disconnected, connection activated/deactivated)
-* Cluster events (Moved/Ask redirections, Topology updates)
-* Master/Replica events (Topology updates)
+`EventRecorder` verifies whether your runtime provides the required JFR classes (available as of JDK 8 update 262 or later) and if so, then it creates Flight Recorder variants of the event and commits these to JFR.
+
+The following events are supported out of the box:
+
+**Redis Connection Events**
+
+* Connection Attempt
+* Connect, Disconnect, Connection Activated, Connection Deactivated
+* Reconnect Attempt and Reconnect Failed
+
+**Redis Cluster Events**
+
+* Topology Refresh initiated
+* Topology Changed
+* ASK and MOVED redirects
+
+**Redis Master/Replica Events**
+
+* Sentinel Topology Refresh initiated
+* Master/Replica Topology Changed
+
+Events come with a rich set of event attributes such as channelId, epId (endpoint Id), Redis URI and many more.
+
+You can record data by starting your application with:
+
+```shell
+java -XX:StartFlightRecording:filename=recording.jfr,duration=10s …
+```
+
