@@ -4,7 +4,7 @@
 * [[Supported versions|Lettuce-Versions]]
 
 **Getting started**
-* [[Getting started|Getting started (5.0)]]
+* [[Getting started|Getting started]]
 * [[Redis URI and connection details]]
 * [[Basic usage]]
 * [[Asynchronous API|Asynchronous-API]]
