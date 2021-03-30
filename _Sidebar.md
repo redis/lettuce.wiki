@@ -9,7 +9,7 @@
 * [[Basic usage]]
 * [[Asynchronous API|Asynchronous-API]]
 * [[Reactive API (4.x)|Reactive API (4.0)]]
-* [[Reactive API (5.x)|Reactive API (5.0)]]
+* [[Reactive API (5.x, 6.x)|Reactive API (5.0)]]
 * [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
