@@ -166,7 +166,7 @@ Flux.just("Ben", "Michael", "Mark").subscribe(new Subscriber<String>() {
     }
 
     public void onError(Throwable t) {
-        System.out.println("onError: " + e);
+        System.out.println("onError: " + t);
     }
 
     public void onComplete() {
