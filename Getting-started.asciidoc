@@ -40,7 +40,7 @@ Add these lines to file build.gradle:
 [source,groovy,subs="verbatim,quotes,attributes"]
 ----
 dependencies {
-  compile 'io.lettuce:lettuce-core:{version}'
+  implementation 'io.lettuce:lettuce-core:{version}'
 }
 ----
 
