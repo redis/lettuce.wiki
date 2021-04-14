@@ -16,7 +16,7 @@ client.setOptions(ClientOptions.builder()
 
 |PING before activating connection
 |pingBeforeActivateConnection
-|false
+|true
 
 3+|Since: 3.1, 4.0
 
