@@ -33,7 +33,7 @@ You can provide the database, password and timeouts within the
 [source,subs=normal]
 ----
 redis *://* [[_username_ *:*] _password_@] _host_ [**:**__port__][**/**__database__]
-          [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+          [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]]
 ----
 
 *Redis Standalone (SSL)*
@@ -41,7 +41,7 @@ redis *://* [[_username_ *:*] _password_@] _host_ [**:**__port__][**/**__databas
 [source,subs=normal]
 ----
 rediss *://* [[_username_ *:*] _password_@] _host_ [*:* _port_][**/**__database__]
-           [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+           [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]]
 ----
 
 *Redis Standalone (Unix Domain Sockets)*
@@ -57,7 +57,7 @@ redis-socket *://* [[_username_ *:*] _password_@]_path_
 [source,subs=normal]
 ----
 redis-sentinel *://* [[_username_ *:*] _password_@] _host1_[**:**__port1__] [, _host2_[**:**__port2__]] [, _hostN_[**:**__portN__]] [**/**__database__]
-                   [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__sentinelMasterId=sentinelMasterId__] [&__database=database__]]
+                   [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__sentinelMasterId=sentinelMasterId__]
 ----
 
 _Note:_ When using Redis Sentinel, the password from the URI applies to the data nodes only. Sentinel authentication must be configured for each sentinel node.
