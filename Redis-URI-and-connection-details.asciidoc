@@ -5,15 +5,24 @@ You can provide the database, password and timeouts within the
 
 1.  Use an URI:
 
+[source,java]
+----
     RedisURI.create("redis://localhost/");
+----
 
 2.  Use the Builder
 
+[source,java]
+----
     RedisURI.Builder.redis("localhost", 6379).auth("password").database(1).build();
+----
 
 3.  Set directly the values in `RedisURI`
 
+[source,java]
+----
     new RedisURI("localhost", 6379, 60, TimeUnit.SECONDS);
+----
 
 [[redisuri.uri-syntax]]
 === URI syntax
@@ -21,19 +30,35 @@ You can provide the database, password and timeouts within the
 
 *Redis Standalone*
 
-_redis_ *://* [[_username_ *:*] _password_@] _host_ [*:* _port_] [*/* _database_][*?* [_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+[source,subs=normal]
+----
+redis *://* [[_username_ *:*] _password_@] _host_ [**:**__port__][**/**__database__]
+          [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+----
 
 *Redis Standalone (SSL)*
 
-_redis_ *://* [[_username_ *:*] _password_@] _host_ [*:* _port_] [*/* _database_][*?* [_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+[source,subs=normal]
+----
+rediss *://* [[_username_ *:*] _password_@] _host_ [*:* _port_][**/**__database__]
+           [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+----
 
 *Redis Standalone (Unix Domain Sockets)*
 
-_redis-socket_ *://* [[_username_ *:*] _password_@]_path_ [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]][&__database=database__]]
+[source,subs=normal]
+----
+redis-socket *://* [[_username_ *:*] _password_@]_path_
+                 [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__database=database__]]
+----
 
 *Redis Sentinel*
 
-_redis-sentinel_ *://* [[_username_ *:*] _password_@] _host1_[*:* _port1_] [, _host2_[*:* _port2_]] [, _hostN_[*:* _portN_]] [*/* _database_][*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__sentinelMasterId=sentinelMasterId__] [&__database=database__]]
+[source,subs=normal]
+----
+redis-sentinel *://* [[_username_ *:*] _password_@] _host1_[**:**__port1__] [, _host2_[**:**__port2__]] [, _hostN_[**:**__portN__]] [**/**__database__]
+                   [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__sentinelMasterId=sentinelMasterId__] [&__database=database__]]
+----
 
 _Note:_ When using Redis Sentinel, the password from the URI applies to the data nodes only. Sentinel authentication must be configured for each sentinel node.
 
