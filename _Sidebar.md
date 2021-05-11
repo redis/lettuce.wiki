@@ -33,7 +33,7 @@
 * [[Tracing|Tracing]]
 * [[Stateful Connections|Stateful-Connections]]
 * [[Pipelining/Flushing|Pipelining-and-command-flushing]]
-* [[Connection Pooling|Connection-Pooling-5.1]]
+* [[Connection Pooling|Connection-Pooling]]
 * [[Graal Native Image|Using-Lettuce-with-Native-Images]]
 * [[Custom commands|Custom-commands,-outputs-and-command-mechanics]]
 
