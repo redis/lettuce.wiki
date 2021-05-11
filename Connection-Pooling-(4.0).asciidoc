@@ -1,3 +1,7 @@
+❗️**Documentation page for Lettuce 4.x**. Find the recent documentation for Lettuce 5 and newer here: link:Connection-Pooling[Connection-Pooling]
+
+'''
+
 ifdef::env-github[]
 :auto-reconnect-link: link:Client-options#auto-reconnect[auto-reconnection]
 endif::[]
