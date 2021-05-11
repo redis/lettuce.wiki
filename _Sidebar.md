@@ -8,8 +8,7 @@
 * [[Redis URI and connection details]]
 * [[Basic usage]]
 * [[Asynchronous API|Asynchronous-API]]
-* [[Reactive API (4.x)|Reactive API (4.0)]]
-* [[Reactive API (5.x, 6.x)|Reactive API (5.0)]]
+* [[Reactive API]]
 * [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
 * [[Redis Command Interfaces|Redis-Command-Interfaces|]]
@@ -41,13 +40,6 @@
 **Integration and Extension**
 * [[Codecs|Codecs]]
 * [[CDI Support|CDI-Support]]
-
-**Archive**
-* [[Getting started (3.x)|Getting-started-(3.x)]]
-* [[Redis Cluster (3.x)]]
-* [[Publish/Subscribe (3.x)|Pub-Sub-(3.x)]]
-* [[Codecs|Codecs-(3.x)]]
-* [[Migration from 3.x to 4.x]]
 
 **Internals**
 * [[Command execution reliability|Command-execution-reliability]]
