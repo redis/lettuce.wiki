@@ -151,3 +151,4 @@ You can record data by starting your application with:
 java -XX:StartFlightRecording:filename=recording.jfr,duration=10s …
 ```
 
+You can disable JFR events use through system properties. Set `io.lettuce.core.jfr` to `false`.
