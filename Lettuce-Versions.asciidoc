@@ -10,10 +10,10 @@ Lettuce is developed and supported by individuals as open-source project that is
 
 * `6.1.x` is the latest and recommended line.
 * `6.0.x` supported until the end of 2021. 
-* `5.3.x` supported until the end of 2021. 
-* `5.2.x` is EOL (end-of-life) as of **October 2020**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
-* `5.1.x` is EOL (end-of-life) as of **September 2019**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
-* `4.5.x` is EOL (end-of-life) as of **August 2019**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.0 at your earliest convenience!
+* `5.3.x` is EOL (end-of-life) as of **June 2021**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.1 at your earliest convenience!
+* `5.2.x` is EOL (end-of-life) as of **October 2020**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.1 at your earliest convenience!
+* `5.1.x` is EOL (end-of-life) as of **September 2019**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.1 at your earliest convenience!
+* `4.5.x` is EOL (end-of-life) as of **August 2019**. No further maintenance releases and security patches are planned in that line. Please migrate to 6.1 at your earliest convenience!
 
 == Maintenance Phases
 
