@@ -93,7 +93,7 @@ The following settings are available to configure from `DefaultCommandLatencyCol
 |targetPercentiles
 |50.0, 90.0, 95.0, 99.0, 99.9
 
-3+|An `double`-array of percentiles for latency metrics. The `CommandMetrics` contains a map that holds the percentile value and the latency value according to the percentile.
+3+|A `double`-array of percentiles for latency metrics. The `CommandMetrics` contains a map that holds the percentile value and the latency value according to the percentile.
 
 
 |*Reset latencies after publish*
@@ -145,7 +145,7 @@ The following settings are available to configure from `DefaultEventPublisherOpt
 [[command.latency.metrics.micrometer]]
 ## Micrometer
 
-Commands are tracked by using two Micrometer ``Time``s: `lettuce.command.firstresponse` and `lettuce.command.completion`. The following tags are attached to each timer:
+Commands are tracked by using two Micrometer ``Timer``s: `lettuce.command.firstresponse` and `lettuce.command.completion`. The following tags are attached to each timer:
 
 * `command`: Name of the command (`GET`, `SET`, ...)
 * `local`: Local socket (`localhost/127.0.0.1:45243` or `ANY` when local distinction is disabled, which is the default behavior)
@@ -204,7 +204,7 @@ The following settings are available to configure from `MicrometerOptions`:
 |false
 
 3+|Enables per connection metrics tracking instead of per host/port. If `true`, multiple connections to the same
-host/connection point will be recorded separately which allows to inspection of every connection individually. If
+host/connection point will be recorded separately which allows inspection of every connection individually. If
 `false`, multiple connections to the same host/connection point will be recorded together. This allows a consolidated view on one particular service.
 
 |*Maximum Latency*
