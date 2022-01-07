@@ -227,6 +227,14 @@ Stale connections are existing connections to nodes which are no longer part of 
 
 When the assignment of a slot-hash is moved in a Redis Cluster and a client requests a key that is located on the moved slot-hash, the Cluster node responds with a `-MOVED` response. In this case, the client follows the redirection and queries the cluster specified within the redirection. Under some circumstances, the redirection can be endless. To protect the client and also the Cluster, a limit of max redirects can be configured. Once the limit is reached, the `-MOVED` error is returned to the caller. This limit also applies for `-ASK` redirections in case a slot is set to `MIGRATING` state.
 
+|Filter nodes from Topology
+|nodeFilter
+|no filter
+
+3+|Since: 6.1.6
+
+When providing a `nodeFilter`, then ``RedisClusterNode``s can be filtered from the topology view to remove unwanted nodes (e.g. failed replicas). Note that the filter is applied only after obtaining the topology so the filter does not prevent trying to connect the node during topology discovery.
+
 |Validate cluster node membership
 |validateClusterNodeMembership
 |true
