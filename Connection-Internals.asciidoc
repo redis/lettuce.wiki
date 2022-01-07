@@ -18,6 +18,8 @@ Connecting to Lettuce has four phases:
 
 The same flow applies on reconnect.
 
+Each allocated connection pre-allocates a buffer of 65kb for response processing.
+
 [[connection-internals.connect-plain]]
 == Connect Plain
 
