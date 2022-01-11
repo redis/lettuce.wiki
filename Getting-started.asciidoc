@@ -1,5 +1,5 @@
 ifndef::version[]
-:version: 6.1.0.RELEASE
+:version: 6.1.6.RELEASE
 endif::[]
 
 You can get started with Lettuce in various ways.
