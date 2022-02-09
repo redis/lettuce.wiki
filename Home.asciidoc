@@ -14,12 +14,12 @@ Welcome to the Lettuce wiki! You can find topics in the sidebar on the right.
 
 |image:{img}/assets/lightbulb-o_969696_64.png[link="About-Lettuce",align="center"]
 |image:{img}/assets/fighter-jet_969696_64.png[link="Getting-started-(5.0)",align="center"] 
-|image:{img}/assets/cloud-download_969696_64.png[link="https://linkify.me/UYsrfwE",align="center"] 
+|image:{img}/assets/cloud-download_969696_64.png[link="https://lettuce.io/docs/",align="center"]
 |image:{img}/assets/book_969696_64.png[link="Technical-Documentation",align="center"]
 
 |link:About-Lettuce[About Lettuce]
 |link:Getting-started[Getting-started]
-|link:https://linkify.me/UYsrfwE[Download]
+|link:https://lettuce.io/docs/[Download]
 |link:Technical-Documentation[Technical Documentation]
 
 |Introducing Lettuce - why it's built and what it does 
