@@ -107,9 +107,9 @@ client.shutdown();
 The following use cases are common for using non-master read settings and encourage eventual consistency:
 
 * Providing local reads for geographically distributed applications.
-If you have Redis and application servers in multiple data centers, you may consider having a geographically distributed cluster. Using the `NEAREST` setting allows the client to read from the lowest-latency members, rather than always reading from the master node.
+If you have Redis and application servers in multiple data centers, you may consider having a geographically distributed cluster. Using the `LOWEST_LATENCY` setting allows the client to read from the lowest-latency members, rather than always reading from the master node.
 * Maintaining availability during a failover.
-Use `UPSTREAM_PREFERRED` if you want an application to read from the master by default, but to allow stale reads from replicas when the master node is unavailable. `UPSTREAM_PREFERRED` allows a "read-only mode" for your application during a failover.
+Use `MASTER_PREFERRED` if you want an application to read from the master by default, but to allow stale reads from replicas when the master node is unavailable. `MASTER_PREFERRED` allows a "read-only mode" for your application during a failover.
 * Increase read throughput by allowing stale reads
 If you want to increase your read throughput by adding additional replica nodes to your cluster
 Use `REPLICA` to read explicitly from replicas and reduce read load on the master node. Using replica reads can highly lead to stale reads.
@@ -117,21 +117,21 @@ Use `REPLICA` to read explicitly from replicas and reduce read load on the maste
 [[readfrom.read-from-settings]]
 == Read from settings
 
-All `ReadFrom` settings except `UPSTREAM` may return stale data because replicas replication is asynchronous and requires some delay. You need to ensure that your application can tolerate stale data.
+All `ReadFrom` settings except `MASTER` may return stale data because replicas replication is asynchronous and requires some delay. You need to ensure that your application can tolerate stale data.
 
 [options="header"]
 |====
 |Setting |Description
 
-|`UPSTREAM` |Default mode. Read from the current master node.
+|`MASTER` |Default mode. Read from the current master node.
 
-|`UPSTREAM_PREFERRED` |Read from the master, but if it is unavailable, read from replica nodes.
+|`MASTER_PREFERRED` |Read from the master, but if it is unavailable, read from replica nodes.
 
 |`REPLICA` |Read from replica nodes.
 
 |`REPLICA_PREFERRED` |Read from the replica nodes, but if none is unavailable, read from the master.
 
-|`NEAREST` |Read from any node of the cluster with the lowest latency.
+|`LOWEST_LATENCY` |Read from any node of the cluster with the lowest latency.
 
 |`ANY` |Read from any node of the cluster.
 
