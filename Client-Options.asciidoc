@@ -122,7 +122,7 @@ Configure SSL options regarding SSL providers (JDK/OpenSSL) and key store/trust 
 
 3+|Since: 5.1
 
-Options to configure command timeouts applied to timeout commands after dispatching these (active connections, queued while disconnected, batch buffer). By default, use synchronization timeouts only on the synchronous API.
+Options to configure command timeouts applied to timeout commands after dispatching these (active connections, queued while disconnected, batch buffer). By default, the synchronous API times out commands using `RedisURI.getTimeout()`.
 
 |Publish Reactive Signals on Scheduler
 |publishOnScheduler
