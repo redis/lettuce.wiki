@@ -60,10 +60,6 @@ redis-sentinel *://* [[_username_ *:*] _password_@] _host1_[**:**__port1__] [, _
                    [*?*[_timeout=timeout_[_d|h|m|s|ms|us|ns_]] [&__sentinelMasterId=sentinelMasterId__]
 ----
 
-_Note:_ When using Redis Sentinel, the password from the URI applies to the data nodes only. Sentinel authentication must be configured for each sentinel node.
-
-_Note:_ Usernames are supported as of Redis 6.
-
 *Schemes*
 
 * `redis` Redis Standalone
@@ -85,3 +81,16 @@ Hint: The database parameter within the query part has higher precedence than th
 
 RedisURI supports Redis Standalone, Redis Sentinel and Redis Cluster
 with plain, SSL, TLS and unix domain socket connections.
+
+Hint: The database parameter within the query part has higher precedence than the database in the path.
+RedisURI supports Redis Standalone, Redis Sentinel and Redis Cluster with plain, SSL, TLS and unix domain socket connections.
+
+[[redisuri.authentication]]
+=== Authentication
+
+Redis URIs may contain authentication details that effectively lead to usernames with passwords, password-only, or no authentication. Connections are authenticated by using the information provided through `RedisCredentials`. Credentials are obtained at connection time from `RedisCredentialsProvider`. When configuring username/password on the URI statically, then a `StaticCredentialsProvider` holds the configured information.
+
+**Notes**
+
+* When using Redis Sentinel, the password from the URI applies to the data nodes only. Sentinel authentication must be configured for each sentinel node.
+* Usernames are supported as of Redis 6.
