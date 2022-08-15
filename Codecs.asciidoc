@@ -133,7 +133,7 @@ public class SerializedObjectCodec implements RedisCodec<String, Object> {
             os.writeObject(value);
             return ByteBuffer.wrap(bytes.toByteArray());
         } catch (IOException e) {
-            return null;
+            return ByteBuffer.wrap(new byte[0]);
         }
     }
 }
