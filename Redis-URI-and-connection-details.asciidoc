@@ -4,21 +4,21 @@ You can provide the database, password and timeouts within the
 `RedisURI`. You have following possibilities to create a `RedisURI`:
 
 1.  Use an URI:
-
++
 [source,java]
 ----
     RedisURI.create("redis://localhost/");
 ----
 
 2.  Use the Builder
-
++
 [source,java]
 ----
     RedisURI.Builder.redis("localhost", 6379).auth("password").database(1).build();
 ----
 
 3.  Set directly the values in `RedisURI`
-
++
 [source,java]
 ----
     new RedisURI("localhost", 6379, 60, TimeUnit.SECONDS);
