@@ -20,9 +20,11 @@ client.setOptions(ClientOptions.builder()
 
 3+|Since: 3.1, 4.0
 
-Enables the initial `PING` barrier before any connection is usable. If `true`, every connection and reconnect will issue a `PING` command and awaits its response before the connection is activated and enabled for use. If the check fails, the connect/reconnect is treated as a failure. Failed ``PING``'s on reconnect are handled as protocol errors and can suspend reconnection if `suspendReconnectOnProtocolFailure` is enabled.
+Perform a lightweight `PING` connection handshake when establishing a Redis connection. If true (default is `true`), every connection and reconnect will issue a `PING` command and await its response before the connection is activated and enabled for use. If the check fails, the connect/reconnect is treated as a failure. This option has no effect unless forced to use the RESP 2 protocol version. RESP 3/protocol discovery performs a `HELLO` handshake.
 
-The `PING` will validate whether the other end of the connected socket is a service that behaves like a Redis server.
+Failed ``PING``'s on reconnect are handled as protocol errors and can suspend reconnection if `suspendReconnectOnProtocolFailure` is enabled.
+
+The `PING` handshake validates whether the other end of the connected socket is a service that behaves like a Redis server.
 
 |Auto-Reconnect
 |autoReconnect
