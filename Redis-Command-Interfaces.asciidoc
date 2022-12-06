@@ -285,6 +285,7 @@ RedisCommandFactory factory = new RedisCommandFactory(connection, Arrays.asList(
 
 The resolved codec is also applied to command response deserialization that allows you to use parametrized command response types.
 
+[[commandinterfaces.codecs]]
 [[command-interfaces.response-types]]
 === Response types
 
