@@ -2,7 +2,37 @@ ifdef::env-github[]
 :client-resources-link: link:Configuring-Client-resources[client resources]
 endif::[]
 
-Tracing gives insights about individual Redis commands sent to Redis to trace their frequency, duration and to trace of which commands a particular activity consists. Lettuce provides a tracing SPI to avoid mandatory tracing library dependencies. Lettuce ships a default implementation for Brave which can be configured through {client-resources-link}.
+Tracing gives insights about individual Redis commands sent to Redis to trace their frequency, duration and to trace of which commands a particular activity consists. Lettuce provides a tracing SPI to avoid mandatory tracing library dependencies. Lettuce ships integrations with https://github.com/micrometer-metrics/tracing[Micrometer Tracing] and https://github.com/openzipkin/brave[Brave] which can be configured through {client-resources-link}.
+
+[[observability.tracing.micrometer]]
+=== Micrometer Tracing
+
+With Micrometer tracing enabled, Lettuce creates an observation for each Redis command resulting in spans per Command and corresponding Meters if configured in Micrometer's `ObservationContext`.
+
+==== Prerequisites
+
+Lettuce requires the Micrometer Tracing dependency to provide Tracing functionality. Make sure to include that dependency on your classpath. 
+
+If using Maven, add the following dependency to your pom.xml:
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-tracing</artifactId>
+</dependency>
+----
+
+The following example shows how to configure tracing through `ClientResources`:
+
+[source,java]
+----
+ObservationRegistry observationRegistry = …;
+
+MicrometerTracing tracing = new MicrometerTracing(observationRegistry, "Redis");
+
+ClientResources resources = ClientResources.builder().tracing(tracing).build();
+----
 
 [[observability.tracing.brave]]
 === Brave
