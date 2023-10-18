@@ -11,7 +11,8 @@
 * [[Reactive API]]
 * [[Publish/Subscribe|Pub-Sub]]
 * [[Transactions/Multi|Transactions]]
-* [[Redis Command Interfaces|Redis-Command-Interfaces|]]
+* [[Scripting and Functions|Scripting-and-Functions]]
+* [[Redis Command Interfaces|Redis-Command-Interfaces]]
 * [[FAQ|Frequently-Asked-Questions]]
 
 **HA and Sharding**
