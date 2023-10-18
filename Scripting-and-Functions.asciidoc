@@ -59,7 +59,7 @@ Additionally, you must provide a `ScriptOutputType` hint to `EVAL` so that the d
 You can choose from one of the following:
 
 * `BOOLEAN`: Boolean output, expects a number `0` or `1` to be converted to a boolean value.
-* `INTEGER`: 64 Bit Integer output, represented as Java `Long`.
+* `INTEGER`: 64-bit Integer output, represented as Java `Long`.
 * `MULTI`: List of flat arrays.
 * `STATUS`: Simple status value such as `OK`. The Redis response is parsed as ASCII.
 * `VALUE`: Value return type decoded through `RedisCodec`.
