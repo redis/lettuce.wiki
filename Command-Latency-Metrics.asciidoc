@@ -91,9 +91,9 @@ The following settings are available to configure from `DefaultCommandLatencyCol
 
 |*Latency percentiles*
 |targetPercentiles
-|0.5, 0.9, 0.95, 0.99, 0.999 (corresponding with 50.0, 90.0, 95.0, 99.0, 99.9)
+| 50.0, 90.0, 95.0, 99.0, 99.9
 
-3+|A `double`-array of percentiles for latency metrics. Values must be supplied in the range of `0.0` (0th percentile) up to `1.0` (100th percentile) The `CommandMetrics` contains a map that holds the percentile value and the latency value according to the percentile.
+3+|A `double`-array of percentiles for latency metrics. The `CommandMetrics` contains a map that holds the percentile value and the latency value according to the percentile. Note that percentiles here must be specified in the range between 0 and 100.
 
 
 |*Reset latencies after publish*
@@ -229,5 +229,5 @@ host/connection point will be recorded separately which allows inspection of eve
 |targetPercentiles
 |0.5, 0.9, 0.95, 0.99, 0.999 (corresponding with 50.0, 90.0, 95.0, 99.0, 99.9)
 
-3+|A `double`-array of percentiles for latency metrics. Values must be supplied in the range of `0.0` (0th percentile) up to `1.0` (100th percentile) The `CommandMetrics` contains a map that holds the percentile value and the latency value according to the percentile. This applies only if Histogram publishing is enabled.
+3+|A `double`-array of percentiles for latency metrics. Values must be supplied in the range of `0.0` (0th percentile) up to `1.0` (100th percentile). The `CommandMetrics` contains a map that holds the percentile value and the latency value according to the percentile. This applies only if Histogram publishing is enabled.
 |===
