@@ -20,10 +20,21 @@ Publish/Subscribe connections use channel names and patterns for keys; messages 
 
 Keys and values can be encoded independently from each other which means the key can be a `java.lang.String` while the value is a `byte[]`. Many other constellations are possible like:
 
-* Representing your data as JSON if your data is mapped to a particular Java type. Different types are hard to map since the codec applies to all operations.
+* Representing your data as JSON if your data is mapped to a particular Java type. Different types are complex to map since the codec applies to all operations.
 * Serialize your data using the Java Serializer (`ObjectInputStream`/`ObjectOutputStream`). Allows type-safe conversions but is less interoperable with other languages
 * Serializing your data using https://github.com/EsotericSoftware/kryo[Kryo] for improved type-safe serialization.
 * Any specialized codecs like the `BitStringCodec` (see below)
+
+[[codecs.exceptions]]
+=== Exception handling during Encoding
+
+Codecs should be designed in a way that doesn't allow encoding exceptions except for Out-of-Memory scenarios.
+Encoding of keys and values happens on the Event Loop after registering a command in the protocol stack and sending a command to the write queue.
+Exceptions at that stage will leave the command in the protocol stack while a command might have not been sent to Redis because encoding has failed.
+Such a state desynchronizes the protocol state and your commands will fail with: `Cannot encode command. Please close the connection as the connection state may be out of sync.`.
+
+JSON and JDK serialization can fail because the underlying object graph cannot be serialized (i.e. an object does not implement `Serializable` or Jackson cannot serialize a value because of misconfiguration).
+If you want to remain safe (and remove encoding load from the Event Loop), rather serialize such objects beforehand and use the resulting `byte[]` as value input to Redis commands. 
 
 [[codecs.why-bytebuffer-instead-of-byte]]
 === Why `ByteBuffer` instead of `byte[]`
