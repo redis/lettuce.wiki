@@ -24,6 +24,7 @@ at com.sun.proxy.$Proxy94.set(Unknown Source)
 1. Check the debug log (log level `DEBUG` or `TRACE` for the logger `io.lettuce.core.protocol`)
 2. Take a Thread dump to investigate Thread activity
 3. Investigate Lettuce usage, specifically for `setAutoFlushCommands(false)` calls
+4. Do you use a custom `RedisCodec`?
 
 **Cause:**
 
@@ -34,10 +35,11 @@ Command timeouts are caused by the fact that a command was not completed within 
 3. Configured timeout does not match Redis's performance.
 4. If you block the `EventLoop` (e.g. calling blocking methods in a `RedisFuture` callback or in a Reactive pipeline). That can easily happen when calling Redis commands in a Pub/Sub listener or a `RedisConnectionStateListener`.
 5. If you manually control the flushing behavior of commands (`setAutoFlushCommands(true/false)`), you should have a good reason to do so. In multi-threaded environments, race conditions may easily happen, and commands are not flushed. Updating a missing or misplaced `flushCommands()` call might solve the problem.
+5. If you're using a custom `RedisCodec` that can fail during encoding, this will desynchronize the protocol state.
 
 **Action:**
 
-Check for the causes above. If the configured timeout does not match your Redis latency characteristics, consider increasing the timeout. Never block the `EventLoop` from your code.
+Check for the causes above. If the configured timeout does not match your Redis latency characteristics, consider increasing the timeout. Never block the `EventLoop` from your code. Make sure that your `RedisCodec` doesn't fail on encode.
 
 
 [[faq.timeout.blpop]]
