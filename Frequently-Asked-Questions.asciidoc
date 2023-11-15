@@ -35,7 +35,7 @@ Command timeouts are caused by the fact that a command was not completed within 
 3. Configured timeout does not match Redis's performance.
 4. If you block the `EventLoop` (e.g. calling blocking methods in a `RedisFuture` callback or in a Reactive pipeline). That can easily happen when calling Redis commands in a Pub/Sub listener or a `RedisConnectionStateListener`.
 5. If you manually control the flushing behavior of commands (`setAutoFlushCommands(true/false)`), you should have a good reason to do so. In multi-threaded environments, race conditions may easily happen, and commands are not flushed. Updating a missing or misplaced `flushCommands()` call might solve the problem.
-5. If you're using a custom `RedisCodec` that can fail during encoding, this will desynchronize the protocol state.
+6. If you're using a custom `RedisCodec` that can fail during encoding, this will desynchronize the protocol state.
 
 **Action:**
 
