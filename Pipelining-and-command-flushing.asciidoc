@@ -34,9 +34,11 @@ Why would you want to do this? A flush is an https://github.com/netty/netty/issu
 * You perform multiple calls to Redis and you're not depending immediately on the result of the call
 * You're bulk-importing
 
-Controlling the flush behavior is only available on the async API. The sync API emulates blocking calls and as soon as you invoke a command, you're no longer able to interact with the connection until the blocking call ends.
+Controlling the flush behavior is only available on the async API. The sync API emulates blocking calls, and as soon as you invoke a command, you can no longer interact with the connection until the blocking call ends.
 
-The `AutoFlushCommands` state is set per connection and therefore affects all threads using the shared connection. If you want to omit this effect, use dedicated connections. The `AutoFlushCommands` state cannot be set on pooled connections by the Lettuce connection pooling.
+The `AutoFlushCommands` state is set per connection and, therefore visible to all threads using a shared connection. If you want to omit this effect, use dedicated connections. The `AutoFlushCommands` state cannot be set on pooled connections by the Lettuce connection pooling.
+
+WARNING: Do not use `setAutoFlushCommands(…)` when sharing a connection across threads, at least not without proper synchronization. According to the many questions and (invalid) bug reports using `setAutoFlushCommands(…)` in a multi-threaded scenario causes a lot of complexity overhead and is very likely to cause issues on your side. `setAutoFlushCommands(…)` can only be reliably used on single-threaded connection usage in scenarios like bulk-loading.
 
 .Asynchronous Pipelining
 ====
